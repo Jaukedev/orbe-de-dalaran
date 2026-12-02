@@ -1,0 +1,6 @@
+# registro con respuestas del modelo y binarios: no van al repo
+*.log
+dist/
+*.exe
+gocache/
+gopath/

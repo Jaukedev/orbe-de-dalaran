@@ -1,0 +1,11 @@
+<Bindings>
+	<Binding name="ORBEDEDALARAN_TOGGLE" header="ORBEDEDALARAN" category="ADDONS">
+		OrbeDeDalaran_Toggle()
+	</Binding>
+	<Binding name="ORBEDEDALARAN_TARGET" category="ADDONS">
+		OrbeDeDalaran_AskTarget()
+	</Binding>
+	<Binding name="ORBEDEDALARAN_CURSOR" category="ADDONS">
+		OrbeDeDalaran_AskCursor()
+	</Binding>
+</Bindings>
