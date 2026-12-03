@@ -85,7 +85,8 @@ function St.Build(parent)
 	refresh()
 
 	local save = W.OrbButton(f, "Guardar y probar", 140, 26, function()
-		send({ agent = db.name, model = db.model, muse = db.muse }, "Probando… (puede tardar unos segundos)")
+		send({ agent = db.name, model = db.model, muse = db.muse },
+			"Probando… Cuando el orbe de la bandeja de Windows avise, escribe /reload para ver el resultado.")
 	end)
 	save:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -200)
 

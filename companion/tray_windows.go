@@ -61,6 +61,8 @@ const (
 	nifMessage   = 1
 	nifIcon      = 2
 	nifTip       = 4
+	nifInfo      = 0x10
+	niifInfo     = 1
 	mfString     = 0
 	mfGrayed     = 1
 	mfSeparator  = 0x800
@@ -135,6 +137,23 @@ func traySetTip(s string) {
 	}
 	setTipField(s)
 	pShellNotifyIcon.Call(nimModify, uintptr(unsafe.Pointer(&tray.nid)))
+}
+
+// trayNotify muestra un aviso de Windows desde el ícono (fuera del juego).
+func trayNotify(title, msg string) {
+	tray.Lock()
+	defer tray.Unlock()
+	if tray.hwnd == 0 {
+		return
+	}
+	n := tray.nid
+	n.Flags |= nifInfo
+	n.InfoFlags = niifInfo
+	t, _ := syscall.UTF16FromString(title)
+	m, _ := syscall.UTF16FromString(msg)
+	copy(n.InfoTitle[:len(n.InfoTitle)-1], t)
+	copy(n.Info[:len(n.Info)-1], m)
+	pShellNotifyIcon.Call(nimModify, uintptr(unsafe.Pointer(&n)))
 }
 
 func open(file, args string) {

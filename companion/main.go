@@ -208,7 +208,7 @@ func main() {
 		if err != nil {
 			fail("no pude preparar el puente: %v", err)
 		}
-		say("Puente listo (en el juego hace falta: %s).", map[string]string{"": "nada", "reload": "/reload", "relaunch": "cerrarlo y abrirlo"}[need])
+		say("Puente listo (en el juego hace falta: %s).", map[string]string{"": "nada", "reload": "/reload"}[need])
 		return
 	}
 
@@ -236,11 +236,8 @@ func main() {
 	if err != nil {
 		fail("no pude preparar el puente: %v", err)
 	}
-	switch need {
-	case "relaunch":
-		say("Archivos del puente creados. CIERRA Y VUELVE A ABRIR el juego una vez para que vea las señales.")
-	case "reload":
-		say("Archivos del puente creados. Escribe /reload en el juego.")
+	if need == "reload" {
+		say("Clave del puente creada. Escribe /reload en el juego.")
 	}
 	pat := b.linePattern()
 	answer := func(a *Ask) {
@@ -279,13 +276,10 @@ func main() {
 		}
 	}
 
-	// Si el juego ya estaba abierto: su saludo y lo que preguntó hace poco.
+	// Si el juego ya estaba abierto: lo que preguntó hace poco.
 	pending, err := b.CatchUp(pat, time.Now(), 10*time.Minute)
 	if err != nil {
 		say("error leyendo el registro: %v", err)
-	}
-	if b.gen != "" {
-		say("El juego ya estaba abierto (sesión %s).", b.gen)
 	}
 
 	stop := make(chan os.Signal, 1)
@@ -311,13 +305,10 @@ func main() {
 		case <-tick.C:
 		}
 		ollama.StopIfIdle()
-		asks, hello, err := b.Poll(pat)
+		asks, err := b.Poll(pat)
 		if err != nil {
 			say("error leyendo el registro: %v", err)
 			continue
-		}
-		if hello {
-			say("El juego saludó (sesión %s).", b.gen)
 		}
 		for _, a := range asks {
 			answer(a)

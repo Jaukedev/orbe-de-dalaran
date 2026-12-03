@@ -3,12 +3,12 @@
 -- El orbe solo LEE el juego (registro de misiones, bolsas, nivel, zona y los
 -- enlaces que pegas). No automatiza nada, no juega por ti y no envía nada al
 -- servidor: las preguntas para el modelo salen por el registro de chat local
--- (Bridge.lua) y las respuestas vuelven por las ranuras OrbeInbox.
+-- (Bridge.lua) y las respuestas vuelven en Data\Inbox.lua, que el juego lee al recargar.
 
 local ADDON, ns = ...
 OrbeDeDalaran = ns -- global, para depurar con /dump OrbeDeDalaran
 
-ns.VERSION = "0.1.0"
+ns.VERSION = "1.0.2"
 
 -- Nombres de las teclas (Bindings.xml) en Opciones > Teclado
 BINDING_HEADER_ORBEDEDALARAN = "Orbe de Dalaran"
@@ -25,7 +25,7 @@ local DEFAULTS = {
 	talents = {},        -- pestaña Talentos, por personaje: preferencias y la última build
 	minimap = { angle = 200, hide = false },
 	history = {},        -- últimas preguntas y respuestas, para volver a verlas tras /reload
-	nextSignal = 1,      -- señal .wav que vigila el puente (Bridge.lua)
+	pending = {},        -- preguntas al programa que esperan respuesta (sobreviven al /reload)
 	bridge = true,       -- mandar al programa Orbe lo que el motor local no sabe
 	autoGuide = false,   -- abrir la ruta de Polestar sin pulsar el botón
 }

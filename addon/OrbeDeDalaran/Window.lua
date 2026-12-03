@@ -10,6 +10,7 @@ local frame, log, box, askBtn, goBtn, orbGlow, pulse, panes
 local lastActions = {}
 
 local GOLD, GREY, YOU = "|cffffd200", "|cff9d9d9d", "|cff8ec5ff"
+local RELOAD = Links.Orbe("reload", "Recargar") -- la respuesta del programa se lee al recargar
 
 local function save()
 	local p, _, _, x, y = frame:GetPoint()
@@ -158,16 +159,8 @@ function ns.Ask(question)
 		local id, why = ns.Bridge.Send(Links.Parse(question).plain, found)
 		if id then
 			setThinking(true)
-			say(GREY .. "El orbe se nubla mientras piensa…|r", false)
-			-- la primera respuesta tarda más (el modelo despierta); a los 60 s algo pasa
-			C_Timer.After(60, function()
-				if ns.Bridge.IsPending(id) then
-					say(GREY .. "Sigo esperando… El programa Orbe arranca solo con Windows; si reiniciaste " ..
-						"hace poco, espera un momento. Si no, ábrelo desde el escritorio: responde lo que " ..
-						"preguntaste en los últimos 10 minutos.|r", false)
-					ns.Float.SetState("waiting")
-				end
-			end)
+			say(GREY .. "El orbe se nubla mientras piensa… Cuando el orbe de la bandeja de Windows avise, " ..
+				"pulsa " .. RELOAD .. GREY .. " (o escribe /reload) para leer la respuesta.|r", false)
 			return
 		end
 		say(GREY .. "No pude preguntarle al modelo: " .. tostring(why) .. "|r", false)
@@ -239,6 +232,8 @@ local function onLink(_, link, text, button)
 	elseif kind == "ask" then
 		local ans = ns.Engine.AnswerFor(a, tonumber(b))
 		if ans then show(ans) end
+	elseif kind == "reload" then
+		ns.Bridge.Reload()
 	elseif not kind then
 		SetItemRef(link, text, button)
 	end
