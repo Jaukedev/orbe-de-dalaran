@@ -17,14 +17,18 @@ león de montaña?") las responde el addon al instante, sin programa ni internet
 
 ## Instalar
 
-1. **Addon:** copia `addon/OrbeDeDalaran` a `World of Warcraft\_forever_\Interface\AddOns\`.
-   Necesita [Polestar](https://github.com/fitzforge/polestar) instalado (rutas, flecha, datos).
-2. **Programa:** baja `orbe.exe` de la [última release](https://github.com/Jaukedev/orbe-de-dalaran/releases/latest) y ponlo en
-   `Interface\AddOns\OrbeDeDalaran\Programa\` (crea la carpeta `Programa` si no está).
-   Ábrelo una vez: no muestra ventana, aparece como un orbe en la bandeja, junto al reloj.
+1. **Bájalo:** en la [última release](https://github.com/Jaukedev/orbe-de-dalaran/releases/latest), en Assets,
+   baja `OrbeDeDalaran-<versión>.zip` (trae el addon y el programa juntos).
+2. **Descomprímelo** dentro de `World of Warcraft\_forever_\Interface\AddOns\`. Tiene que quedar
+   `AddOns\OrbeDeDalaran\OrbeDeDalaran.toc` y `AddOns\OrbeDeDalaran\Programa\orbe.exe`.
+   Con [Polestar](https://github.com/fitzforge/polestar) instalado tienes rutas, la flecha y los datos de
+   misiones; el programa lo necesita para leer esos datos.
+3. **Abre el programa** una vez: `AddOns\OrbeDeDalaran\Programa\orbe.exe`. No muestra ventana, aparece
+   como un orbe en la bandeja, junto al reloj. Windows puede avisar que es de un editor desconocido:
+   "Más información" > "Ejecutar de todas formas".
    - Si tu juego no está en `C:\Program Files (x86)\World of Warcraft\_forever_`, ciérralo
      (clic derecho en el ícono > Cerrar el orbe), abre `Programa\orbe.json` y cambia `"wowDir"`.
-3. **Que arranque con Windows:** pulsa `Win+R`, escribe `shell:startup` y Enter. En esa carpeta,
+4. **Que arranque con Windows:** pulsa `Win+R`, escribe `shell:startup` y Enter. En esa carpeta,
    clic derecho > Nuevo > Acceso directo > elige `orbe.exe` > nómbralo "Orbe de Dalaran".
 
 Sin el programa el addon igual funciona: responde al instante lo que tiene un nombre concreto
