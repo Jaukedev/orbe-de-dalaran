@@ -209,6 +209,13 @@ function ns.OnReply(_, text, actions, kind)
 	if guide and ns.Vitrina.GUIDES[guide] then
 		list = { { kind = "guide", name = guide, label = "Abrir la guía de " .. ns.Vitrina.GUIDES[guide].title:lower() .. " en Polestar" } }
 	end
+	if not ns.Guide.HasPolestar() then -- sin Polestar solo las guías (marca en el mapa); el resto no tiene ruta
+		local keep = {}
+		for _, a in ipairs(list) do
+			if a.kind == "guide" then a.label = "Marcar en el mapa: " .. ns.Vitrina.GUIDES[a.name].title:lower(); keep[#keep + 1] = a end
+		end
+		list = keep
+	end
 	-- nombres de verdad en los botones
 	local Q = ns.Engine.DB()
 	for _, a in ipairs(list) do

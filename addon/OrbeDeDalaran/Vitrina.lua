@@ -590,9 +590,9 @@ end
 local function goTo()
 	local e = current
 	if not e then return end
-	local ok, why
+	local ok, why, info
 	if e.map then
-		ok, why = ns.Guide.Steps(e.name, function()
+		ok, why, info = ns.Guide.Steps(e.name, function()
 			return { { title = e.name, goals = { { t = "goto", text = e.name, map = e.map, x = e.x, y = e.y } } } }
 		end)
 	elseif cat.kind == "pet" then
@@ -602,7 +602,7 @@ local function goTo()
 	else
 		ok, why = false, "este se consigue en varios lugares: mira la guía completa"
 	end
-	if not ok then ns.Print("No pude abrir la ruta: %s", tostring(why)) end
+	if not ok then ns.Print("No pude abrir la ruta: %s", tostring(why)) elseif info then ns.Print("%s", info) end
 end
 
 local function toggle(parent, w, onClick)

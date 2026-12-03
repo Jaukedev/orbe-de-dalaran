@@ -220,6 +220,9 @@ func LoadDB(addons string) (*DB, error) {
 		{"Quests.lua", func(_ string, id int, p string) { db.Quests[id] = parseQuest(id, p) }},
 		{"Items.lua", func(_ string, id int, p string) { db.Items[id] = parseItem(id, p) }},
 	}
+	if _, err := os.Stat(q); err != nil {
+		steps = nil // sin Polestar: base vacía, el Orbe responde con la IA y lo que ve el juego
+	}
 	for _, s := range steps {
 		if err := eachRecord(filepath.Join(q, s.file), s.fn); err != nil {
 			return nil, err

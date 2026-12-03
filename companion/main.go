@@ -195,6 +195,9 @@ func main() {
 	if err != nil {
 		fail("no pude leer Polestar_QuestDB: %v", err)
 	}
+	if len(db.Quests) == 0 {
+		say("Polestar no está instalado: funciono sin su base de misiones (sin búsqueda de misiones ni rutas).")
+	}
 	n, err := writeIndex(db, filepath.Join(addons, "OrbeDeDalaran"))
 	if err != nil {
 		fail("no pude escribir el índice: %v", err)

@@ -326,6 +326,19 @@ check("pecho con resultados", tonumber(ns.Vitrina.ui.count._text:match("%d+")) >
 local bt = ns.Bars.Build(nf())
 check("pestaña teclas se arma", bt ~= nil, true)
 CreateFrame = oldCF
+-- sin Polestar: las guías ponen una marca en el mapa del juego; las rutas avisan
+local savedP, wp, tracked = Polestar, nil, false
+Polestar = nil
+UiMapPoint = { CreateFromCoordinates = function(m, x, y) return { m, x, y } end }
+C_Map.SetUserWaypoint = function(p) wp = p end
+C_SuperTrack = { SetSuperTrackedUserWaypoint = function(v) tracked = v end }
+check("sin Polestar lo detecta", ns.Guide.HasPolestar(), false)
+local ok, _, info = ns.Guide.Steps("x", function() return { { goals = { { t = "goto", text = "Cuevas", map = 1411, x = 50, y = 25 } } } } end)
+check("marca en el mapa", ok and wp[1] == 1411 and wp[2] == 0.5 and wp[3] == 0.25 and tracked, true)
+check("dice que marcó", info:find("Cuevas", 1, true) ~= nil, true)
+local ok2, why2 = ns.Guide.To("npc", 1)
+check("ruta sin Polestar avisa", ok2 == false and why2:find("Polestar", 1, true) ~= nil, true)
+Polestar = savedP
 `
 
 func main() {

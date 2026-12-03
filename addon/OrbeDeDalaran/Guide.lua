@@ -13,7 +13,7 @@ ns.Guide = G
 local function api()
 	local API = Polestar and Polestar.API
 	if not (API and API.version == 1 and Polestar.Lookup and Polestar.Engine) then
-		return nil, "necesitas Polestar actualizado para la flecha"
+		return nil, "para esta ruta hace falta el addon Polestar"
 	end
 	return API
 end
@@ -123,10 +123,34 @@ function G.Route(questIds, title)
 	return open(guide)
 end
 
+function G.HasPolestar() return api() ~= nil end
+
+-- Sin Polestar: una marca en el mapa del juego, con su flecha (map = uiMapID, x/y en %).
+function G.Waypoint(map, x, y)
+	if not (C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates) then
+		return false, "este cliente no permite marcas en el mapa"
+	end
+	local ok = pcall(C_Map.SetUserWaypoint, UiMapPoint.CreateFromCoordinates(map, x / 100, y / 100))
+	if not ok then return false, "no pude poner la marca en ese mapa" end
+	if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then C_SuperTrack.SetSuperTrackedUserWaypoint(true) end
+	return true
+end
+
 -- G.Steps("Mascotas", fn): una guía con pasos ya armados (ir a, nota, conseguir).
+-- Sin Polestar, marca en el mapa el primer "ir a" de la guía.
 function G.Steps(title, build)
 	local API, why = api()
-	if not API then return false, why end
+	if not API then
+		for _, step in ipairs(build() or {}) do
+			for _, g in ipairs(step.goals or {}) do
+				if g.t == "goto" and g.map then
+					local ok, err = G.Waypoint(g.map, g.x, g.y)
+					return ok, err, ok and ("Marqué en tu mapa: " .. (g.text or title) .. " (con Polestar tendrías la guía completa).") or nil
+				end
+			end
+		end
+		return false, why
+	end
 	register()
 	planCount = planCount + 1
 	plans[planCount] = { build = build, title = title }
@@ -200,8 +224,8 @@ end
 -- no, arma la del orbe. Devuelve ok, por qué no, y qué hizo (para la ventana).
 function G.Do(action)
 	if action.kind == "guide" then -- "guide:mascotas" / "guide:transfiguracion"
-		local ok, why = ns.Vitrina.OpenGuide(action.name)
-		return ok, why, ok and "Abrí la guía en otra pestaña de Polestar." or nil
+		local ok, why, info = ns.Vitrina.OpenGuide(action.name)
+		return ok, why, info or (ok and "Abrí la guía en otra pestaña de Polestar." or nil)
 	end
 	local final = action.kind == "route" and action.quests[#action.quests] or (action.kind == "quest" and action.id)
 	local pid = G.FindPolestar(final, action.kind == "item" and action.id)

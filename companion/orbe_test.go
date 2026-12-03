@@ -278,3 +278,13 @@ func TestSilentWav(t *testing.T) {
 		t.Fatalf("wav mal formado: %d bytes", len(w))
 	}
 }
+
+func TestLoadDBSinPolestar(t *testing.T) {
+	db, err := LoadDB(t.TempDir())
+	if err != nil || db == nil || len(db.Quests) != 0 {
+		t.Fatalf("sin Polestar debe dar base vacía, no error: %v", err)
+	}
+	if _, err := writeIndex(db, t.TempDir()); err != nil {
+		t.Fatal(err)
+	}
+}
