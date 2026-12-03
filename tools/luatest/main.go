@@ -153,14 +153,6 @@ check("buscar Echeyakee",#ns.Vitrina.Filter(cats["Todas las bestias"], { text = 
 -- teclas: un libro de hechizos de juguete (Disparo Arcano con dos rangos)
 local NAMES = { [75] = "Disparo automático", [3044] = "Disparo Arcano", [14281] = "Disparo Arcano", [2973] = "Golpe de raptor", [19434] = "Disparo apuntado" }
 GetSpellInfo = function(id) return NAMES[id] end
--- el puente: al recargar entrega solo las respuestas que esperabas, una vez
-ns.db.pending = { ["5"] = { at = time(), kind = "talents" } }
-local gotReply, realOnReply = nil, ns.OnReply
-ns.OnReply = function(id, text, actions, kind) gotReply = id .. text .. actions .. kind end
-check("buzón: solo lo que esperabas", ns.Bridge.Deliver({ { id = "4", text = "vieja" }, { id = "5", text = "hola", actions = "npc:1" } }), 1)
-check("buzón: con su pestaña", gotReply, "5holanpc:1talents")
-check("buzón: no repite", ns.Bridge.Deliver({ { id = "5", text = "hola" } }), 0)
-ns.OnReply = realOnReply
 local book = { { "Disparo automático", 75 }, { "Disparo Arcano", 3044 }, { "Disparo Arcano", 14281 }, { "Golpe de raptor", 2973 } }
 GetNumSpellTabs = function() return 1 end
 GetSpellTabInfo = function() return "General", nil, 0, #book end

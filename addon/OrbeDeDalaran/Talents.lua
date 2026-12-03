@@ -285,8 +285,7 @@ local function request()
 		UnitClass("player") or class or "personaje", UnitLevel("player") or 0)
 	local id, err = ns.Bridge.Send(q, nil, facts, "talents")
 	if id then
-		text:SetText("|cffd9c2ffEl orbe consulta las estrellas… (puede tardar: busca guías actuales). " ..
-			"Cuando el orbe de la bandeja de Windows avise, escribe /reload para ver la build.|r")
+		text:SetText("|cffd9c2ffEl orbe consulta las estrellas… (puede tardar un poco: busca guías actuales)|r")
 		ns.Float.SetState("thinking")
 	else
 		text:SetText("|cffff6060" .. tostring(err) .. "|r")

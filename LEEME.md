@@ -120,17 +120,9 @@ quitarle VRAM al juego.
 - **Probar sin el juego:** `orbe.exe preguntar "¿dónde está Senani?"`.
 - **Polestar se actualizó:** `orbe.exe index` rehace el índice de nombres.
 
-**Cómo llega la respuesta:** cuando está lista, el orbe de la bandeja avisa con una
-notificación de Windows. En el juego pulsa **Recargar** en el orbe (o escribe `/reload`) y
-la ves. La recarga es a propósito: el programa no le habla al juego en vivo.
-
-Nada pasa por los servidores de Blizzard, y el programa no toca el juego: no lee su
-memoria, no simula teclas ni clics y no juega por ti. Solo usa dos patrones que Blizzard
-tolera hace años: lee el registro de chat que escribe el juego (como Warcraft Logs lee el
-de combate; la pregunta va ahí con `SendSystemMessage`, que es local) y deja la respuesta
-en `Data\Inbox.lua`, un archivo del addon que el juego lee al recargar (como WeakAuras
-Companion). Con Local nada sale de tu PC; con Claude u otra API, la pregunta va a ese
-servicio.
+Nada sale a internet ni pasa por los servidores de Blizzard: la pregunta va por el
+registro de chat local (`SendSystemMessage`) y la respuesta vuelve por las ranuras
+`OrbeInbox01..60`. El addon solo lee el juego: no automatiza nada.
 
 ## Voz (opcional)
 
@@ -141,7 +133,7 @@ Instala Piper con una voz en español y pon en `orbe.json`:
 
 - Datos: Polestar_QuestDB y Polestar_esMX ([Polestar](https://github.com/fitzforge/polestar)),
   que a su vez vienen de pfQuest y de las tablas del cliente.
-- La salida por el registro de chat la midieron en
+- La técnica del puente (registro de chat, ranuras y señales `.wav`) la midieron en
   Forever [wow-ai](https://github.com/chelinho139/wow-ai) y
   [claude-chat](https://github.com/chriswa/wow-addon-claude-chat).
 

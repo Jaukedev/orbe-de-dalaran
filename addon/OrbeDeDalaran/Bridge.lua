@@ -1,26 +1,40 @@
 -- El puente con el programa Orbe (orbe.exe), para lo que el motor local no sabe.
 -- Un addon no tiene red ni archivos, así que todo pasa por archivos que el juego
--- ya escribe o lee, con los mismos patrones que Blizzard tolera hace años en
--- Warcraft Logs y WeakAuras Companion. Nada en vivo ni nada que juegue por ti:
+-- ya escribe o lee. Técnica medida en Forever por wow-ai y claude-chat:
 --
 -- SALIDA: SendSystemMessage es local (no pasa por ningún servidor) y queda en
 --   Logs\WoWChatLog.txt; print no. El juego solo escribe el registro cada ~48 KB,
 --   así que tras cada pregunta va relleno oculto. Cada línea lleva la clave de
 --   Data\Key.lua, que crea orbe.exe y nunca sale del PC: el resto del chat del
 --   archivo no puede hacerse pasar por una pregunta.
--- ENTRADA: orbe.exe escribe las respuestas en Data\Inbox.lua y avisa desde la
---   bandeja de Windows. El juego lo lee al recargar (/reload o «Recargar» en el
---   orbe); lo que esperabas queda guardado en ns.db.pending para reconocerlo.
+-- ENTRADA: orbe.exe escribe la respuesta en las ranuras OrbeInbox01..60, addons
+--   que se cargan bajo demanda (se leen del disco al cargarse; 60 por /reload), y
+--   avisa poniendo sonido en la siguiente señal Signal\NNNN.wav, vacía hasta
+--   entonces: un archivo vacío no suena. El juego prueba la señal cada segundo.
 
 local _, ns = ...
 local B = {}
 ns.Bridge = B
 
 local TAG = "ORBE"
+local SLOTS = 60
+local SIGNALS = 300 -- igual que en orbe.exe
+local DIR = "Interface\\AddOns\\OrbeDeDalaran\\Signal\\"
 local PAD_LINE = TAG .. " pad " .. string.rep("z", 900)
 local PAD_LINES = 56 -- un poco más de 48 KB
-local WAIT = 30 * 60 -- una pregunta deja de esperar respuesta tras 30 minutos
+local WAIT = 10 * 60 -- una pregunta deja de esperar respuesta tras 10 minutos
+local TIMER = { 5, 10, 20, 30, 45, 60, 90, 120, 180, 300 } -- búsquedas sin señales
+
+local gen, nextSlot, signals, watching, loginAt = nil, 1, false, 1, 0
+local pending = {} -- id -> { at = time(), question = texto }
 local lastId = 0
+B.status = {}
+
+local function note(fmt, ...)
+	local s = date("%H:%M:%S ") .. fmt:format(...)
+	table.insert(B.status, s)
+	while #B.status > 12 do table.remove(B.status, 1) end
+end
 
 function B.Ready()
 	return type(OrbeDeDalaranKey) == "string" and type(SendSystemMessage) == "function"
@@ -117,7 +131,8 @@ local function write(id, kind, fn)
 		pad()
 	end)
 	if not ok then return nil, "no pude escribir en el registro de chat: " .. tostring(err) end
-	ns.db.pending[id] = { at = time(), kind = kind }
+	pending[id] = { at = time(), kind = kind }
+	B.armedAt, B.step = time(), 1
 	return id
 end
 
@@ -142,44 +157,95 @@ function B.SendConfig(kv)
 	end)
 end
 
-function B.IsPending(id) return ns.db.pending[id] ~= nil end
+function B.IsPending(id) return pending[id] ~= nil end
 
 function B.Waiting()
 	local n, now = 0, time()
-	for id, p in pairs(ns.db.pending) do
-		if now - (p.at or 0) > WAIT then ns.db.pending[id] = nil else n = n + 1 end
+	for id, p in pairs(pending) do
+		if now - p.at > WAIT then pending[id] = nil else n = n + 1 end
 	end
 	return n
 end
 
--- Al cargar: entregar las respuestas de Data\Inbox.lua que esperabas.
-function B.Deliver(inbox)
-	local done = 0
-	for _, r in ipairs(inbox or {}) do
-		local p = r.id and ns.db.pending[r.id]
-		if p then
-			ns.db.pending[r.id] = nil
-			done = done + 1
-			ns.OnReply(r.id, r.text or "", r.actions or "", p.kind)
-		end
-	end
-	return done
+-- Llamada desde el data.lua de una ranura, una vez por respuesta.
+function OrbeDeDalaran_Reply(fromGen, id, text, actions)
+	local p = pending[id]
+	if fromGen ~= gen or not p then return end
+	pending[id] = nil
+	ns.OnReply(id, text, actions, p.kind)
 end
 
--- Recargar para leer la respuesta (un clic tuyo; el juego no deja hacerlo en combate)
-function B.Reload()
-	if InCombatLockdown() then ns.Print("Recarga al salir de combate."); return end
-	ReloadUI()
+local loadAddOn = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
+function B.Fetch(why)
+	if not gen then return "sin sesión" end
+	if nextSlot > SLOTS then return "ranuras llenas: /reload para vaciarlas" end
+	local n = nextSlot
+	nextSlot = n + 1 -- gastada pase lo que pase: no se puede cargar dos veces
+	local ok, loaded, reason = pcall(loadAddOn, ("OrbeInbox%02d"):format(n))
+	local r = ok and (loaded and "cargada" or ("no cargó: " .. tostring(reason))) or ("error: " .. tostring(loaded))
+	note("ranura %d (%s): %s", n, why or "a mano", r)
+	return r
+end
+
+function B.FreeSlots() return SLOTS - nextSlot + 1 end
+
+local function canPlay(path)
+	local ok, willPlay, handle = pcall(PlaySoundFile, path, "Master")
+	if ok and willPlay and handle then pcall(StopSound, handle) end
+	return ok and willPlay and true or false
+end
+
+local function signalPath(n) return ("%s%04d.wav"):format(DIR, n) end
+
+local function hello()
+	if not B.Ready() then return false end
+	return pcall(function()
+		if not LoggingChat() then LoggingChat(true) end
+		line(("%s %s hello %s %d"):format(TAG, OrbeDeDalaranKey, gen, signals and watching or 0))
+		pad()
+	end)
+end
+
+local function tick()
+	if not gen or time() - loginAt < 5 then return end
+	if signals and canPlay(signalPath(watching)) then
+		local was = watching
+		watching = watching % SIGNALS + 1
+		ns.db.nextSignal = watching
+		if B.Waiting() > 0 then B.Fetch("señal " .. was) end
+		return
+	end
+	-- Sin señales (sonido apagado), buscar a intervalos mientras algo espera.
+	local due = B.armedAt and TIMER[B.step or 1]
+	if due and time() - B.armedAt >= due then
+		B.step = B.step + 1
+		if B.Waiting() > 0 then B.Fetch(("%ds"):format(due)) end
+	end
 end
 
 ns.On("PLAYER_LOGIN", function()
 	local add = (ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter) or ChatFrame_AddMessageEventFilter
 	pcall(add, "CHAT_MSG_SYSTEM", hide)
-	B.Waiting() -- olvida las muy viejas
-	C_Timer.After(1, function() B.Deliver(OrbeDeDalaran_Inbox) end)
+	loginAt = time()
+	gen = ("%d%04d"):format(time(), math.random(0, 9999))
+	if not B.Ready() then
+		note("sin Data\\Key.lua: abre orbe.exe una vez y haz /reload")
+		return
+	end
+	signals = not canPlay(DIR .. "empty.wav") and canPlay(DIR .. "valid.wav")
+	watching = tonumber(ns.db.nextSignal) or 1
+	if watching < 1 or watching > SIGNALS then watching = 1 end
+	local ok = hello()
+	note("sesión %s, saludo %s, señales %s", gen, ok and "enviado" or "NO enviado",
+		signals and ("activas (" .. watching .. ")") or "apagadas: ¿está el sonido activo?")
+	C_Timer.NewTicker(1, tick)
 end)
 
 ns.Command("estado", function()
-	ns.Print("Puente: %s. Esperando respuesta: %d (llega al recargar: /reload).",
-		B.Ready() and "listo" or "sin configurar: abre orbe.exe una vez y haz /reload", B.Waiting())
+	ns.Print("Puente: %s. Ranuras libres: %d de %d. Esperando: %d.", B.Ready() and "listo" or "sin configurar",
+		B.FreeSlots(), SLOTS, B.Waiting())
+	for _, s in ipairs(B.status) do ns.Print("  %s", s) end
 end, "estado del puente con el programa Orbe")
+
+ns.Command("buscar", function() ns.Print("Búsqueda: %s", B.Fetch("a mano")) end,
+	"buscar la respuesta del programa ahora")

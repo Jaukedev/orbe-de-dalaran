@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -66,7 +65,7 @@ func TestBridgePoll(t *testing.T) {
 	b := NewBridge(dir)
 	b.key = "0123456789abcdef0123456789abcdef"
 	log := strings.Join([]string{
-		"12/1 21:03:04.123  ORBE " + b.key + " hello 17330001234 7", // de la 1.0.0: se ignora
+		"12/1 21:03:04.123  ORBE " + b.key + " hello 17330001234 7",
 		"12/1 21:03:05.000  Gruñón dice: ORBE " + b.key + " ask 9 falso", // chat de otro: no cuenta
 		"12/1 21:03:06.000  ORBE ffffffffffffffffffffffffffffffff ask 8 clave mala",
 		"12/1 21:03:07.000  ORBE " + b.key + " ask 1733 ¿dónde está Senani?",
@@ -77,9 +76,9 @@ func TestBridgePoll(t *testing.T) {
 		"",
 	}, "\r\n")
 	os.WriteFile(b.logPath, []byte(log), 0o644)
-	asks, err := b.Poll(b.linePattern())
-	if err != nil {
-		t.Fatal(err)
+	asks, hello, err := b.Poll(b.linePattern())
+	if err != nil || !hello || b.gen != "17330001234" || b.watching != 7 {
+		t.Fatalf("saludo: %v %v %q %d", err, hello, b.gen, b.watching)
 	}
 	if len(asks) != 2 || asks[0].ID != "1733" || asks[0].Question != "¿dónde está Senani?" || len(asks[0].Ctx) != 1 {
 		t.Fatalf("preguntas: %+v", asks)
@@ -89,38 +88,7 @@ func TestBridgePoll(t *testing.T) {
 	}
 }
 
-func TestDeliverWritesInboxAndRemovesOldBridge(t *testing.T) {
-	dir := t.TempDir()
-	b := NewBridge(dir)
-	old := filepath.Join(b.addons, "OrbeInbox07")
-	os.MkdirAll(old, 0o755)
-	os.WriteFile(filepath.Join(old, "OrbeInbox07.toc"), []byte("## Notes: Respuestas del programa Orbe. La escribe orbe.exe.\n"), 0o644)
-	mine := filepath.Join(b.addons, "OrbeInboxDeOtro") // no es nuestro: no se toca
-	os.MkdirAll(mine, 0o755)
-	os.MkdirAll(filepath.Join(b.addonDir, "Signal"), 0o755)
-	os.WriteFile(filepath.Join(b.addonDir, "Signal", "valid.wav"), []byte("x"), 0o644)
-	if _, err := b.Setup(); err != nil {
-		t.Fatal(err)
-	}
-	for _, p := range []string{old, filepath.Join(b.addonDir, "Signal")} {
-		if _, err := os.Stat(p); !os.IsNotExist(err) {
-			t.Fatalf("quedó %s", p)
-		}
-	}
-	if _, err := os.Stat(mine); err != nil {
-		t.Fatal("borró una carpeta que no era nuestra")
-	}
-	for i := 0; i < keptReplies+3; i++ {
-		b.Deliver(strconv.Itoa(i), "hola ]] fin", "npc:1")
-	}
-	data, _ := os.ReadFile(filepath.Join(b.addonDir, "Data", "Inbox.lua"))
-	s := string(data)
-	if !strings.Contains(s, `id = "22"`) || strings.Contains(s, `id = "2",`) || !strings.Contains(s, "[=[\nhola ]] fin]=]") {
-		t.Fatalf("buzón: %s", s)
-	}
-}
-
-func TestCatchUpTakesRecentAsks(t *testing.T) {
+func TestCatchUpTakesHelloAndRecentAsks(t *testing.T) {
 	dir := t.TempDir()
 	os.MkdirAll(filepath.Join(dir, "Logs"), 0o755)
 	b := NewBridge(dir)
@@ -135,13 +103,13 @@ func TestCatchUpTakesRecentAsks(t *testing.T) {
 	}, "\r\n")
 	os.WriteFile(b.logPath, []byte(log), 0o644)
 	asks, err := b.CatchUp(b.linePattern(), now, 10*time.Minute)
-	if err != nil {
-		t.Fatal(err)
+	if err != nil || b.gen != "17961425579364" {
+		t.Fatalf("saludo: %v %q", err, b.gen)
 	}
 	if len(asks) != 1 || asks[0].ID != "1796143235" {
 		t.Fatalf("quiero solo la pregunta reciente: %+v", asks)
 	}
-	if again, _ := b.Poll(b.linePattern()); len(again) != 0 {
+	if again, _, _ := b.Poll(b.linePattern()); len(again) != 0 {
 		t.Fatalf("no debe repetir lo ya leído: %+v", again)
 	}
 }
@@ -301,5 +269,12 @@ func TestTalentBuild(t *testing.T) {
 	_, actions, err := br.validate(`{"respuesta": "Bestias.", "talentos": [104960, "104960", {"id": 104961}, 0]}`, map[string]bool{})
 	if err != nil || actions != "talents:104960,104960,104961" {
 		t.Fatalf("talentos: %q %v", actions, err)
+	}
+}
+
+func TestSilentWav(t *testing.T) {
+	w := silentWav()
+	if string(w[:4]) != "RIFF" || string(w[8:12]) != "WAVE" || len(w) != 44+800 {
+		t.Fatalf("wav mal formado: %d bytes", len(w))
 	}
 }
