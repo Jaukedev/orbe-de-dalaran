@@ -13,69 +13,109 @@ local W = ns.Widgets
 -- Barras: comando de tecla del juego, primera casilla de acción y nombre.
 B.BARS = {
 	{ id = "MAIN", cmd = "ACTIONBUTTON", first = 1, name = "Barra principal: lo de siempre" },
-	{ id = "LEFT", cmd = "MULTIACTIONBAR1BUTTON", first = 61, name = "Abajo a la izquierda: lo de cada tanto (con Shift)" },
-	{ id = "RIGHT", cmd = "MULTIACTIONBAR2BUTTON", first = 49, name = "Abajo a la derecha: trampas, aspectos y mascota" },
+	{ id = "LEFT", cmd = "MULTIACTIONBAR1BUTTON", first = 61, name = "Abajo a la izquierda: lo de cada tanto (con Mayús)" },
+	{ id = "RIGHT", cmd = "MULTIACTIONBAR2BUTTON", first = 49, name = "Abajo a la derecha: utilidades y, al final, tu racial" },
 	{ id = "SIDE", cmd = "MULTIACTIONBAR3BUTTON", first = 25, name = "A la derecha: para clic, sin tecla" },
 }
-local BAR = {}
-for i, b in ipairs(B.BARS) do BAR[b.id] = b; b.index = i end
-
--- Cada fila: barra, botón (1-12), tecla (nil = sin tecla) y hechizos (id de rango 1; el
--- primero que sepas). Las casillas son fijas aunque aún no tengas el hechizo: así la memoria
--- de los dedos no cambia cuando lo aprendes (vuelve a aplicar).
-B.LAYOUTS = {
-	HUNTER = {
-		{ "MAIN", 1, "1", { 75 } },             -- Disparo automático
-		{ "MAIN", 2, "2", { 3044 } },           -- Disparo Arcano
-		{ "MAIN", 3, "3", { 1978 } },           -- Picadura de serpiente
-		{ "MAIN", 4, "4", { 2643 } },           -- Disparo múltiple
-		{ "MAIN", 5, "5", { 19434 } },          -- Disparo apuntado (talento)
-		{ "MAIN", 6, "Q", { 2973 } },           -- Golpe de raptor
-		{ "MAIN", 7, "E", { 1495 } },           -- Mordedura de mangosta
-		{ "MAIN", 8, "R", { 1130 } },           -- Marca del cazador
-		{ "MAIN", 9, "F", { 5116 } },           -- Disparo de conmoción
-		{ "MAIN", 10, "T", { 136 } },           -- Aliviar mascota
-		{ "MAIN", 11, "G", { 5384 } },          -- Fingir muerte
-		{ "MAIN", 12, "Z", { 2974 } },          -- Cortar alas
-		{ "LEFT", 1, "SHIFT-1", { 3045 } },     -- Fuego rápido
-		{ "LEFT", 2, "SHIFT-2", { 3034 } },     -- Picadura de víbora
-		{ "LEFT", 3, "SHIFT-3", { 3043 } },     -- Picadura de escórpido
-		{ "LEFT", 4, "SHIFT-4", { 1510 } },     -- Descarga
-		{ "LEFT", 5, "SHIFT-5", { 19577, 19386 } }, -- Intimidación o Picadura de dracoleón (talentos)
-		{ "LEFT", 6, "SHIFT-Q", { 781 } },      -- Separación
-		{ "LEFT", 7, "SHIFT-E", { 19306 } },    -- Contraataque (talento)
-		{ "LEFT", 8, "SHIFT-R", { 19503 } },    -- Disparo de dispersión (talento)
-		{ "LEFT", 9, "SHIFT-F", { 1499 } },     -- Trampa congelante
-		{ "LEFT", 10, "SHIFT-T", { 13809 } },   -- Trampa de escarcha
-		{ "LEFT", 11, "SHIFT-G", { 19263 } },   -- Disuasión (talento)
-		{ "LEFT", 12, "X", { 13795 } },         -- Trampa de inmolación
-		{ "RIGHT", 1, "C", { 13813 } },         -- Trampa explosiva
-		{ "RIGHT", 2, "V", { 19801 } },         -- Disparo tranquilizante
-		{ "RIGHT", 3, "SHIFT-Z", { 13165 } },   -- Aspecto del halcón
-		{ "RIGHT", 4, "SHIFT-X", { 13163 } },   -- Aspecto del mono
-		{ "RIGHT", 5, "SHIFT-C", { 5118 } },    -- Aspecto del guepardo
-		{ "RIGHT", 6, "SHIFT-V", { 13159 } },   -- Aspecto de la manada
-		{ "RIGHT", 7, "6", { 19574, 19506 } },  -- Cólera de las bestias o Aura de disparo certero (talentos)
-		{ "RIGHT", 8, "7", { 883 } },           -- Llamar a mascota
-		{ "RIGHT", 9, "8", { 2641 } },          -- Retirar mascota
-		{ "RIGHT", 10, "9", { 982 } },          -- Revivir mascota
-		{ "RIGHT", 11, "0", { 6991 } },         -- Alimentar mascota
-		{ "RIGHT", 12, nil, { 20043 } },        -- Aspecto de lo salvaje
-		{ "SIDE", 1, nil, { 1515 } },           -- Domesticar bestia
-		{ "SIDE", 2, nil, { 1462 } },           -- Saber de bestias
-		{ "SIDE", 3, nil, { 1002 } },           -- Ojos de la bestia
-		{ "SIDE", 4, nil, { 1513 } },           -- Asustar bestia
-		{ "SIDE", 5, nil, { 1543 } },           -- Bengala
-		{ "SIDE", 6, nil, { 20736 } },          -- Disparo de distracción
-		{ "SIDE", 7, nil, { 13161 } },          -- Aspecto de la bestia
-	},
+-- Comandos de la mascota (barra de mascota del juego, 10 botones); sin casillas que llenar
+local PET = { id = "PET", cmd = "BONUSACTIONBUTTON", pet = true, name = "Tu mascota: comandos (Alt + número)" }
+B.PET_ACTIONS = {
+	{ "Atacar", "Ability_GhoulFrenzy" }, { "Seguir", "Ability_Tracking" }, { "Quieto", "Spell_Nature_TimeStop" },
+	{ "Habilidad 1 de la mascota" }, { "Habilidad 2 de la mascota" }, { "Habilidad 3 de la mascota" }, { "Habilidad 4 de la mascota" },
+	{ "Agresivo", "Ability_Racial_BloodRage" }, { "Defensivo", "Ability_Defend" }, { "Pasivo", "Ability_Seal" },
 }
--- shortcut: solo cazador por ahora; para otra clase, agregar su tabla en B.LAYOUTS
+local PET_ICON = { HUNTER = "Ability_Hunter_BeastTraining", WARLOCK = "Spell_Shadow_SummonImp" }
+
+-- Raciales: la de tu raza primero; las demás por si acaso (vale la primera que sepas)
+local RACE = { Scourge = 7744, Tauren = 20549, Dwarf = 20594, Gnome = 20589, NightElf = 20580, Human = 20600,
+	Orc = 20572, Troll = 20554, BloodElf = 28730, Draenei = 28880 }
+local RACIALS = { 7744, 20549, 20594, 20589, 20580, 20600, 20572, 20554, 26296, 26297, 28730, 28880 }
+local function racials()
+	local mine = RACE[UnitRace and select(2, UnitRace("player")) or ""]
+	local out = { mine }
+	for _, id in ipairs(RACIALS) do if id ~= mine then out[#out + 1] = id end end
+	return out
+end
+
+-- Por clase: los hechizos de cada barra (id de rango 1; una tabla = alternativas, vale la
+-- primera que sepas; 0 = vacío). El botón 12 de abajo a la derecha es siempre tu racial.
+-- pages: barras que reemplazan a la principal en una postura o forma {casilla, nombre, hechizos};
+-- usan las teclas de la principal. pet: muestra los comandos de mascota.
+-- Las casillas son fijas aunque aún no tengas el hechizo: la memoria de los dedos no cambia
+-- cuando lo aprendes (vuelve a aplicar).
+local WAR_BATTLE = { 78, 772, { 12294, 23881, 23922 }, 7384, 5308, 100, 1715, 6343, 7386, 6673, 845, 694 }
+local DRUID_CAT = { 1082, 1822, 1079, 22568, 5221, 5217, 16857, 8998, 1850, { 9634, 5487 }, 5215, 783 }
+B.CLASSES = {
+	HUNTER = { pet = true,
+		main = { 75, 3044, 1978, 2643, 19434, 2973, 1495, 1130, 5116, 136, 5384, 2974 },
+		left = { 3045, 3034, 3043, 1510, { 19577, 19386 }, 781, 19306, 19503, 1499, 13809, 19263, 13795 },
+		right = { 13813, 19801, 13165, 13163, 5118, 13159, { 19574, 19506 }, 883, 2641, 982, 6991 },
+		side = { 20043, 1515, 1462, 1002, 1513, 1543, 20736, 13161 } },
+	WARRIOR = {
+		main = WAR_BATTLE,
+		left = { 2457, 71, 2458, 2687, 1160, 5246, 12323, 12809, 12975, 12328, 12292, 1161 },
+		right = { 20230, 871, 1719, 676, 72, 6552, 355 },
+		pages = {
+			{ 73, "Postura de batalla (reemplaza a la principal; mismas teclas)", WAR_BATTLE },
+			{ 85, "Postura defensiva (mismas teclas)", { 78, 7386, { 23922, 12294, 23881 }, 6572, 2565, 355, 72, 1160, 676, 6673, 845, 871 } },
+			{ 97, "Postura rabiosa (mismas teclas)", { 78, 1680, { 23881, 12294, 23922 }, 5308, 1464, 20252, 1715, 6552, 7386, 6673, 845, 18499 } },
+		} },
+	ROGUE = {
+		main = { 1752, 2098, 5171, 53, { 16511, 14278, 14251 }, 1776, 1766, 408, 1966, 1943, 5277, 2983 },
+		left = { 1784, 1856, 2094, 8647, 13750, 13877, 14177, 14185, 14251, 14278, 14183, 703 },
+		right = { 2836, 1842, 1804, 1725, 6770, 921 },
+		pages = { { 73, "En sigilo (reemplaza a la principal; mismas teclas)", { 1833, 8676, 703, 6770, 921, 1725, 14183, 408, 14177, 53, 5277, 2983 } } } },
+	PRIEST = {
+		main = { 585, 589, 8092, 5019, 17, 139, 2061, { 2060, 2054, 2050 }, 8122, 586, 527, { 15407, 14914 } },
+		left = { 588, 1243, 976, 14752, 8129, 15487, 15286, 15473, 14751, 10060, 596, { 552, 528 } },
+		right = { 2006, 605, 9484, 453, 2096, 1706, 724, 14914 } },
+	MAGE = {
+		main = { 116, 133, 2136, 5143, 5019, 122, 1953, 2139, 118, 120, 1449, 2948 },
+		left = { 10, 2120, 11366, 11958, 11426, 1463, 12051, 12043, 12042, 11129, 11113, 12472 },
+		right = { 1459, { 6117, 7302, 168 }, 6143, 543, 475, 604, 1008, 130, 5504, 587, 759 },
+		side = { 3567, 3563, 3566, 3561, 3562, 3565 } },
+	WARLOCK = { pet = true,
+		main = { 686, 172, 980, 348, 5019, 689, 1454, 5782, 6789, 1120, 755, 5676 },
+		left = { 5484, 710, 6229, 18265, 17962, 17877, 18288, 702, 704, 1714, 1490, 17862 },
+		right = { { 706, 687 }, 5697, 6201, 693, 5740, 1949, 5138, 18708, 6353, 18220, 6366 },
+		side = { 688, 697, 712, 691, 1098, 698, 5500, 2362, { 23161, 5784 }, 19028 } },
+	SHAMAN = {
+		main = { 403, 8042, 8050, 8056, { 17364, 421 }, 331, 8004, 1064, 370, 324, 2645, 3599 },
+		left = { 8071, 8075, 2484, 8143, 8177, 8512, 8835, 5394, 5675, 8190, 1535, 8166 },
+		right = { { 8232, 8024, 8017 }, 8033, 5730, 8170, 526, 2870, 16190, 16166, 16188, 2008, 556 },
+		side = { 8017, 8024, 546, 131, 6196, 421 } },
+	PALADIN = {
+		main = { { 20375, 21084 }, 20271, 21082, { 20473, 879 }, 853, 635, 19750, 26573, 24275, { 642, 498 }, { 4987, 1152 }, 879 },
+		left = { 20165, 20166, 20164, 633, 1022, 1044, 20925, 20066, 25780, 2812, 2878, 19752 },
+		right = { 19740, 19742, 20217, 1038, 20911, 465, 7294, 19746, 7328, { 23214, 13819 }, 19876 },
+		side = { 19888, 19891, 20218 } },
+	DRUID = {
+		main = { 5176, 8921, { 5570, 2912 }, 2912, 770, 5185, 774, 8936, 339, { 9634, 5487 }, 768, 783 },
+		left = { 1126, 467, 22812, 29166, 16689, 2637, 2908, { 2893, 8946 }, 2782, 16914, 740, 17116 },
+		right = { 20484, 18562, 24858, 1066, 18960 },
+		pages = {
+			{ 73, "Forma felina (reemplaza a la principal; mismas teclas)", DRUID_CAT },
+			{ 85, "Felina en sigilo (mismas teclas)", { 9005, 6785, 5221, 1822, 1082, 5217, 0, 0, 1850, 0, 5215, 0 } },
+			{ 97, "Forma de oso (mismas teclas)", { 6807, 779, 99, 6795, 5211, 5229, 16857, 16979, 22842, 5209, 768, 783 } },
+		} },
+}
+
+-- Las barras de tu clase en orden: las 4 de siempre, las de posturas o formas y la de mascota
+function B.Bars(class)
+	local d = B.CLASSES[class]
+	if not d then return nil end
+	local out = { unpack(B.BARS) }
+	for n, pg in ipairs(d.pages or {}) do
+		out[#out + 1] = { id = "PAGE" .. n, first = pg[1], name = pg[2], page = true, spells = pg[3] }
+	end
+	if d.pet then out[#out + 1] = PET end
+	return out
+end
 B.MOVE = { A = "STRAFELEFT", D = "STRAFERIGHT" }
 
 -- Distribuciones de teclas: los mismos hechizos en los mismos botones, otras teclas.
--- keys[índice] (1-12 principal, 13-24 abajo izq., 25-36 abajo der., 37-48 derecha);
--- sin keys = las de B.LAYOUTS. move = A/D de lado.
+-- keys[índice] (1-12 principal, 13-24 abajo izq., 25-36 abajo der.); la derecha va sin tecla,
+-- las posturas usan las de la principal y la mascota Alt+1..0. move = A/D de lado.
 local NUM = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=" }
 local function numbers()
 	local k = {}
@@ -84,7 +124,10 @@ local function numbers()
 end
 B.KEYSETS = {
 	{ id = "wasd", name = "Junto a WASD (recomendada)", move = true,
-		desc = "Lo más usado en 1-5 y Q E R F T G; lo de cada tanto con Mayús. A/D te mueven de lado y giras con el mouse." },
+		desc = "Lo más usado en 1-5 y Q E R F T G; lo de cada tanto con Mayús; tu racial en H. A/D te mueven de lado y giras con el mouse.",
+		keys = { "1", "2", "3", "4", "5", "Q", "E", "R", "F", "T", "G", "Z",
+			"SHIFT-1", "SHIFT-2", "SHIFT-3", "SHIFT-4", "SHIFT-5", "SHIFT-Q", "SHIFT-E", "SHIFT-R", "SHIFT-F", "SHIFT-T", "SHIFT-G", "X",
+			"C", "V", "SHIFT-Z", "SHIFT-X", "SHIFT-C", "SHIFT-V", "6", "7", "8", "9", "0", "H" } },
 	{ id = "mouse", name = "Teclado y mouse", move = false,
 		desc = "Lo principal en 1-5 y en el mouse: clic de la rueda y botones laterales (con Mayús, lo de cada tanto). Q/E siguen moviéndote de lado.",
 		keys = { "1", "2", "3", "4", "5", "BUTTON3", "BUTTON4", "BUTTON5", "F", "R", "T", "G",
@@ -125,23 +168,29 @@ local function store()
 	return who
 end
 
--- La distribución de tu clase: 48 filas { bar, i, key, ids } (las 4 barras completas), la
+local function ids(v)
+	if type(v) == "table" then return { unpack(v) } end
+	return (v and v ~= 0) and { v } or {}
+end
+
+-- La distribución de tu clase: filas { bar, i, key, ids } (todas las barras de tu clase), la
 -- tuya si la editaste. nil si no hay para tu clase.
 function B.Layout(class)
 	local who = store()
 	local mine = ns.db.barsLayout[who]
-	if mine then return mine end
-	local base = B.LAYOUTS[class]
-	if not base then return nil end
-	local at, keys = {}, B.Set().keys
-	for _, r in ipairs(base) do at[r[1] .. r[2]] = r end
-	local out = {}
-	for _, bar in ipairs(B.BARS) do
-		for i = 1, 12 do
-			local r = at[bar.id .. i]
-			local key = r and r[3]
-			if keys then key = keys[#out + 1] end
-			out[#out + 1] = { bar.id, i, key, r and { unpack(r[4]) } or {} }
+	if mine and mine.v == 2 and mine.class == class then return mine end
+	local d = B.CLASSES[class]
+	if not d then return nil end
+	local keys = B.Set().keys
+	local lists = { MAIN = d.main, LEFT = d.left, RIGHT = d.right, SIDE = d.side }
+	local out = { v = 2, class = class }
+	for _, bar in ipairs(B.Bars(class)) do
+		local list = bar.spells or lists[bar.id] or {}
+		for i = 1, bar.pet and 10 or 12 do
+			local n = #out + 1
+			local key
+			if bar.pet then key = "ALT-" .. (i % 10) elseif not bar.page then key = keys[n] end
+			out[n] = { bar.id, i, key, (bar.id == "RIGHT" and i == 12) and racials() or ids(list[i]) }
 		end
 	end
 	return out
@@ -157,14 +206,18 @@ end
 -- Intercambiar los hechizos de dos botones (las teclas se quedan en su lugar)
 function B.Swap(class, a, b)
 	local l = editable(class)
+	if l[a][1] == "PET" or l[b][1] == "PET" then return false, "los comandos de mascota no se mueven" end
 	l[a][4], l[b][4] = l[b][4], l[a][4]
+	return true
 end
 
 -- Poner una tecla a un botón; si otro la tenía, se la cambia por la vieja de este.
 function B.SetKey(class, row, key)
 	local l = editable(class)
+	if l[row][1]:find("^PAGE") then return false, "en esta barra van las teclas de la principal: cámbiala ahí" end
 	for _, r in ipairs(l) do if key and r[3] == key and r ~= l[row] then r[3] = l[row][3] end end
 	l[row][3] = key
+	return true
 end
 
 function B.Reset()
@@ -203,17 +256,28 @@ function B.Known()
 	return out
 end
 
--- El plan: { { slot, key, command, spell, base, name }, ... } (spell nil = aún no lo sabes)
+-- El plan: { { bar, slot, key, command, spell, base, name, pet }, ... } (spell nil = aún no lo
+-- sabes; slot nil = comando de mascota; command nil = postura, usa las teclas de la principal)
 function B.Plan(class)
 	local layout = B.Layout(class)
 	if not layout then return nil end
+	local bars = {}
+	for _, b in ipairs(B.Bars(class)) do bars[b.id] = b end
 	local known, out = B.Known(), {}
 	for _, row in ipairs(layout) do
-		local bar, i, key, ids = BAR[row[1]], row[2], row[3], row[4]
-		local p = { slot = bar.first + i - 1, key = key, command = bar.cmd .. i, base = ids[1], name = ids[1] and spellName(ids[1]) }
-		for _, id in ipairs(ids) do
-			local name = spellName(id)
-			if name and known[name] then p.spell, p.name = known[name], name; break end
+		local bar, i, key, list = bars[row[1]], row[2], row[3], row[4]
+		local p = { bar = bar.id, key = key, command = bar.cmd and (bar.cmd .. i) }
+		if bar.pet then
+			local a = B.PET_ACTIONS[i]
+			p.name, p.pet = a[1], "Interface\\Icons\\" .. (a[2] or PET_ICON[class] or "Ability_Hunter_BeastTraining")
+		else
+			p.slot, p.base = bar.first + i - 1, list[1]
+			p.name = p.base and spellName(p.base)
+			if bar.page then p.key = layout[i][3] end -- la tecla del mismo botón de la principal
+			for _, id in ipairs(list) do
+				local name = spellName(id)
+				if name and known[name] then p.spell, p.name = known[name], name; break end
+			end
 		end
 		out[#out + 1] = p
 	end
@@ -262,7 +326,7 @@ function B.Apply()
 	local function keepKey(k) if fresh and backup.keys[k] == nil then backup.keys[k] = GetBindingAction(k) or "" end end
 	local placed, want = 0, 0
 	for _, p in ipairs(plan) do
-		if p.spell then
+		if p.spell and p.slot then
 			want = want + 1
 			if fresh and backup.slots[p.slot] == nil then backup.slots[p.slot] = saveSlot(p.slot) end
 			ClearCursor()
@@ -271,7 +335,7 @@ function B.Apply()
 			ClearCursor() -- lo que estaba ahí se suelta (queda en la copia)
 			if select(2, GetActionInfo(p.slot)) == p.spell then placed = placed + 1 end
 		end
-		if p.key then keepKey(p.key); SetBinding(p.key, p.command) end
+		if p.key and p.command then keepKey(p.key); SetBinding(p.key, p.command) end
 	end
 	if B.UseMove() then for k, cmd in pairs(B.MOVE) do keepKey(k); SetBinding(k, cmd) end end
 	db[who] = backup
@@ -321,10 +385,10 @@ function B.Refresh()
 	local plan = B.Plan(myClass())
 	for i, c in ipairs(cells) do
 		local p = plan and plan[i]
-		local icon = p and p.base and spellIcon(p.spell or p.base)
+		local icon = p and (p.pet or p.base and spellIcon(p.spell or p.base))
 		c.icon:SetTexture(icon or "Interface\\Buttons\\UI-Quickslot2")
 		c.icon:SetDesaturated(p and p.base and not p.spell or false)
-		c.icon:SetAlpha(p and p.base and (p.spell and 1 or 0.45) or 0.6)
+		c.icon:SetAlpha(p and (p.pet and 1 or p.base and (p.spell and 1 or 0.45)) or 0.6)
 		c.key:SetText(p and short(p.key) or "")
 		c.sel:SetShown(pickA == i or capture == i)
 		c.plan = p
@@ -339,22 +403,28 @@ end
 local function tip(c)
 	local p = c.plan
 	GameTooltip:SetOwner(c, "ANCHOR_RIGHT")
-	if p and p.base and GameTooltip.SetSpellByID then GameTooltip:SetSpellByID(p.spell or p.base)
+	if p and p.pet then GameTooltip:SetText(p.name, 1, 1, 1); GameTooltip:AddLine("Comando de tu mascota (su barra aparece cuando la tienes).", 0.8, 0.8, 0.8, true)
+	elseif p and p.base and GameTooltip.SetSpellByID then GameTooltip:SetSpellByID(p.spell or p.base)
 	else GameTooltip:SetText("Vacío", 1, 1, 1) end
 	if p and p.base and not p.spell then GameTooltip:AddLine("Aún no lo sabes: el lugar queda guardado para cuando lo aprendas.", 1, 0.6, 0.25, true) end
 	GameTooltip:AddLine("Tecla: " .. long(p and p.key), 1, 0.82, 0)
-	GameTooltip:AddLine("Clic: elegir y luego clic en otro para intercambiarlos", 0.6, 0.8, 1, true)
-	GameTooltip:AddLine("Clic derecho: cambiar su tecla", 0.6, 0.8, 1, true)
+	if p and not p.pet then GameTooltip:AddLine("Clic: elegir y luego clic en otro para intercambiarlos", 0.6, 0.8, 1, true) end
+	if p and p.command then GameTooltip:AddLine("Clic derecho: cambiar su tecla", 0.6, 0.8, 1, true)
+	elseif p then GameTooltip:AddLine("Usa la tecla del mismo botón de la barra principal.", 0.6, 0.8, 1, true) end
 	GameTooltip:Show()
 end
 
 local function onCell(i, button)
+	local p = cells[i].plan
 	if button == "RightButton" then
-		capture, pickA = i, nil
+		if p and not p.command then say("En esta barra van las teclas de la principal: cámbiala ahí.", true)
+		else capture, pickA = i, nil end
 	elseif pickA and pickA ~= i then
-		B.Swap(myClass(), pickA, i)
+		local ok, why = B.Swap(myClass(), pickA, i)
 		pickA = nil
-		say("Intercambiados. Pulsa «Aplicar en el juego» cuando te guste.")
+		say(ok and "Intercambiados. Pulsa «Aplicar en el juego» cuando te guste." or ("No: " .. why .. "."), not ok)
+	elseif p and p.pet then
+		say("Los comandos de mascota van fijos; con clic derecho le cambias la tecla.")
 	else
 		pickA = pickA ~= i and i or nil
 		if pickA then say("Ahora clic en el botón con el que lo quieres intercambiar.") end
@@ -411,13 +481,19 @@ function B.Build(parent)
 	setDesc:SetPoint("TOPRIGHT", -14, -76)
 	setDesc:SetJustifyH("LEFT")
 
-	local y = -96
-	for b, bar in ipairs(B.BARS) do
-		local label = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	-- las barras de tu clase (con posturas o formas y mascota pueden ser 8): con desplazamiento
+	local scroll = CreateFrame("ScrollFrame", nil, f, "UIPanelScrollFrameTemplate")
+	scroll:SetPoint("TOPLEFT", 0, -92)
+	scroll:SetPoint("BOTTOMRIGHT", -30, 68)
+	local rows = CreateFrame("Frame", nil, scroll)
+	scroll:SetScrollChild(rows)
+	local y, index = -4, 0
+	for _, bar in ipairs(B.Bars(myClass()) or B.BARS) do
+		local label = rows:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 		label:SetPoint("TOPLEFT", 14, y)
 		label:SetText(bar.name)
-		for i = 1, 12 do
-			local c = CreateFrame("Button", nil, f)
+		for i = 1, bar.pet and 10 or 12 do
+			local c = CreateFrame("Button", nil, rows)
 			c:SetSize(SIZE, SIZE)
 			c:SetPoint("TOPLEFT", 14 + (i - 1) * (SIZE + GAP), y - 14)
 			c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
@@ -436,14 +512,16 @@ function B.Build(parent)
 			c.key = c:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
 			c.key:SetPoint("TOPRIGHT", -2, -3)
 			c:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-			local index = (b - 1) * 12 + i
-			c:SetScript("OnClick", function(_, btn) onCell(index, btn) end)
+			index = index + 1
+			local n = index
+			c:SetScript("OnClick", function(_, btn) onCell(n, btn) end)
 			c:SetScript("OnEnter", tip)
 			c:SetScript("OnLeave", function() GameTooltip:Hide() end)
-			cells[index] = c
+			cells[n] = c
 		end
 		y = y - SIZE - 24
 	end
+	rows:SetSize(14 + 12 * (SIZE + GAP), -y)
 
 	local apply = W.OrbButton(f, "Aplicar en el juego", 170, 30, function()
 		local ok, done, placed, want = pcall(B.Apply)
@@ -506,7 +584,7 @@ function B.Build(parent)
 	catcher:Hide()
 	f:SetScript("OnShow", B.Refresh)
 	f:SetScript("OnHide", function() pickA, capture = nil, nil end)
-	if not B.Layout(myClass()) then say("Todavía no tengo una distribución para tu clase (por ahora, cazador).", true) end
+	if not B.Layout(myClass()) then say("Todavía no tengo una distribución para tu clase.", true) end
 	B.Refresh()
 	return f
 end
