@@ -1,378 +1,378 @@
-43	Mine Spider	8	9	3	Araña	0	1429	61.1	47.5
-69	Timber Wolf	2	2	1	Lobo	0	1429	46.1	35.2
-113	Stonetusk Boar	5	6	5	Jabalí	0	1429	32.2	85.5
-118	Prowler	9	10	1	Lobo	0	1429	74.4	39.1
-119	Longsnout	10	11	5	Jabalí	0	1429	25.1	83.1
-154	Greater Fleshripper	16	17	7	Ave carroñera	0	1436	26.7	43
-157	Goretusk	14	15	5	Jabalí	0	1436	45.4	57
-199	Young Fleshripper	10	11	7	Ave carroñera	0	1429	16.8	76.8
-213	Starving Dire Wolf	19	20	1	Lobo	0	1429	41.7	97.2
-217	Venom Web Spider	19	20	3	Araña	0	1431	11.6	46.2
-299	Young Wolf	1	1	1	Lobo	0	1429	45.9	43.3
-330	Princess	9	9	5	Jabalí	0	1429	69.7	79.3
-345	Bellygrub	24	24	5	Jabalí	0	1433	10.6	49.3
-428	Dire Condor	18	19	7	Ave carroñera	0	1433	42.8	34.3
-454	Young Goretusk	12	13	5	Jabalí	0	1429	16.7	76.9
-462	Vultros	26	26	7	Ave carroñera	4	1436	62.1	74.5
-471	Mother Fang	10	10	3	Araña	4	1429	62.1	48.1
-505	Greater Tarantula	19	20	3	Araña	0	1433	50.1	44
-524	Rockhide Boar	7	8	5	Jabalí	0	1429	47.2	79.8
-539	Pygmy Venom Web Spider	18	19	3	Araña	0	1429	73.3	89.2
-547	Great Goretusk	16	17	5	Jabalí	0	1433	11.6	53
-565	Rabid Dire Wolf	20	21	1	Lobo	0	1429	31.3	98.2
-569	Green Recluse	21	22	3	Araña	0	1431	56.1	21.2
-574	Naraxis	27	27	3	Araña	4	1431	86.4	47.6
-628	Black Ravager	24	25	1	Lobo	0	1431	64.7	27.4
-681	Young Stranglethorn Tiger	30	31	2	Felino	0	1434	32.7	10
-682	Stranglethorn Tiger	32	33	2	Felino	0	1434	46	15
-683	Young Panther	30	31	2	Felino	0	1434	41.7	13.1
-684	Shadowmaw Panther	37	38	2	Felino	0	1434	48.7	21.1
-685	Stranglethorn Raptor	33	34	11	Raptor	0	1434	24.2	15.8
-686	Lashtail Raptor	35	36	11	Raptor	0	1434	30.6	23.8
-687	Jungle Stalker	40	41	11	Raptor	0	1434	31.4	42.5
-704	Ragged Timber Wolf	2	2	1	Lobo	0	1426	23.8	78.6
-705	Ragged Young Wolf	1	1	1	Lobo	0	1426	28.5	74.5
-708	Small Crag Boar	3	3	5	Jabalí	0	1426	21.6	69.7
-728	Bhag'thera	40	40	2	Felino	1	1434	47.4	28.7
-729	Sin'Dall	37	37	2	Felino	0	1434	31.5	15.5
-730	Tethis	43	43	11	Raptor	1	1434	28.7	44.9
-731	King Bangalash	43	43	2	Felino	1	1434	38.2	35.6
-736	Panther	32	33	2	Felino	0	1434	28.9	9.8
-756	Skullsplitter Panther	41	42	2	Felino	0	1434	45.6	41.6
-767	Swamp Jaguar	36	37	2	Felino	0	1435	38.7	39.1
-768	Shadow Panther	39	40	2	Felino	0	1435	69.2	24.9
-772	Stranglethorn Tigress	37	38	2	Felino	0	1434	48.7	21.1
-822	Young Forest Bear	8	9	4	Oso	0	1429	26.2	90
-858	Sorrow Spinner	36	37	3	Araña	0	1435	37.7	30.6
-922	Silt Crawler	40	41	8	Cangrejo	0	1435	80.2	7.9
-923	Young Black Ravager	23	24	1	Lobo	0	1431	53	74.1
-930	Black Widow Hatchling	24	25	3	Araña	0	1431	30.9	48.9
-949	Carrion Recluse	25	26	3	Araña	0	1431	17.9	40.9
-1018	Highland Razormaw	27	28	11	Raptor	0	1437	67.3	32.2
-1019	Elder Razormaw	29	29	11	Raptor	0	1417	25.3	98.6
-1020	Mottled Raptor	22	23	11	Raptor	0	1437	23.9	50.4
-1021	Mottled Screecher	24	25	11	Raptor	0	1437	23	56
-1022	Mottled Scytheclaw	25	26	11	Raptor	0	1437	34.5	44.5
-1023	Mottled Razormaw	26	27	11	Raptor	0	1437	33.2	47.7
-1082	Sawtooth Crocolisk	38	39	6	Crocolisco	0	1435	54.9	56.2
-1084	Young Sawtooth Crocolisk	35	36	6	Crocolisco	0	1435	30.9	37
-1085	Elder Stranglethorn Tiger	34	35	2	Felino	0	1434	32.2	19.1
-1087	Sawtooth Snapper	41	42	6	Crocolisco	0	1415	56.5	79.4
-1088	Monstrous Crawler	43	44	8	Cangrejo	0	1415	56.7	79.4
-1108	Mistvale Gorilla	32	33	9	Gorila	0	1434	37.3	17.4
-1109	Fleshripper	13	14	7	Ave carroñera	0	1436	40.1	67.5
-1111	Leech Stalker	21	22	3	Araña	0	1437	54.3	64.5
-1112	Leech Widow	24	24	3	Araña	4	1437	47.3	59.2
-1114	Jungle Thunderer	37	38	9	Gorila	0	1434	44.9	28.3
-1125	Crag Boar	5	6	5	Jabalí	0	1426	42.8	66.6
-1126	Large Crag Boar	6	7	5	Jabalí	0	1426	37.2	51.8
-1127	Elder Crag Boar	7	8	5	Jabalí	0	1426	59.1	59
-1128	Young Black Bear	5	6	4	Oso	0	1426	39.4	61
-1129	Black Bear	6	7	4	Oso	0	1426	65.4	12.9
-1150	River Crocolisk	30	31	6	Crocolisco	0	1434	34.3	10
-1151	Saltwater Crocolisk	35	36	6	Crocolisco	0	1434	22.2	18.3
-1152	Snapjaw Crocolisk	35	36	6	Crocolisco	0	1434	38.5	32
-1184	Cliff Lurker	13	14	3	Araña	0	1432	48	72.6
-1185	Wood Lurker	17	18	3	Araña	0	1432	75.2	36.9
-1186	Elder Black Bear	11	12	4	Oso	0	1432	27.9	12.7
-1188	Grizzled Black Bear	13	14	4	Oso	0	1432	65.8	45.2
-1189	Black Bear Patriarch	16	17	4	Oso	0	1432	72.3	37.6
-1190	Mountain Boar	10	11	5	Jabalí	0	1432	34.1	33.5
-1191	Mangy Mountain Boar	14	15	5	Jabalí	0	1432	62.8	58.9
-1192	Elder Mountain Boar	16	17	5	Jabalí	0	1432	66.2	40
-1194	Mountain Buzzard	15	16	7	Ave carroñera	0	1432	76.2	72.8
-1195	Forest Lurker	10	11	3	Araña	0	1432	28.7	18.9
-1196	Ice Claw Bear	7	8	4	Oso	0	1426	29.2	42.4
-1201	Snow Leopard	7	8	2	Felino	0	1426	28.4	54
-1225	Ol' Sooty	20	20	4	Oso	1	1432	37.9	63.4
-1258	Black Ravager Mastiff	25	26	1	Lobo	0	1431	66.2	33.1
-1353	Sarltooth	29	29	11	Raptor	0	1437	33.3	51.5
-1400	Wetlands Crocolisk	23	24	6	Crocolisco	0	1437	34.1	30.3
-1417	Young Wetlands Crocolisk	21	22	6	Crocolisco	0	1437	65.3	72.2
-1504	Young Night Web Spider	2	3	3	Araña	0	1420	27.8	56.5
-1505	Night Web Spider	3	4	3	Araña	0	1420	24	59.7
-1508	Young Scavenger	1	1	1	Lobo	0	1420	30.2	62.7
-1509	Ragged Scavenger	2	3	1	Lobo	0	1420	35.2	57.6
-1511	Enraged Silverback Gorilla	41	42	9	Gorila	0	1434	35.1	60.8
-1512	Duskbat	1	2	24	Murciélago	0	1420	35.2	70.5
-1513	Mangy Duskbat	3	4	24	Murciélago	0	1420	34.8	65.8
-1553	Greater Duskbat	6	7	24	Murciélago	0	1420	55.3	62.6
-1554	Vampiric Duskbat	8	9	24	Murciélago	0	1420	78.9	70.3
-1555	Vicious Night Web Spider	9	10	3	Araña	0	1420	84.9	51.8
-1557	Elder Mistvale Gorilla	40	41	9	Gorila	0	1434	32.6	65.7
-1558	Silverback Patriarch	42	43	9	Gorila	0	1434	35.8	63.1
-1689	Scarred Crag Boar	9	10	5	Jabalí	0	1426	74.2	49.5
-1693	Loch Crocolisk	14	15	6	Crocolisco	0	1432	55.1	53.9
-1713	Elder Shadowmaw Panther	42	43	2	Felino	0	1434	36.3	55.8
-1765	Worg	10	11	1	Lobo	0	1420	55.8	76.2
-1766	Mottled Worg	11	12	1	Lobo	0	1421	57	9.6
-1778	Ferocious Grizzled Bear	11	12	4	Oso	0	1421	50.6	17.8
-1780	Moss Stalker	12	13	3	Araña	0	1421	35	15.7
-1781	Mist Creeper	13	14	3	Araña	0	1421	35.1	9.6
-1797	Giant Grizzled Bear	12	13	4	Oso	0	1421	42.3	18.5
-1809	Carrion Vulture	50	52	7	Ave carroñera	0	1420	86.4	67.7
-1815	Diseased Black Bear	51	52	4	Oso	0	1420	89	69.3
-1816	Diseased Grizzly	55	56	4	Oso	0	1422	53.3	49.9
-1817	Diseased Wolf	53	54	1	Lobo	0	1420	95.6	61.7
-1821	Carrion Lurker	52	53	3	Araña	0	1420	97	61.7
-1822	Venom Mist Lurker	50	51	3	Araña	0	1420	85.8	69.3
-1824	Plague Lurker	54	55	3	Araña	0	1422	53.3	49.9
-1922	Gray Forest Wolf	7	8	1	Lobo	0	1429	59.8	64.4
-1923	Bloodsnout Worg	16	17	1	Lobo	0	1421	48.6	81.3
-1961	Mangeclaw	11	11	4	Oso	0	1426	78.3	37.8
-1984	Young Thistle Boar	1	2	5	Jabalí	0	1438	55.7	42.4
-1985	Thistle Boar	2	3	5	Jabalí	0	1438	56.1	37.6
-1986	Webwood Spider	3	4	3	Araña	0	1438	57.1	33
-1994	Githyiss the Vile	5	5	3	Araña	0	1438	56.7	26.3
-1995	Strigid Owl	5	6	26	Búho	0	1438	53.3	59.6
-1996	Strigid Screecher	7	8	26	Búho	0	1438	52.9	77.3
-1997	Strigid Hunter	8	9	26	Búho	0	1438	37.9	38.6
-1998	Webwood Lurker	5	6	3	Araña	0	1438	60	59.4
-1999	Webwood Venomfang	7	8	3	Araña	0	1438	45.2	78.1
-2000	Webwood Silkspinner	8	9	3	Araña	0	1438	33.8	32
-2001	Giant Webwood Spider	10	11	3	Araña	0	1438	38	27.9
-2031	Young Nightsaber	1	1	2	Felino	0	1438	61.3	44.9
-2032	Mangy Nightsaber	2	2	2	Felino	0	1438	62.4	38
-2033	Elder Nightsaber	8	9	2	Felino	0	1438	35.3	30
-2034	Feral Nightsaber	10	11	2	Felino	0	1438	40.3	28
-2042	Nightsaber	5	6	2	Felino	0	1438	53.4	62.9
-2043	Nightsaber Stalker	7	8	2	Felino	0	1438	40.5	69.6
-2069	Moonstalker	14	15	2	Felino	0	1439	39.7	69.9
-2070	Moonstalker Runt	10	11	2	Felino	0	1439	45	58
-2071	Moonstalker Matriarch	19	20	2	Felino	0	1439	36.7	90.1
-2089	Giant Wetlands Crocolisk	25	26	6	Crocolisco	0	1437	17.6	60.3
-2163	Thistle Bear	11	12	4	Oso	0	1439	44.4	31.8
-2165	Grizzled Thistle Bear	16	17	4	Oso	0	1439	40.4	81.6
-2172	Strider Clutchmother	20	20	12	Zancaalta	4	1439	34.8	87.3
-2175	Shadowclaw	13	13	2	Felino	4	1439	40.3	40.5
-2231	Pygmy Tide Crawler	9	10	8	Cangrejo	0	1439	37	39.7
-2232	Tide Crawler	12	14	8	Cangrejo	0	1439	36	65.5
-2233	Encrusted Tide Crawler	18	20	8	Cangrejo	0	1439	52.8	18.6
-2234	Young Reef Crawler	10	11	8	Cangrejo	0	1439	35.2	54.2
-2235	Reef Crawler	15	17	8	Cangrejo	0	1439	35.4	72.8
-2236	Raging Reef Crawler	20	21	8	Cangrejo	0	1439	29.4	90.5
-2237	Moonstalker Sire	17	18	2	Felino	0	1439	43.6	82.2
-2321	Foreststrider Fledgling	11	13	12	Zancaalta	0	1439	44.2	29
-2322	Foreststrider	14	16	12	Zancaalta	0	1439	48.5	34
-2323	Giant Foreststrider	17	19	12	Zancaalta	0	1439	36.8	94.5
-2348	Elder Moss Creeper	26	27	3	Araña	0	1417	11.8	39
-2349	Giant Moss Creeper	24	25	3	Araña	0	1416	24.2	78.8
-2350	Forest Moss Creeper	20	21	3	Araña	0	1416	51.5	75.1
-2351	Gray Bear	21	22	4	Oso	0	1416	51.9	69.1
-2354	Vicious Gray Bear	22	23	4	Oso	0	1416	48.3	96.3
-2356	Elder Gray Bear	25	26	4	Oso	0	1416	22.1	74.9
-2384	Starving Mountain Lion	23	24	2	Felino	0	1416	51.3	95.4
-2385	Feral Mountain Lion	27	28	2	Felino	0	1417	6.7	49.7
-2406	Mountain Lion	32	33	2	Felino	0	1416	32.9	81.7
-2407	Hulking Mountain Lion	33	34	2	Felino	0	1416	51.6	23.7
-2476	Large Loch Crocolisk	22	22	6	Crocolisco	4	1432	58.9	31.1
-2505	Saltwater Snapjaw	49	50	21	Tortuga	0	1425	82.2	54
-2521	Skymane Gorilla	50	50	9	Gorila	0	1434	40.6	81.2
-2559	Highland Strider	30	31	11	Raptor	0	1417	40.8	48.3
-2560	Highland Thrasher	33	34	11	Raptor	0	1417	31.4	56.6
-2561	Highland Fleshstalker	36	37	11	Raptor	0	1417	46.1	77.7
-2563	Plains Creeper	32	33	3	Araña	0	1417	41.5	61
-2565	Giant Plains Creeper	35	36	3	Araña	0	1417	41.7	32.1
-2635	Elder Saltwater Crocolisk	38	38	6	Crocolisco	1	1434	25.4	19.2
-2686	Witherbark Broodguard	44	45	3	Araña	0	1425	30.8	70.6
-2727	Crag Coyote	35	36	1	Lobo	0	1418	48.3	36.7
-2728	Feral Crag Coyote	37	38	1	Lobo	0	1418	54.2	58.7
-2729	Elder Crag Coyote	39	40	1	Lobo	0	1418	30.5	64.9
-2730	Rabid Crag Coyote	42	43	1	Lobo	0	1418	70.8	33.1
-2829	Starving Buzzard	35	37	7	Ave carroñera	0	1418	48.9	27.4
-2830	Buzzard	37	39	7	Ave carroñera	0	1418	49.9	61.9
-2831	Giant Buzzard	39	41	7	Ave carroñera	0	1418	16.2	60.1
-2925	Silvermane Howler	45	46	1	Lobo	0	1425	47.6	60
-2926	Silvermane Stalker	47	48	1	Lobo	0	1425	72.9	56.5
-2931	Zaricotl	55	55	7	Ave carroñera	2	1418	31.9	69.7
-2954	Bristleback Battleboar	4	5	5	Jabalí	0	1412	60.3	78.6
-2955	Plainstrider	1	2	12	Zancaalta	0	1412	44.3	84
-2956	Adult Plainstrider	6	7	12	Zancaalta	0	1412	35.1	38.8
-2957	Elder Plainstrider	8	9	12	Zancaalta	0	1412	51.1	41.6
-2958	Prairie Wolf	5	6	1	Lobo	0	1412	37.9	67.5
-2959	Prairie Stalker	7	8	1	Lobo	0	1412	46.4	53.3
-2960	Prairie Wolf Alpha	9	10	1	Lobo	0	1412	48.8	24.2
-2961	Mountain Cougar	3	3	2	Felino	0	1412	51.1	88.7
-2966	Battleboar	3	4	5	Jabalí	0	1412	53.6	84.4
-2969	Wiry Swoop	5	7	7	Ave carroñera	0	1412	35.5	78.5
-2970	Swoop	7	9	7	Ave carroñera	0	1412	42.5	50.2
-2971	Taloned Swoop	8	10	7	Ave carroñera	0	1412	38.4	27.6
-3035	Flatland Cougar	7	8	2	Felino	0	1412	51.1	43.6
-3068	Mazzranache	9	9	12	Zancaalta	4	1412	35.2	48.8
-3098	Mottled Boar	1	2	5	Jabalí	0	1411	42.4	64.3
-3099	Dire Mottled Boar	6	7	5	Jabalí	0	1411	51.9	62.2
-3100	Elder Mottled Boar	8	9	5	Jabalí	0	1411	42.7	17.6
-3106	Pygmy Surf Crawler	5	6	8	Cangrejo	0	1411	54.3	82.7
-3107	Surf Crawler	7	8	8	Cangrejo	0	1411	60.2	24.4
-3108	Encrusted Surf Crawler	9	10	8	Cangrejo	0	1411	57.1	11.6
-3110	Dreadmaw Crocolisk	9	11	6	Crocolisco	0	1411	34.7	53.4
-3121	Durotar Tiger	7	8	2	Felino	0	1411	61.1	90.7
-3124	Scorpid Worker	3	3	20	Escórpido	0	1411	40.5	67.5
-3126	Armored Scorpid	7	8	20	Escórpido	0	1411	36.2	37.2
-3127	Venomtail Scorpid	9	10	20	Escórpido	0	1411	42	20.1
-3226	Corrupted Scorpid	10	11	20	Escórpido	0	1411	36.4	48.4
-3228	Corrupted Surf Crawler	10	11	8	Cangrejo	0	1411	56.9	10.7
-3231	Corrupted Dreadmaw Crocolisk	11	12	6	Crocolisco	0	1411	34.3	52.7
-3241	Savannah Patriarch	15	16	2	Felino	0	1413	43.1	15
-3243	Savannah Highmane	12	13	2	Felino	0	1413	49.9	15.9
-3244	Greater Plainstrider	11	12	12	Zancaalta	0	1413	47.6	14.3
-3245	Ornery Plainstrider	16	17	12	Zancaalta	0	1413	44.4	15.2
-3246	Fleeting Plainstrider	12	13	12	Zancaalta	0	1411	35.1	60.3
-3247	Thunderhawk Hatchling	18	20	27	Serpiente alada	0	1413	42.8	46
-3249	Greater Thunderhawk	23	24	27	Serpiente alada	0	1413	44.7	75.6
-3250	Silithid Creeper	20	21	20	Escórpido	0	1412	71.9	81.8
-3252	Silithid Swarmer	21	22	20	Escórpido	0	1412	71.4	81.1
-3254	Sunscale Lashtail	11	13	11	Raptor	0	1413	47.7	14.5
-3255	Sunscale Screecher	13	15	11	Raptor	0	1413	44.1	41
-3256	Sunscale Scytheclaw	16	18	11	Raptor	0	1413	57.5	54.1
-3257	Ishamuhale	19	19	11	Raptor	0	1413	59.8	30.6
-3281	Sarkoth	4	4	20	Escórpido	0	1411	40.5	66.8
-3415	Savannah Huntress	11	12	2	Felino	0	1413	50	15.4
-3416	Savannah Matriarch	17	18	2	Felino	0	1413	61.9	32.9
-3424	Thunderhawk Cloudscraper	20	22	27	Serpiente alada	0	1413	44.8	63.1
-3425	Savannah Prowler	14	15	2	Felino	0	1413	53.5	15.5
-3461	Oasis Snapjaw	15	16	21	Tortuga	0	1413	46.1	39
-3472	Washte Pawne	25	25	27	Serpiente alada	0	1413	43.2	80.9
-3475	Echeyakee	16	16	2	Felino	0	1413	55.9	17.2
-3503	Silithid Protector	18	19	8	Cangrejo	0	1413	45.5	72.5
-3566	Flatland Prowler	9	9	2	Felino	0	1412	44.3	25.8
-3809	Ashenvale Bear	21	22	4	Oso	0	1413	47.1	4.6
-3810	Elder Ashenvale Bear	25	26	4	Oso	0	1440	62	63.9
-3811	Giant Ashenvale Bear	29	30	4	Oso	0	1440	82.8	47.7
-3820	Wildthorn Venomspitter	24	25	3	Araña	0	1440	57.5	70.1
-3821	Wildthorn Lurker	28	29	3	Araña	0	1440	83.4	48.6
-3823	Ghostpaw Runner	19	20	1	Lobo	0	1439	42	97.3
-3824	Ghostpaw Howler	23	24	1	Lobo	0	1440	58.4	68.3
-3825	Ghostpaw Alpha	27	28	1	Lobo	0	1440	65.5	68.9
-4005	Deepmoss Creeper	16	17	3	Araña	0	1442	54.2	75.6
-4007	Deepmoss Venomspitter	17	18	3	Araña	0	1442	52.9	74.8
-4040	Cave Stalker	21	22	3	Araña	0	1437	49.5	59.9
-4067	Twilight Runner	23	24	2	Felino	0	1442	32	10.3
-4128	Hecklefang Stalker	22	23	25	Hiena	0	1413	44.4	74.8
-4139	Scorpid Terror	33	34	20	Escórpido	0	1441	87.3	69.2
-4140	Scorpid Reaver	31	32	20	Escórpido	0	1441	71.7	56.7
-4142	Sparkleshell Tortoise	30	31	21	Tortuga	0	1441	82.4	54.3
-4143	Sparkleshell Snapper	34	35	21	Tortuga	0	1441	82.3	54.9
-4144	Sparkleshell Borer	32	33	21	Tortuga	0	1441	72.4	88.8
-4154	Salt Flats Scavenger	30	32	7	Ave carroñera	0	1441	87.9	65.4
-4158	Salt Flats Vulture	32	34	7	Ave carroñera	0	1441	78.7	89.5
-4249	Pesterhide Snarler	28	29	25	Hiena	0	1413	35.8	87.4
-4264	Deepmoss Matriarch	22	22	3	Araña	0	1442	53.3	73.6
-4356	Bloodfen Razormaw	39	40	11	Raptor	0	1413	52.2	87.3
-4357	Bloodfen Lashtail	40	41	11	Raptor	0	1413	52.5	87.4
-4376	Darkmist Spider	35	36	3	Araña	0	1413	51.5	64.9
-4377	Darkmist Lurker	37	38	3	Araña	0	1413	52.1	65.6
-4378	Darkmist Recluse	36	37	3	Araña	0	1413	51.5	65.1
-4379	Darkmist Silkspinner	38	39	3	Araña	0	1413	51.7	65.2
-4380	Darkmist Widow	40	40	3	Araña	4	1413	51.6	64.5
-4396	Mudrock Tortoise	36	37	21	Tortuga	0	1413	66.8	59.6
-4397	Mudrock Spikeshell	37	38	21	Tortuga	0	1413	64.9	58.6
-4398	Mudrock Burrower	39	40	21	Tortuga	0	1445	48.5	39.8
-4399	Mudrock Borer	42	43	21	Tortuga	0	1445	59.6	63.6
-4400	Mudrock Snapjaw	41	42	21	Tortuga	0	1445	59.9	52.8
-4411	Darkfang Lurker	36	37	3	Araña	0	1413	54.8	77.2
-4412	Darkfang Creeper	38	39	3	Araña	0	1413	54.3	82.8
-4413	Darkfang Spider	35	36	3	Araña	0	1445	42.7	13.9
-4414	Darkfang Venomspitter	37	38	3	Araña	0	1413	54	61.6
-4415	Giant Darkfang Spider	40	41	3	Araña	0	1445	50.3	48.2
-4548	Steelsnap	30	30	25	Hiena	0	1413	37.9	91.2
-4660	Maraudine Bonepaw	37	38	25	Hiena	0	1443	39.7	61.4
-4662	Magram Bonepaw	37	38	25	Hiena	0	1443	65.4	77.3
-4690	Rabid Bonepaw	36	38	25	Hiena	0	1443	39.9	41.7
-4696	Scorpashi Snapper	30	31	20	Escórpido	0	1442	26.3	82.1
-4697	Scorpashi Lasher	34	35	20	Escórpido	0	1443	37.5	73.8
-4699	Scorpashi Venomlash	38	39	20	Escórpido	0	1443	28.9	82.3
-4841	Deadmire	45	45	6	Crocolisco	0	1445	50.2	52.7
-5260	Groddoc Ape	42	43	9	Gorila	0	1444	58	58
-5262	Groddoc Thunderer	49	50	9	Gorila	0	1444	41.3	16.6
-5268	Ironfur Bear	41	42	4	Oso	0	1441	8	7.6
-5272	Grizzled Ironfur Bear	44	45	4	Oso	0	1444	69.8	61.1
-5274	Ironfur Patriarch	48	49	4	Oso	0	1444	49.8	28.5
-5349	Arash-ethis	49	49	27	Serpiente alada	4	1444	44.8	25
-5352	Old Grizzlegut	43	43	4	Oso	4	1444	59.5	59.4
-5427	Rabid Blisterpaw	47	48	25	Hiena	0	1446	43.4	51.2
-5428	Roc	41	43	7	Ave carroñera	0	1446	49.4	36.1
-5429	Fire Roc	43	45	7	Ave carroñera	0	1446	43.8	40.4
-5430	Searing Roc	47	49	7	Ave carroñera	0	1446	41.4	63.8
-5431	Surf Glider	48	50	21	Tortuga	0	1446	48.4	87.9
-5432	Giant Surf Glider	48	50	21	Tortuga	1	1446	48.4	86.5
-5823	Death Flayer	11	11	20	Escórpido	4	1411	36.5	49.7
-5828	Humar the Pridelord	23	23	2	Felino	2	1413	62.1	33.3
-5842	Takk the Leaper	19	19	11	Raptor	2	1413	59.6	8.3
-5856	Glassweb Spider	43	45	3	Araña	0	1427	61.7	52.2
-5858	Greater Lava Spider	47	49	3	Araña	0	1427	23.2	76.3
-5865	Dishu	13	13	2	Felino	4	1413	49.6	15.8
-5937	Vile Sting	35	35	20	Escórpido	2	1441	69.5	65.4
-5982	Black Slayer	46	48	7	Ave carroñera	0	1419	55.7	36.2
-5983	Bonepicker	49	50	7	Ave carroñera	0	1419	54	37.7
-5984	Starving Snickerfang	45	46	25	Hiena	0	1419	46.6	20.7
-5985	Snickerfang Hyena	49	50	25	Hiena	0	1419	52	39
-5988	Scorpok Stinger	50	51	20	Escórpido	0	1419	48.4	22.5
-5992	Ashmane Boar	48	49	5	Jabalí	0	1419	58.2	28.8
-6013	Wayward Buzzard	35	37	7	Ave carroñera	0	1418	43.5	53
-6369	Coralshell Tortoise	50	52	21	Tortuga	0	1447	84.3	10.7
-6513	Un'Goro Stomper	51	52	9	Gorila	0	1449	67.9	14.9
-6514	Un'Goro Gorilla	50	51	9	Gorila	0	1449	67.9	14.9
-6516	Un'Goro Thunderer	52	53	9	Gorila	0	1449	67.9	14.9
-6788	Den Mother	18	19	4	Oso	0	1439	51.5	38.3
-7055	Blackrock Worg	54	55	1	Lobo	0	1428	48.9	58.1
-7319	Lady Sathrah	12	12	3	Araña	0	1438	48.1	25.5
-7430	Frostsaber Cub	55	56	2	Felino	0	1452	48.5	7.8
-7431	Frostsaber	56	57	2	Felino	0	1452	55	12.9
-7432	Frostsaber Stalker	59	60	2	Felino	0	1452	49.1	16.9
-7433	Frostsaber Huntress	58	59	2	Felino	0	1452	49.5	7.8
-7434	Frostsaber Pride Watcher	59	60	2	Felino	0	1452	50.7	8.1
-7443	Shardtooth Mauler	55	56	4	Oso	0	1452	59.9	41.9
-7444	Shardtooth Bear	53	54	4	Oso	0	1452	39.3	38.7
-7445	Elder Shardtooth	57	58	4	Oso	0	1452	60.1	14.4
-7446	Rabid Shardtooth	59	60	4	Oso	0	1452	57	71.1
-7455	Winterspring Owl	54	56	26	Búho	0	1452	58.8	30
-7456	Winterspring Screecher	57	59	26	Búho	0	1452	60.6	60.7
-7803	Scorpid Duneburrower	46	47	20	Escórpido	0	1446	61.3	54
-8207	Greater Firebird	46	46	7	Ave carroñera	4	1446	42	34.6
-8213	Ironback	51	51	21	Tortuga	4	1425	81.5	49.2
-8299	Spiteflayer	52	52	7	Ave carroñera	4	1419	58.6	35
-8300	Ravage	51	51	25	Hiena	4	1419	60.5	36.6
-8301	Clack the Reaver	53	53	20	Escórpido	4	1419	54.6	30.7
-8303	Grunter	50	50	5	Jabalí	4	1419	56.5	29.4
-8600	Plaguebat	53	55	24	Murciélago	0	1422	75.4	56.2
-8601	Noxious Plaguebat	54	56	24	Murciélago	0	1423	43.1	50.5
-8602	Monstrous Plaguebat	56	58	24	Murciélago	0	1423	17	29.4
-8956	Angerclaw Bear	47	48	4	Oso	0	1440	57.4	25.5
-8957	Angerclaw Grizzly	51	52	4	Oso	0	1448	50.4	12.6
-8958	Angerclaw Mauler	49	50	4	Oso	0	1448	44	65.3
-8959	Felpaw Wolf	47	48	1	Lobo	0	1440	54.9	27
-8960	Felpaw Scavenger	49	50	1	Lobo	0	1439	52.3	62
-8961	Felpaw Ravager	51	52	1	Lobo	0	1448	53.3	27.6
-9622	U'cha	55	55	9	Gorila	0	1449	68.1	12.6
-9690	Ember Worg	51	52	1	Lobo	0	1428	89.6	51.2
-9694	Slavering Ember Worg	53	54	1	Lobo	0	1428	58.4	63.9
-9695	Deathlash Scorpid	54	55	20	Escórpido	0	1428	48.9	28.7
-9697	Giant Ember Worg	55	56	1	Lobo	0	1428	23.6	59.5
-9698	Firetail Scorpid	56	57	20	Escórpido	0	1428	28.1	56.3
-10200	Rak'shiri	57	57	2	Felino	4	1452	51.1	10.8
-10737	Shy-Rotam	60	60	2	Felino	1	1452	49.8	9.8
-10806	Ursius	56	56	4	Oso	1	1452	60.9	32.9
-10882	Arikara	28	28	27	Serpiente alada	1	1441	38.1	35.4
-10981	Frostwolf	50	51	1	Lobo	0	1459	45.1	52.7
-11735	Stonelash Scorpid	54	55	20	Escórpido	0	1449	9.7	42.4
-11736	Stonelash Pincer	56	56	20	Escórpido	0	1449	7.5	57.7
-11737	Stonelash Flayer	57	58	20	Escórpido	0	1449	9.7	73.4
-11738	Sand Skitterer	55	56	3	Araña	0	1449	10.2	41.4
-11739	Rock Stalker	57	58	3	Araña	0	1451	28.7	76.6
-11921	Besseleth	21	21	3	Araña	1	1442	52.5	73
-12037	Ursol'lok	31	31	4	Oso	4	1440	83.4	48.5
-12347	Enraged Reef Crawler	30	32	8	Cangrejo	0	1443	33.5	31.3
-12431	Gorefang	13	13	1	Lobo	4	1421	46.1	25
-12432	Old Vicejaw	14	14	4	Oso	4	1421	51.2	64.8
-12433	Krethis Shadowspinner	15	15	3	Araña	4	1421	35.4	17.7
-14123	Steeljaw Snapper	42	43	21	Tortuga	0	1446	68.1	36.3
-14266	Shanda the Spinner	19	19	3	Araña	4	1432	78.1	52.4
-14268	Lord Condar	15	16	7	Ave carroñera	4	1432	77.7	73.6
-14279	Creepthess	24	24	3	Araña	4	1424	39.1	52.8
-14280	Big Samras	27	27	4	Oso	4	1417	22.2	24.6
-14339	Death Howl	49	49	1	Lobo	4	1448	47.9	74.8
-14344	Mongress	50	50	4	Oso	4	1448	39.8	80.3
-14430	Duskstalker	9	9	2	Felino	4	1438	54.2	76.4
-14476	Krellack	56	56	20	Escórpido	4	1451	63.2	16.7
-1811	Plaguewing Vulture	56	58	7	Ave carroñera	0	1422	56.8	78.7
+43	Mine Spider	8	9	3	Araña	0	1429	61.1	47.5	368	2000
+69	Timber Wolf	2	2	1	Lobo	0	1429	46.1	35.2	604	2000
+113	Stonetusk Boar	5	6	5	Jabalí	0	1429	32.2	85.5	503	2000
+118	Prowler	9	10	1	Lobo	0	1429	74.4	39.1	11415	1500
+119	Longsnout	10	11	5	Jabalí	0	1429	25.1	83.1	381	2000
+154	Greater Fleshripper	16	17	7	Ave carroñera	0	1436	26.7	43	1105	2000
+157	Goretusk	14	15	5	Jabalí	0	1436	45.4	57	3027	2000
+199	Young Fleshripper	10	11	7	Ave carroñera	0	1429	16.8	76.8	410	2000
+213	Starving Dire Wolf	19	20	1	Lobo	0	1429	41.7	97.2	801	2000
+217	Venom Web Spider	19	20	3	Araña	0	1431	11.6	46.2	955	2000
+299	Young Wolf	1	1	1	Lobo	0	1429	45.9	43.3	447	2000
+330	Princess	9	9	5	Jabalí	0	1429	69.7	79.3	8871	2000
+345	Bellygrub	24	24	5	Jabalí	0	1433	10.6	49.3	703	2000
+428	Dire Condor	18	19	7	Ave carroñera	0	1433	42.8	34.3	490	2000
+454	Young Goretusk	12	13	5	Jabalí	0	1429	16.7	76.9	8871	2000
+462	Vultros	26	26	7	Ave carroñera	4	1436	62.1	74.5	507	2000
+471	Mother Fang	10	10	3	Araña	4	1429	62.1	48.1	2541	2000
+505	Greater Tarantula	19	20	3	Araña	0	1433	50.1	44	520	2000
+524	Rockhide Boar	7	8	5	Jabalí	0	1429	47.2	79.8	389	2000
+539	Pygmy Venom Web Spider	18	19	3	Araña	0	1429	73.3	89.2	958	2000
+547	Great Goretusk	16	17	5	Jabalí	0	1433	11.6	53	3035	2000
+565	Rabid Dire Wolf	20	21	1	Lobo	0	1429	31.3	98.2	802	2000
+569	Green Recluse	21	22	3	Araña	0	1431	56.1	21.2	2541	2000
+574	Naraxis	27	27	3	Araña	4	1431	86.4	47.6	963	2000
+628	Black Ravager	24	25	1	Lobo	0	1431	64.7	27.4	741	2000
+681	Young Stranglethorn Tiger	30	31	2	Felino	0	1434	32.7	10	598	1300
+682	Stranglethorn Tiger	32	33	2	Felino	0	1434	46	15	320	1300
+683	Young Panther	30	31	2	Felino	0	1434	41.7	13.1	2437	1300
+684	Shadowmaw Panther	37	38	2	Felino	0	1434	48.7	21.1	633	1500
+685	Stranglethorn Raptor	33	34	11	Raptor	0	1434	24.2	15.8	788	2000
+686	Lashtail Raptor	35	36	11	Raptor	0	1434	30.6	23.8	788	2000
+687	Jungle Stalker	40	41	11	Raptor	0	1434	31.4	42.5	11317	2000
+704	Ragged Timber Wolf	2	2	1	Lobo	0	1426	23.8	78.6	11416	2000
+705	Ragged Young Wolf	1	1	1	Lobo	0	1426	28.5	74.5	855	2000
+708	Small Crag Boar	3	3	5	Jabalí	0	1426	21.6	69.7	607	2000
+728	Bhag'thera	40	40	2	Felino	1	1434	47.4	28.7	613	1500
+729	Sin'Dall	37	37	2	Felino	0	1434	31.5	15.5	471	1300
+730	Tethis	43	43	11	Raptor	1	1434	28.7	44.9	8472	2000
+731	King Bangalash	43	43	2	Felino	1	1434	38.2	35.6	616	1400
+736	Panther	32	33	2	Felino	0	1434	28.9	9.8	599	1300
+756	Skullsplitter Panther	41	42	2	Felino	0	1434	45.6	41.6	633	2000
+767	Swamp Jaguar	36	37	2	Felino	0	1435	38.7	39.1	632	1200
+768	Shadow Panther	39	40	2	Felino	0	1435	69.2	24.9	633	1600
+772	Stranglethorn Tigress	37	38	2	Felino	0	1434	48.7	21.1	614	1300
+822	Young Forest Bear	8	9	4	Oso	0	1429	26.2	90	1006	2500
+858	Sorrow Spinner	36	37	3	Araña	0	1435	37.7	30.6	2543	2000
+922	Silt Crawler	40	41	8	Cangrejo	0	1435	80.2	7.9	9571	2000
+923	Young Black Ravager	23	24	1	Lobo	0	1431	53	74.1	246	2000
+930	Black Widow Hatchling	24	25	3	Araña	0	1431	30.9	48.9	368	2000
+949	Carrion Recluse	25	26	3	Araña	0	1431	17.9	40.9	545	2000
+1018	Highland Razormaw	27	28	11	Raptor	0	1437	67.3	32.2	180	2000
+1019	Elder Razormaw	29	29	11	Raptor	0	1417	25.3	98.6	788	2000
+1020	Mottled Raptor	22	23	11	Raptor	0	1437	23.9	50.4	960	2000
+1021	Mottled Screecher	24	25	11	Raptor	0	1437	23	56	677	2000
+1022	Mottled Scytheclaw	25	26	11	Raptor	0	1437	34.5	44.5	648	2000
+1023	Mottled Razormaw	26	27	11	Raptor	0	1437	33.2	47.7	949	2000
+1082	Sawtooth Crocolisk	38	39	6	Crocolisco	0	1435	54.9	56.2	807	2000
+1084	Young Sawtooth Crocolisk	35	36	6	Crocolisco	0	1435	30.9	37	814	2000
+1085	Elder Stranglethorn Tiger	34	35	2	Felino	0	1434	32.2	19.1	698	1300
+1087	Sawtooth Snapper	41	42	6	Crocolisco	0	1415	56.5	79.4	815	2000
+1088	Monstrous Crawler	43	44	8	Cangrejo	0	1415	56.7	79.4	699	2000
+1108	Mistvale Gorilla	32	33	9	Gorila	0	1434	37.3	17.4	843	2000
+1109	Fleshripper	13	14	7	Ave carroñera	0	1436	40.1	67.5	2305	2000
+1111	Leech Stalker	21	22	3	Araña	0	1437	54.3	64.5	711	2000
+1112	Leech Widow	24	24	3	Araña	4	1437	47.3	59.2	955	2000
+1114	Jungle Thunderer	37	38	9	Gorila	0	1434	44.9	28.3	845	2000
+1125	Crag Boar	5	6	5	Jabalí	0	1426	42.8	66.6	607	2000
+1126	Large Crag Boar	6	7	5	Jabalí	0	1426	37.2	51.8	381	2000
+1127	Elder Crag Boar	7	8	5	Jabalí	0	1426	59.1	59	744	2000
+1128	Young Black Bear	5	6	4	Oso	0	1426	39.4	61	8843	2000
+1129	Black Bear	6	7	4	Oso	0	1426	65.4	12.9	719	1950
+1150	River Crocolisk	30	31	6	Crocolisco	0	1434	34.3	10	1039	2000
+1151	Saltwater Crocolisk	35	36	6	Crocolisco	0	1434	22.2	18.3	2548	2000
+1152	Snapjaw Crocolisk	35	36	6	Crocolisco	0	1434	38.5	32	833	2000
+1184	Cliff Lurker	13	14	3	Araña	0	1432	48	72.6	827	2000
+1185	Wood Lurker	17	18	3	Araña	0	1432	75.2	36.9	520	2000
+1186	Elder Black Bear	11	12	4	Oso	0	1432	27.9	12.7	707	2000
+1188	Grizzled Black Bear	13	14	4	Oso	0	1432	65.8	45.2	762	2000
+1189	Black Bear Patriarch	16	17	4	Oso	0	1432	72.3	37.6	762	2000
+1190	Mountain Boar	10	11	5	Jabalí	0	1432	34.1	33.5	704	2000
+1191	Mangy Mountain Boar	14	15	5	Jabalí	0	1432	62.8	58.9	3027	2000
+1192	Elder Mountain Boar	16	17	5	Jabalí	0	1432	66.2	40	1208	2000
+1194	Mountain Buzzard	15	16	7	Ave carroñera	0	1432	76.2	72.8	410	2000
+1195	Forest Lurker	10	11	3	Araña	0	1432	28.7	18.9	827	2000
+1196	Ice Claw Bear	7	8	4	Oso	0	1426	29.2	42.4	8840	2000
+1201	Snow Leopard	7	8	2	Felino	0	1426	28.4	54	954	2000
+1225	Ol' Sooty	20	20	4	Oso	1	1432	37.9	63.4	706	2000
+1258	Black Ravager Mastiff	25	26	1	Lobo	0	1431	66.2	33.1	9562	2000
+1353	Sarltooth	29	29	11	Raptor	0	1437	33.3	51.5	755	2000
+1400	Wetlands Crocolisk	23	24	6	Crocolisco	0	1437	34.1	30.3	1036	2000
+1417	Young Wetlands Crocolisk	21	22	6	Crocolisco	0	1437	65.3	72.2	1035	2000
+1504	Young Night Web Spider	2	3	3	Araña	0	1420	27.8	56.5	513	2000
+1505	Night Web Spider	3	4	3	Araña	0	1420	24	59.7	30	2000
+1508	Young Scavenger	1	1	1	Lobo	0	1420	30.2	62.7	447	2000
+1509	Ragged Scavenger	2	3	1	Lobo	0	1420	35.2	57.6	604	2000
+1511	Enraged Silverback Gorilla	41	42	9	Gorila	0	1434	35.1	60.8	837	2000
+1512	Duskbat	1	2	24	Murciélago	0	1420	35.2	70.5	4732	2000
+1513	Mangy Duskbat	3	4	24	Murciélago	0	1420	34.8	65.8	9535	2000
+1553	Greater Duskbat	6	7	24	Murciélago	0	1420	55.3	62.6	4734	2000
+1554	Vampiric Duskbat	8	9	24	Murciélago	0	1420	78.9	70.3	8808	2000
+1555	Vicious Night Web Spider	9	10	3	Araña	0	1420	84.9	51.8	368	2000
+1557	Elder Mistvale Gorilla	40	41	9	Gorila	0	1434	32.6	65.7	838	2000
+1558	Silverback Patriarch	42	43	9	Gorila	0	1434	35.8	63.1	844	2000
+1689	Scarred Crag Boar	9	10	5	Jabalí	0	1426	74.2	49.5	193	2000
+1693	Loch Crocolisk	14	15	6	Crocolisco	0	1432	55.1	53.9	1034	2000
+1713	Elder Shadowmaw Panther	42	43	2	Felino	0	1434	36.3	55.8	11452	1500
+1765	Worg	10	11	1	Lobo	0	1420	55.8	76.2	11421	2000
+1766	Mottled Worg	11	12	1	Lobo	0	1421	57	9.6	246	2000
+1778	Ferocious Grizzled Bear	11	12	4	Oso	0	1421	50.6	17.8	902	2000
+1780	Moss Stalker	12	13	3	Araña	0	1421	35	15.7	827	2000
+1781	Mist Creeper	13	14	3	Araña	0	1421	35.1	9.6	760	2000
+1797	Giant Grizzled Bear	12	13	4	Oso	0	1421	42.3	18.5	820	2000
+1809	Carrion Vulture	50	52	7	Ave carroñera	0	1420	86.4	67.7	1105	2000
+1815	Diseased Black Bear	51	52	4	Oso	0	1420	89	69.3	1082	2000
+1816	Diseased Grizzly	55	56	4	Oso	0	1422	53.3	49.9	1083	2000
+1817	Diseased Wolf	53	54	1	Lobo	0	1420	95.6	61.7	4124	2000
+1821	Carrion Lurker	52	53	3	Araña	0	1420	97	61.7	1091	2000
+1822	Venom Mist Lurker	50	51	3	Araña	0	1420	85.8	69.3	1087	2000
+1824	Plague Lurker	54	55	3	Araña	0	1422	53.3	49.9	1088	2000
+1922	Gray Forest Wolf	7	8	1	Lobo	0	1429	59.8	64.4	380	1700
+1923	Bloodsnout Worg	16	17	1	Lobo	0	1421	48.6	81.3	741	2000
+1961	Mangeclaw	11	11	4	Oso	0	1426	78.3	37.8	913	2000
+1984	Young Thistle Boar	1	2	5	Jabalí	0	1438	55.7	42.4	8869	2000
+1985	Thistle Boar	2	3	5	Jabalí	0	1438	56.1	37.6	6807	2000
+1986	Webwood Spider	3	4	3	Araña	0	1438	57.1	33	709	2000
+1994	Githyiss the Vile	5	5	3	Araña	0	1438	56.7	26.3	759	2000
+1995	Strigid Owl	5	6	26	Búho	0	1438	53.3	59.6	10832	2000
+1996	Strigid Screecher	7	8	26	Búho	0	1438	52.9	77.3	4877	2000
+1997	Strigid Hunter	8	9	26	Búho	0	1438	37.9	38.6	10830	2000
+1998	Webwood Lurker	5	6	3	Araña	0	1438	60	59.4	760	2000
+1999	Webwood Venomfang	7	8	3	Araña	0	1438	45.2	78.1	759	2000
+2000	Webwood Silkspinner	8	9	3	Araña	0	1438	33.8	32	1989	2000
+2001	Giant Webwood Spider	10	11	3	Araña	0	1438	38	27.9	6808	2000
+2031	Young Nightsaber	1	1	2	Felino	0	1438	61.3	44.9	11454	2000
+2032	Mangy Nightsaber	2	2	2	Felino	0	1438	62.4	38	11448	2000
+2033	Elder Nightsaber	8	9	2	Felino	0	1438	35.3	30	3030	1400
+2034	Feral Nightsaber	10	11	2	Felino	0	1438	40.3	28	3030	1500
+2042	Nightsaber	5	6	2	Felino	0	1438	53.4	62.9	6805	1400
+2043	Nightsaber Stalker	7	8	2	Felino	0	1438	40.5	69.6	14318	1400
+2069	Moonstalker	14	15	2	Felino	0	1439	39.7	69.9	321	1300
+2070	Moonstalker Runt	10	11	2	Felino	0	1439	45	58	11449	1300
+2071	Moonstalker Matriarch	19	20	2	Felino	0	1439	36.7	90.1	3031	1300
+2089	Giant Wetlands Crocolisk	25	26	6	Crocolisco	0	1437	17.6	60.3	925	2000
+2163	Thistle Bear	11	12	4	Oso	0	1439	44.4	31.8	1006	2000
+2165	Grizzled Thistle Bear	16	17	4	Oso	0	1439	40.4	81.6	14316	2000
+2172	Strider Clutchmother	20	20	12	Zancaalta	4	1439	34.8	87.3	38	2000
+2175	Shadowclaw	13	13	2	Felino	4	1439	40.3	40.5	3030	1500
+2231	Pygmy Tide Crawler	9	10	8	Cangrejo	0	1439	37	39.7	1000	2000
+2232	Tide Crawler	12	14	8	Cangrejo	0	1439	36	65.5	979	2000
+2233	Encrusted Tide Crawler	18	20	8	Cangrejo	0	1439	52.8	18.6	9566	2000
+2234	Young Reef Crawler	10	11	8	Cangrejo	0	1439	35.2	54.2	999	2000
+2235	Reef Crawler	15	17	8	Cangrejo	0	1439	35.4	72.8	981	2000
+2236	Raging Reef Crawler	20	21	8	Cangrejo	0	1439	29.4	90.5	1001	2000
+2237	Moonstalker Sire	17	18	2	Felino	0	1439	43.6	82.2	11450	1300
+2321	Foreststrider Fledgling	11	13	12	Zancaalta	0	1439	44.2	29	1042	2000
+2322	Foreststrider	14	16	12	Zancaalta	0	1439	48.5	34	178	2000
+2323	Giant Foreststrider	17	19	12	Zancaalta	0	1439	36.8	94.5	1283	2000
+2348	Elder Moss Creeper	26	27	3	Araña	0	1417	11.8	39	8014	2000
+2349	Giant Moss Creeper	24	25	3	Araña	0	1416	24.2	78.8	6808	2000
+2350	Forest Moss Creeper	20	21	3	Araña	0	1416	51.5	75.1	1989	2000
+2351	Gray Bear	21	22	4	Oso	0	1416	51.9	69.1	806	2000
+2354	Vicious Gray Bear	22	23	4	Oso	0	1416	48.3	96.3	1007	2000
+2356	Elder Gray Bear	25	26	4	Oso	0	1416	22.1	74.9	3201	2000
+2384	Starving Mountain Lion	23	24	2	Felino	0	1416	51.3	95.4	1059	1200
+2385	Feral Mountain Lion	27	28	2	Felino	0	1417	6.7	49.7	1056	1200
+2406	Mountain Lion	32	33	2	Felino	0	1416	32.9	81.7	1058	1400
+2407	Hulking Mountain Lion	33	34	2	Felino	0	1416	51.6	23.7	2300	1400
+2476	Large Loch Crocolisk	22	22	6	Crocolisco	4	1432	58.9	31.1	831	2000
+2505	Saltwater Snapjaw	49	50	21	Tortuga	0	1425	82.2	54	5027	2000
+2521	Skymane Gorilla	50	50	9	Gorila	0	1434	40.6	81.2	809	2000
+2559	Highland Strider	30	31	11	Raptor	0	1417	40.8	48.3	11316	2000
+2560	Highland Thrasher	33	34	11	Raptor	0	1417	31.4	56.6	180	2000
+2561	Highland Fleshstalker	36	37	11	Raptor	0	1417	46.1	77.7	961	2000
+2563	Plains Creeper	32	33	3	Araña	0	1417	41.5	61	1103	2000
+2565	Giant Plains Creeper	35	36	3	Araña	0	1417	41.7	32.1	1104	2000
+2635	Elder Saltwater Crocolisk	38	38	6	Crocolisco	1	1434	25.4	19.2	1038	2000
+2686	Witherbark Broodguard	44	45	3	Araña	0	1425	30.8	70.6	1157	2000
+2727	Crag Coyote	35	36	1	Lobo	0	1418	48.3	36.7	161	2000
+2728	Feral Crag Coyote	37	38	1	Lobo	0	1418	54.2	58.7	557	2000
+2729	Elder Crag Coyote	39	40	1	Lobo	0	1418	30.5	64.9	1164	2000
+2730	Rabid Crag Coyote	42	43	1	Lobo	0	1418	70.8	33.1	161	2000
+2829	Starving Buzzard	35	37	7	Ave carroñera	0	1418	48.9	27.4	10824	2000
+2830	Buzzard	37	39	7	Ave carroñera	0	1418	49.9	61.9	1105	2000
+2831	Giant Buzzard	39	41	7	Ave carroñera	0	1418	16.2	60.1	1106	2000
+2925	Silvermane Howler	45	46	1	Lobo	0	1425	47.6	60	11417	2000
+2926	Silvermane Stalker	47	48	1	Lobo	0	1425	72.9	56.5	11418	2000
+2931	Zaricotl	55	55	7	Ave carroñera	2	1418	31.9	69.7	1210	2000
+2954	Bristleback Battleboar	4	5	5	Jabalí	0	1412	60.3	78.6	6807	2000
+2955	Plainstrider	1	2	12	Zancaalta	0	1412	44.3	84	1219	2000
+2956	Adult Plainstrider	6	7	12	Zancaalta	0	1412	35.1	38.8	1220	2000
+2957	Elder Plainstrider	8	9	12	Zancaalta	0	1412	51.1	41.6	1221	2000
+2958	Prairie Wolf	5	6	1	Lobo	0	1412	37.9	67.5	1100	1500
+2959	Prairie Stalker	7	8	1	Lobo	0	1412	46.4	53.3	643	1500
+2960	Prairie Wolf Alpha	9	10	1	Lobo	0	1412	48.8	24.2	161	1400
+2961	Mountain Cougar	3	3	2	Felino	0	1412	51.1	88.7	11451	2000
+2966	Battleboar	3	4	5	Jabalí	0	1412	53.6	84.4	8869	2000
+2969	Wiry Swoop	5	7	7	Ave carroñera	0	1412	35.5	78.5	1228	2000
+2970	Swoop	7	9	7	Ave carroñera	0	1412	42.5	50.2	1229	2000
+2971	Taloned Swoop	8	10	7	Ave carroñera	0	1412	38.4	27.6	10824	2000
+3035	Flatland Cougar	7	8	2	Felino	0	1412	51.1	43.6	1059	2000
+3068	Mazzranache	9	9	12	Zancaalta	4	1412	35.2	48.8	1961	2000
+3098	Mottled Boar	1	2	5	Jabalí	0	1411	42.4	64.3	503	2000
+3099	Dire Mottled Boar	6	7	5	Jabalí	0	1411	51.9	62.2	381	2000
+3100	Elder Mottled Boar	8	9	5	Jabalí	0	1411	42.7	17.6	193	2000
+3106	Pygmy Surf Crawler	5	6	8	Cangrejo	0	1411	54.3	82.7	1307	2000
+3107	Surf Crawler	7	8	8	Cangrejo	0	1411	60.2	24.4	1938	2000
+3108	Encrusted Surf Crawler	9	10	8	Cangrejo	0	1411	57.1	11.6	999	2000
+3110	Dreadmaw Crocolisk	9	11	6	Crocolisco	0	1411	34.7	53.4	1250	2000
+3121	Durotar Tiger	7	8	2	Felino	0	1411	61.1	90.7	598	1300
+3124	Scorpid Worker	3	3	20	Escórpido	0	1411	40.5	67.5	2485	2000
+3126	Armored Scorpid	7	8	20	Escórpido	0	1411	36.2	37.2	2487	2000
+3127	Venomtail Scorpid	9	10	20	Escórpido	0	1411	42	20.1	2732	2000
+3226	Corrupted Scorpid	10	11	20	Escórpido	0	1411	36.4	48.4	2488	2000
+3228	Corrupted Surf Crawler	10	11	8	Cangrejo	0	1411	56.9	10.7	1000	2000
+3231	Corrupted Dreadmaw Crocolisk	11	12	6	Crocolisco	0	1411	34.3	52.7	1034	2000
+3241	Savannah Patriarch	15	16	2	Felino	0	1413	43.1	15	1977	1300
+3243	Savannah Highmane	12	13	2	Felino	0	1413	49.9	15.9	1973	1500
+3244	Greater Plainstrider	11	12	12	Zancaalta	0	1413	47.6	14.3	178	2000
+3245	Ornery Plainstrider	16	17	12	Zancaalta	0	1413	44.4	15.2	6076	1300
+3246	Fleeting Plainstrider	12	13	12	Zancaalta	0	1411	35.1	60.3	1284	2000
+3247	Thunderhawk Hatchling	18	20	27	Serpiente alada	0	1413	42.8	46	1742	2000
+3249	Greater Thunderhawk	23	24	27	Serpiente alada	0	1413	44.7	75.6	1974	2000
+3250	Silithid Creeper	20	21	20	Escórpido	0	1412	71.9	81.8	2730	2000
+3252	Silithid Swarmer	21	22	20	Escórpido	0	1412	71.4	81.1	2731	2000
+3254	Sunscale Lashtail	11	13	11	Raptor	0	1413	47.7	14.5	1744	2000
+3255	Sunscale Screecher	13	15	11	Raptor	0	1413	44.1	41	1747	2000
+3256	Sunscale Scytheclaw	16	18	11	Raptor	0	1413	57.5	54.1	4442	2000
+3257	Ishamuhale	19	19	11	Raptor	0	1413	59.8	30.6	2571	2000
+3281	Sarkoth	4	4	20	Escórpido	0	1411	40.5	66.8	2864	2000
+3415	Savannah Huntress	11	12	2	Felino	0	1413	50	15.4	1056	1500
+3416	Savannah Matriarch	17	18	2	Felino	0	1413	61.9	32.9	1058	1700
+3424	Thunderhawk Cloudscraper	20	22	27	Serpiente alada	0	1413	44.8	63.1	1975	2000
+3425	Savannah Prowler	14	15	2	Felino	0	1413	53.5	15.5	1973	1400
+3461	Oasis Snapjaw	15	16	21	Tortuga	0	1413	46.1	39	6368	2000
+3472	Washte Pawne	25	25	27	Serpiente alada	0	1413	43.2	80.9	2699	2000
+3475	Echeyakee	16	16	2	Felino	0	1413	55.9	17.2	1934	2000
+3503	Silithid Protector	18	19	8	Cangrejo	0	1413	45.5	72.5	1307	2000
+3566	Flatland Prowler	9	9	2	Felino	0	1412	44.3	25.8	1056	2000
+3809	Ashenvale Bear	21	22	4	Oso	0	1413	47.1	4.6	820	2000
+3810	Elder Ashenvale Bear	25	26	4	Oso	0	1440	62	63.9	982	2000
+3811	Giant Ashenvale Bear	29	30	4	Oso	0	1440	82.8	47.7	14315	2000
+3820	Wildthorn Venomspitter	24	25	3	Araña	0	1440	57.5	70.1	336	2000
+3821	Wildthorn Lurker	28	29	3	Araña	0	1440	83.4	48.6	1104	2000
+3823	Ghostpaw Runner	19	20	1	Lobo	0	1439	42	97.3	802	2000
+3824	Ghostpaw Howler	23	24	1	Lobo	0	1440	58.4	68.3	1207	2000
+3825	Ghostpaw Alpha	27	28	1	Lobo	0	1440	65.5	68.9	776	1300
+4005	Deepmoss Creeper	16	17	3	Araña	0	1442	54.2	75.6	760	2000
+4007	Deepmoss Venomspitter	17	18	3	Araña	0	1442	52.9	74.8	759	2000
+4040	Cave Stalker	21	22	3	Araña	0	1437	49.5	59.9	959	2000
+4067	Twilight Runner	23	24	2	Felino	0	1442	32	10.3	11453	1300
+4128	Hecklefang Stalker	22	23	25	Hiena	0	1413	44.4	74.8	2712	2000
+4139	Scorpid Terror	33	34	20	Escórpido	0	1441	87.3	69.2	2491	2000
+4140	Scorpid Reaver	31	32	20	Escórpido	0	1441	71.7	56.7	3247	2000
+4142	Sparkleshell Tortoise	30	31	21	Tortuga	0	1441	82.4	54.3	5052	2000
+4143	Sparkleshell Snapper	34	35	21	Tortuga	0	1441	82.3	54.9	2308	2000
+4144	Sparkleshell Borer	32	33	21	Tortuga	0	1441	72.4	88.8	2307	2000
+4154	Salt Flats Scavenger	30	32	7	Ave carroñera	0	1441	87.9	65.4	2305	2000
+4158	Salt Flats Vulture	32	34	7	Ave carroñera	0	1441	78.7	89.5	10825	2000
+4249	Pesterhide Snarler	28	29	25	Hiena	0	1413	35.8	87.4	10903	2000
+4264	Deepmoss Matriarch	22	22	3	Araña	0	1442	53.3	73.6	336	2000
+4356	Bloodfen Razormaw	39	40	11	Raptor	0	1413	52.2	87.3	11315	2000
+4357	Bloodfen Lashtail	40	41	11	Raptor	0	1413	52.5	87.4	2573	2000
+4376	Darkmist Spider	35	36	3	Araña	0	1413	51.5	64.9	545	2000
+4377	Darkmist Lurker	37	38	3	Araña	0	1413	52.1	65.6	2539	1640
+4378	Darkmist Recluse	36	37	3	Araña	0	1413	51.5	65.1	2538	2000
+4379	Darkmist Silkspinner	38	39	3	Araña	0	1413	51.7	65.2	2541	2000
+4380	Darkmist Widow	40	40	3	Araña	4	1413	51.6	64.5	2537	2000
+4396	Mudrock Tortoise	36	37	21	Tortuga	0	1413	66.8	59.6	4829	2000
+4397	Mudrock Spikeshell	37	38	21	Tortuga	0	1413	64.9	58.6	7836	2000
+4398	Mudrock Burrower	39	40	21	Tortuga	0	1445	48.5	39.8	7837	2000
+4399	Mudrock Borer	42	43	21	Tortuga	0	1445	59.6	63.6	7840	2000
+4400	Mudrock Snapjaw	41	42	21	Tortuga	0	1445	59.9	52.8	7839	2000
+4411	Darkfang Lurker	36	37	3	Araña	0	1413	54.8	77.2	2424	2000
+4412	Darkfang Creeper	38	39	3	Araña	0	1413	54.3	82.8	2546	2000
+4413	Darkfang Spider	35	36	3	Araña	0	1445	42.7	13.9	2543	2000
+4414	Darkfang Venomspitter	37	38	3	Araña	0	1413	54	61.6	2542	2000
+4415	Giant Darkfang Spider	40	41	3	Araña	0	1445	50.3	48.2	11348	2000
+4548	Steelsnap	30	30	25	Hiena	0	1413	37.9	91.2	2609	2000
+4660	Maraudine Bonepaw	37	38	25	Hiena	0	1443	39.7	61.4	2710	2000
+4662	Magram Bonepaw	37	38	25	Hiena	0	1443	65.4	77.3	2716	2000
+4690	Rabid Bonepaw	36	38	25	Hiena	0	1443	39.9	41.7	10271	2000
+4696	Scorpashi Snapper	30	31	20	Escórpido	0	1442	26.3	82.1	2729	2000
+4697	Scorpashi Lasher	34	35	20	Escórpido	0	1443	37.5	73.8	2765	2000
+4699	Scorpashi Venomlash	38	39	20	Escórpido	0	1443	28.9	82.3	2766	2000
+4841	Deadmire	45	45	6	Crocolisco	0	1445	50.2	52.7	2850	2000
+5260	Groddoc Ape	42	43	9	Gorila	0	1444	58	58	3186	2000
+5262	Groddoc Thunderer	49	50	9	Gorila	0	1444	41.3	16.6	3188	2000
+5268	Ironfur Bear	41	42	4	Oso	0	1441	8	7.6	3201	2000
+5272	Grizzled Ironfur Bear	44	45	4	Oso	0	1444	69.8	61.1	8838	2000
+5274	Ironfur Patriarch	48	49	4	Oso	0	1444	49.8	28.5	3200	2000
+5349	Arash-ethis	49	49	27	Serpiente alada	4	1444	44.8	25	7569	2000
+5352	Old Grizzlegut	43	43	4	Oso	4	1444	59.5	59.4	706	2000
+5427	Rabid Blisterpaw	47	48	25	Hiena	0	1446	43.4	51.2	2609	2000
+5428	Roc	41	43	7	Ave carroñera	0	1446	49.4	36.1	3248	2000
+5429	Fire Roc	43	45	7	Ave carroñera	0	1446	43.8	40.4	7348	2000
+5430	Searing Roc	47	49	7	Ave carroñera	0	1446	41.4	63.8	10827	2000
+5431	Surf Glider	48	50	21	Tortuga	0	1446	48.4	87.9	7114	2000
+5432	Giant Surf Glider	48	50	21	Tortuga	1	1446	48.4	86.5	5127	2000
+5823	Death Flayer	11	11	20	Escórpido	4	1411	36.5	49.7	2491	1600
+5828	Humar the Pridelord	23	23	2	Felino	2	1413	62.1	33.3	4424	1300
+5842	Takk the Leaper	19	19	11	Raptor	2	1413	59.6	8.3	1337	2000
+5856	Glassweb Spider	43	45	3	Araña	0	1427	61.7	52.2	4456	2000
+5858	Greater Lava Spider	47	49	3	Araña	0	1427	23.2	76.3	7510	2000
+5865	Dishu	13	13	2	Felino	4	1413	49.6	15.8	1043	1500
+5937	Vile Sting	35	35	20	Escórpido	2	1441	69.5	65.4	10988	2000
+5982	Black Slayer	46	48	7	Ave carroñera	0	1419	55.7	36.2	10824	2000
+5983	Bonepicker	49	50	7	Ave carroñera	0	1419	54	37.7	1105	2000
+5984	Starving Snickerfang	45	46	25	Hiena	0	1419	46.6	20.7	8050	2000
+5985	Snickerfang Hyena	49	50	25	Hiena	0	1419	52	39	2714	2000
+5988	Scorpok Stinger	50	51	20	Escórpido	0	1419	48.4	22.5	6068	2000
+5992	Ashmane Boar	48	49	5	Jabalí	0	1419	58.2	28.8	3026	2000
+6013	Wayward Buzzard	35	37	7	Ave carroñera	0	1418	43.5	53	1105	1660
+6369	Coralshell Tortoise	50	52	21	Tortuga	0	1447	84.3	10.7	2308	2000
+6513	Un'Goro Stomper	51	52	9	Gorila	0	1449	67.9	14.9	5294	2000
+6514	Un'Goro Gorilla	50	51	9	Gorila	0	1449	67.9	14.9	844	2000
+6516	Un'Goro Thunderer	52	53	9	Gorila	0	1449	67.9	14.9	5244	2000
+6788	Den Mother	18	19	4	Oso	0	1439	51.5	38.3	1007	2000
+7055	Blackrock Worg	54	55	1	Lobo	0	1428	48.9	58.1	741	2000
+7319	Lady Sathrah	12	12	3	Araña	0	1438	48.1	25.5	6214	2000
+7430	Frostsaber Cub	55	56	2	Felino	0	1452	48.5	7.8	9958	1500
+7431	Frostsaber	56	57	2	Felino	0	1452	55	12.9	9953	1500
+7432	Frostsaber Stalker	59	60	2	Felino	0	1452	49.1	16.9	11445	1500
+7433	Frostsaber Huntress	58	59	2	Felino	0	1452	49.5	7.8	11444	1500
+7434	Frostsaber Pride Watcher	59	60	2	Felino	0	1452	50.7	8.1	9954	1500
+7443	Shardtooth Mauler	55	56	4	Oso	0	1452	59.9	41.9	8842	2000
+7444	Shardtooth Bear	53	54	4	Oso	0	1452	39.3	38.7	865	2000
+7445	Elder Shardtooth	57	58	4	Oso	0	1452	60.1	14.4	8837	2000
+7446	Rabid Shardtooth	59	60	4	Oso	0	1452	57	71.1	3200	2000
+7455	Winterspring Owl	54	56	26	Búho	0	1452	58.8	30	6212	2000
+7456	Winterspring Screecher	57	59	26	Búho	0	1452	60.6	60.7	10833	2000
+7803	Scorpid Duneburrower	46	47	20	Escórpido	0	1446	61.3	54	2414	1520
+8207	Greater Firebird	46	46	7	Ave carroñera	4	1446	42	34.6	7349	2000
+8213	Ironback	51	51	21	Tortuga	4	1425	81.5	49.2	7840	2000
+8299	Spiteflayer	52	52	7	Ave carroñera	4	1419	58.6	35	388	1200
+8300	Ravage	51	51	25	Hiena	4	1419	60.5	36.6	10904	1300
+8301	Clack the Reaver	53	53	20	Escórpido	4	1419	54.6	30.7	10983	2000
+8303	Grunter	50	50	5	Jabalí	4	1419	56.5	29.4	8870	2000
+8600	Plaguebat	53	55	24	Murciélago	0	1422	75.4	56.2	7894	2000
+8601	Noxious Plaguebat	54	56	24	Murciélago	0	1423	43.1	50.5	7896	2000
+8602	Monstrous Plaguebat	56	58	24	Murciélago	0	1423	17	29.4	7897	2000
+8956	Angerclaw Bear	47	48	4	Oso	0	1440	57.4	25.5	9276	2000
+8957	Angerclaw Grizzly	51	52	4	Oso	0	1448	50.4	12.6	9277	2000
+8958	Angerclaw Mauler	49	50	4	Oso	0	1448	44	65.3	1083	2000
+8959	Felpaw Wolf	47	48	1	Lobo	0	1440	54.9	27	4124	2000
+8960	Felpaw Scavenger	49	50	1	Lobo	0	1439	52.3	62	9278	2000
+8961	Felpaw Ravager	51	52	1	Lobo	0	1448	53.3	27.6	9280	2000
+9622	U'cha	55	55	9	Gorila	0	1449	68.1	12.6	8844	2000
+9690	Ember Worg	51	52	1	Lobo	0	1428	89.6	51.2	9371	2000
+9694	Slavering Ember Worg	53	54	1	Lobo	0	1428	58.4	63.9	11420	2000
+9695	Deathlash Scorpid	54	55	20	Escórpido	0	1428	48.9	28.7	10984	2000
+9697	Giant Ember Worg	55	56	1	Lobo	0	1428	23.6	59.5	9370	2000
+9698	Firetail Scorpid	56	57	20	Escórpido	0	1428	28.1	56.3	10985	2000
+10200	Rak'shiri	57	57	2	Felino	4	1452	51.1	10.8	10054	1500
+10737	Shy-Rotam	60	60	2	Felino	1	1452	49.8	9.8	10113	1538
+10806	Ursius	56	56	4	Oso	1	1452	60.9	32.9	10618	2400
+10882	Arikara	28	28	27	Serpiente alada	1	1441	38.1	35.4	10183	1441
+10981	Frostwolf	50	51	1	Lobo	0	1459	45.1	52.7	10278	2000
+11735	Stonelash Scorpid	54	55	20	Escórpido	0	1449	9.7	42.4	15383	2000
+11736	Stonelash Pincer	56	56	20	Escórpido	0	1449	7.5	57.7	15384	2000
+11737	Stonelash Flayer	57	58	20	Escórpido	0	1449	9.7	73.4	15385	2000
+11738	Sand Skitterer	55	56	3	Araña	0	1449	10.2	41.4	8014	2000
+11739	Rock Stalker	57	58	3	Araña	0	1451	28.7	76.6	711	2000
+11921	Besseleth	21	21	3	Araña	1	1442	52.5	73	11348	2000
+12037	Ursol'lok	31	31	4	Oso	4	1440	83.4	48.5	706	2000
+12347	Enraged Reef Crawler	30	32	8	Cangrejo	0	1443	33.5	31.3	1001	2000
+12431	Gorefang	13	13	1	Lobo	4	1421	46.1	25	11413	2000
+12432	Old Vicejaw	14	14	4	Oso	4	1421	51.2	64.8	982	2000
+12433	Krethis Shadowspinner	15	15	3	Araña	4	1421	35.4	17.7	368	2000
+14123	Steeljaw Snapper	42	43	21	Tortuga	0	1446	68.1	36.3	7114	2000
+14266	Shanda the Spinner	19	19	3	Araña	4	1432	78.1	52.4	1103	2000
+14268	Lord Condar	15	16	7	Ave carroñera	4	1432	77.7	73.6	14313	2000
+14279	Creepthess	24	24	3	Araña	4	1424	39.1	52.8	1091	2000
+14280	Big Samras	27	27	4	Oso	4	1417	22.2	24.6	706	2000
+14339	Death Howl	49	49	1	Lobo	4	1448	47.9	74.8	11412	2000
+14344	Mongress	50	50	4	Oso	4	1448	39.8	80.3	14315	2000
+14430	Duskstalker	9	9	2	Felino	4	1438	54.2	76.4	11453	1400
+14476	Krellack	56	56	20	Escórpido	4	1451	63.2	16.7	6068	2000
+1811	Plaguewing Vulture	56	58	7	Ave carroñera	0	1422	56.8	78.7	388	2000

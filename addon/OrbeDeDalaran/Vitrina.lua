@@ -223,6 +223,47 @@ local FAM = { [1] = "Lobo", [2] = "Felino", [3] = "Araña", [4] = "Oso", [5] = "
 local FAM_ICON = { [1] = "Wolf", [2] = "Cat", [3] = "Spider", [4] = "Bear", [5] = "Boar", [6] = "Crocolisk", [7] = "Vulture",
 	[8] = "Crab", [9] = "Gorilla", [11] = "Raptor", [12] = "TallStrider", [20] = "Scorpid", [21] = "Turtle", [24] = "Bat",
 	[25] = "Hyena", [26] = "Owl", [27] = "WindSerpent" }
+-- Por familia (Classic 1.12): vida, armadura y daño en %, qué come y qué habilidades aprende
+local FAM_STATS = {
+	[1] = { 100, 105, 100, "carne", "Mordisco, Carrera, Aullido furioso" },
+	[2] = { 98, 100, 110, "carne, pescado", "Mordisco, Garra, Carrera, Acechar" },
+	[3] = { 100, 100, 107, "carne", "Mordisco" },
+	[4] = { 108, 105, 91, "de todo (pan, queso, pescado, fruta, hongos, carne)", "Garra" },
+	[5] = { 104, 109, 90, "de todo (pan, queso, pescado, fruta, hongos, carne)", "Mordisco, Cargar" },
+	[6] = { 95, 110, 100, "carne, pescado", "Mordisco" },
+	[7] = { 100, 105, 100, "carne, pescado", "Mordisco, Garra, Lanzarse, Chillido" },
+	[8] = { 96, 113, 95, "pan, pescado, fruta, hongos", "Garra" },
+	[9] = { 104, 100, 102, "fruta, hongos", "Mordisco, Pisotón atronador" },
+	[11] = { 95, 103, 110, "carne", "Mordisco, Garra" },
+	[12] = { 105, 100, 100, "queso, fruta, hongos", "Mordisco" },
+	[20] = { 100, 110, 94, "carne", "Garra, Veneno de escórpido" },
+	[21] = { 100, 113, 90, "pescado, fruta, hongos", "Mordisco, Escudo de caparazón" },
+	[24] = { 100, 100, 107, "fruta, hongos", "Mordisco, Lanzarse, Chillido" },
+	[25] = { 100, 105, 100, "carne, fruta", "Mordisco, Carrera" },
+	[26] = { 100, 100, 107, "carne", "Garra, Lanzarse, Chillido" },
+	[27] = { 100, 100, 107, "pan, queso, pescado", "Mordisco, Lanzarse, Aliento de relámpago" },
+}
+local FAM_BY_NAME = {}
+for id, n in pairs(FAM) do FAM_BY_NAME[n] = id end
+FAM_BY_NAME.Gato = 2
+
+local function pct(v) return v > 100 and ("|cff40ff40" .. v .. "%|r") or v < 100 and ("|cffff9040" .. v .. "%|r") or (v .. "%") end
+
+-- Estadísticas de una bestia (fam: número de familia; speed: ataque en ms)
+function V.PetStats(fam, speed)
+	local s, out = FAM_STATS[fam], {}
+	if speed then
+		out[#out + 1] = ("Velocidad de ataque: |cffffd200%.1f s|r%s (la conserva al domarla)"):format(speed / 1000,
+			speed < 2000 and " |cff40ff40rápida|r" or speed > 2000 and " |cffff9040lenta|r" or "")
+	end
+	if s then
+		out[#out + 1] = ("Vida %s · Armadura %s · Daño %s"):format(pct(s[1]), pct(s[2]), pct(s[3]))
+		out[#out + 1] = "Come: " .. s[4]
+		out[#out + 1] = "Aprende: " .. s[5]
+	end
+	return table.concat(out, "\n")
+end
+
 -- clase*100 + subclase del objeto
 local SUB = { [400] = "Varios", [401] = "Tela", [402] = "Cuero", [403] = "Malla", [404] = "Placas", [406] = "Escudo",
 	[200] = "Hacha 1M", [201] = "Hacha 2M", [202] = "Arco", [203] = "Arma de fuego", [204] = "Maza 1M", [205] = "Maza 2M",
@@ -264,15 +305,21 @@ local function data()
 		end
 	end
 	for line in (OrbeDeDalaran_Beasts or ""):gmatch("[^\n]+") do
-		local id, mn, mx, fam, rank, map, x, y, name = line:match("^(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t([%d.]+)\t([%d.]+)\t(.+)$")
+		local id, mn, mx, fam, rank, map, x, y, model, speed, name = line:match("^(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t([%d.]+)\t([%d.]+)\t(%d+)\t(%d+)\t(.+)$")
 		if id then
 			beasts[#beasts + 1] = { id = tonumber(id), min = tonumber(mn), max = tonumber(mx), fam = tonumber(fam),
-				rank = tonumber(rank), map = tonumber(map), x = tonumber(x), y = tonumber(y), name = name }
+				rank = tonumber(rank), map = tonumber(map), x = tonumber(x), y = tonumber(y), model = tonumber(model),
+				speed = tonumber(speed), name = name }
 		end
 	end
 	table.sort(looks, function(a, b) return a.req < b.req or (a.req == b.req and a.name < b.name) end)
 	table.sort(beasts, function(a, b) return a.min < b.min or (a.min == b.min and a.name < b.name) end)
 	return looks, beasts
+end
+
+function V.Beast(id)
+	local _, all = data()
+	for _, b in ipairs(all) do if b.id == id then return b end end
 end
 V.Data = data
 
@@ -497,15 +544,18 @@ show = function(e)
 	if kind == "pet" or kind == "beast" then
 		m.onPlayer = false
 		m:ClearModel()
-		m:SetCreature(e.id)
+		-- por modelo: SetCreature solo dibuja criaturas que el juego ya vio cerca
+		local b = kind == "beast" and e or V.Beast(e.id)
+		if b and b.model and m.SetDisplayInfo then m:SetDisplayInfo(b.model) else m:SetCreature(e.id) end
 		if kind == "pet" then
-			ui.info:SetText(("|cffffd200%s|r  |cff9d9d9d%s, nivel %d%s|r\n%s"):format(e.name, e.fam, e.lvl,
-				level < e.lvl and " (aún no puedes domarlo)" or "", e.why))
+			ui.info:SetText(("|cffffd200%s|r  |cff9d9d9d%s, nivel %d%s|r\n%s\n%s"):format(e.name, e.fam, e.lvl,
+				level < e.lvl and " (aún no puedes domarlo)" or "", e.why,
+				V.PetStats(FAM_BY_NAME[e.fam:match("^(%S+)")], b and b.speed)))
 		else
 			local rank = (e.rank == 2 or e.rank == 4) and " |cffa335eeraro|r" or (e.rank == 1 and " élite" or "")
-			ui.info:SetText(("|cffffd200%s|r  |cff9d9d9d%s, nivel %s%s|r\n%s (%.1f, %.1f)%s"):format(e.name, FAM[e.fam] or "",
+			ui.info:SetText(("|cffffd200%s|r  |cff9d9d9d%s, nivel %s%s|r\n%s (%.1f, %.1f)%s\n%s"):format(e.name, FAM[e.fam] or "",
 				e.min == e.max and e.min or (e.min .. "-" .. e.max), rank, zoneName(e.map) or "", e.x, e.y,
-				level < e.min and ("\n|cffff9040Necesitas nivel " .. e.min .. " para domarlo.|r") or ""))
+				level < e.min and ("\n|cffff9040Necesitas nivel " .. e.min .. " para domarlo.|r") or "", V.PetStats(e.fam, e.speed)))
 		end
 	elseif kind == "set" then
 		dress(true)

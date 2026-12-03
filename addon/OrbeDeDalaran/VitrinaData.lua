@@ -1,6 +1,6 @@
 -- Generado por tools/vitrina-gen.js. No editar.
 -- Aspectos: id, ranura, calidad, clase, subclase, nivel requerido, nombre (de Polestar_ItemDB).
--- Bestias domables: id, nivel min, max, familia, rango (0 normal, 1 élite, 2 raro élite, 4 raro), mapa, x, y, nombre
+-- Bestias domables: id, nivel min, max, familia, rango (0 normal, 1 élite, 2 raro élite, 4 raro), mapa, x, y, modelo (ModelId1), ataque en ms, nombre
 -- (cmangos classic-db: creature_template Family > 0 y CreatureTypeFlags & 1; lugar de Polestar_QuestDB).
 OrbeDeDalaran_Looks = [[
 25	21	1	2	7	1	Espada corta desgastada
@@ -8695,381 +8695,381 @@ OrbeDeDalaran_Looks = [[
 273814	4	1	4	0	1	Camisa de miracielos idealista
 273815	4	1	4	0	1	Camisa de buscavientos idealista]]
 OrbeDeDalaran_Beasts = [[
-43	8	9	3	0	1429	61.1	47.5	Araña minera
-69	2	2	1	0	1429	46.1	35.2	Lobo gris
-113	5	6	5	0	1429	32.2	85.5	Jabalí Colmipétreo
-118	9	10	1	0	1429	74.4	39.1	Merodeador
-119	10	11	5	0	1429	25.1	83.1	Morrolargo
-154	16	17	7	0	1436	26.7	43	Desgarrador superior
-157	14	15	5	0	1436	45.4	57	Dentosangre
-199	10	11	7	0	1429	16.8	76.8	Desgarrador joven
-213	19	20	1	0	1429	41.7	97.2	Lobo feroz hambriento
-217	19	20	3	0	1431	11.6	46.2	Telarácnida venenosa
-299	1	1	1	0	1429	45.9	43.3	Lobo joven
-330	9	9	5	0	1429	69.7	79.3	Princesa
-345	24	24	5	0	1433	10.6	49.3	Panzallena
-428	18	19	7	0	1433	42.8	34.3	Cóndor temible
-454	12	13	5	0	1429	16.7	76.9	Dentosangre joven
-462	26	26	7	4	1436	62.1	74.5	Vultros
-471	10	10	3	4	1429	62.1	48.1	Madre Colmillo
-505	19	20	3	0	1433	50.1	44	Tarántula superior
-524	7	8	5	0	1429	47.2	79.8	Jabalí Pielroca
-539	18	19	3	0	1429	73.3	89.2	Telarácnida venenosa pigmea
-547	16	17	5	0	1433	11.6	53	Gran dentosangre
-565	20	21	1	0	1429	31.3	98.2	Lobo temible rabioso
-569	21	22	3	0	1431	56.1	21.2	Ermitaña verde
-574	27	27	3	4	1431	86.4	47.6	Naraxis
-628	24	25	1	0	1431	64.7	27.4	Devastador negro
-681	30	31	2	0	1434	32.7	10	Tigre joven de Tuercespina
-682	32	33	2	0	1434	46	15	Tigre de Tuercespina
-683	30	31	2	0	1434	41.7	13.1	Pantera joven
-684	37	38	2	0	1434	48.7	21.1	Pantera Faucesombría
-685	33	34	11	0	1434	24.2	15.8	Raptor de Tuercespina
-686	35	36	11	0	1434	30.6	23.8	Raptor colazote
-687	40	41	11	0	1434	31.4	42.5	Acechador de la selva
-704	2	2	1	0	1426	23.8	78.6	Lobo gris pulgoso
-705	1	1	1	0	1426	28.5	74.5	Lobo joven pulgoso
-708	3	3	5	0	1426	21.6	69.7	Jabalí del risco pequeño
-728	40	40	2	1	1434	47.4	28.7	Bhag'thera
-729	37	37	2	0	1434	31.5	15.5	Sin'Dall
-730	43	43	11	1	1434	28.7	44.9	Tethis
-731	43	43	2	1	1434	38.2	35.6	Rey Bangalash
-736	32	33	2	0	1434	28.9	9.8	Pantera
-756	41	42	2	0	1434	45.6	41.6	Pantera Machacacráneos
-767	36	37	2	0	1435	38.7	39.1	Jaguar del pantano
-768	39	40	2	0	1435	69.2	24.9	Pantera sombría
-772	37	38	2	0	1434	48.7	21.1	Tigresa de Tuercespina
-822	8	9	4	0	1429	26.2	90	Oso del bosque joven
-858	36	37	3	0	1435	37.7	30.6	Hilapenas
-922	40	41	8	0	1435	80.2	7.9	Reptador de cieno
-923	23	24	1	0	1431	53	74.1	Nicroyermo joven
-930	24	25	3	0	1431	30.9	48.9	Prole de viuda negra
-949	25	26	3	0	1431	17.9	40.9	Ermitaño carroñero
-1018	27	28	11	0	1437	67.3	32.2	Tajobuche de las Tierras Altas
-1019	29	29	11	0	1417	25.3	98.6	Ancestro Tajobuche
-1020	22	23	11	0	1437	23.9	50.4	Raptor jaspeado
-1021	24	25	11	0	1437	23	56	Estridador jaspeado
-1022	25	26	11	0	1437	34.5	44.5	Segador jaspeado
-1023	26	27	11	0	1437	33.2	47.7	Tajobuche jaspeado
-1082	38	39	6	0	1435	54.9	56.2	Crocolisco Denteserra
-1084	35	36	6	0	1435	30.9	37	Crocolisco Denteserra joven
-1085	34	35	2	0	1434	32.2	19.1	Tigre de Tuercespina mayor
-1087	41	42	6	0	1415	56.5	79.4	Sacudidor Denteserra
-1088	43	44	8	0	1415	56.7	79.4	Reptador monstruoso
-1108	32	33	9	0	1434	37.3	17.4	Gorila Velo de Bruma
-1109	13	14	7	0	1436	40.1	67.5	Desgarrador
-1111	21	22	3	0	1437	54.3	64.5	Acechador sanguijuela
-1112	24	24	3	4	1437	47.3	59.2	Viuda sanguijuela
-1114	37	38	9	0	1434	44.9	28.3	Tronador de la selva
-1125	5	6	5	0	1426	42.8	66.6	Jabalí del risco
-1126	6	7	5	0	1426	37.2	51.8	Jabalí del risco grande
-1127	7	8	5	0	1426	59.1	59	Jabalí del risco anciano
-1128	5	6	4	0	1426	39.4	61	Oso negro joven
-1129	6	7	4	0	1426	65.4	12.9	Oso negro
-1150	30	31	6	0	1434	34.3	10	Crocolisco fluvial
-1151	35	36	6	0	1434	22.2	18.3	Crocolisco Aguasalada
-1152	35	36	6	0	1434	38.5	32	Crocolisco Quijaforte
-1184	13	14	3	0	1432	48	72.6	Rondador del risco
-1185	17	18	3	0	1432	75.2	36.9	Rondadora maderera
-1186	11	12	4	0	1432	27.9	12.7	Oso negro mayor
-1188	13	14	4	0	1432	65.8	45.2	Oso negro grisáceo
-1189	16	17	4	0	1432	72.3	37.6	Patriarca oso negro
-1190	10	11	5	0	1432	34.1	33.5	Jabalí montés
-1191	14	15	5	0	1432	62.8	58.9	Jabalí montés sarnoso
-1192	16	17	5	0	1432	66.2	40	Jabalí montés mayor
-1194	15	16	7	0	1432	76.2	72.8	Águila ratonera montés
-1195	10	11	3	0	1432	28.7	18.9	Rondadora del bosque
-1196	7	8	4	0	1426	29.2	42.4	Oso zarpahelada
-1201	7	8	2	0	1426	28.4	54	Leopardo de las nieves
-1225	20	20	4	1	1432	37.9	63.4	Viejo Sooty
-1258	25	26	1	0	1431	66.2	33.1	Masadura Nicroyermo
-1353	29	29	11	0	1437	33.3	51.5	Sarldente
-1400	23	24	6	0	1437	34.1	30.3	Crocolisco de Los Humedales
-1417	21	22	6	0	1437	65.3	72.2	Crocolisco joven de Los Humedales
-1504	2	3	3	0	1420	27.8	56.5	Nocturácnida joven
-1505	3	4	3	0	1420	24	59.7	Araña nocturácnida
-1508	1	1	1	0	1420	30.2	62.7	Carroñero joven
-1509	2	3	1	0	1420	35.2	57.6	Carroñero pulgoso
-1511	41	42	9	0	1434	35.1	60.8	Gorila Lomoplata enfurecido
-1512	1	2	24	0	1420	35.2	70.5	Murciumbrío
-1513	3	4	24	0	1420	34.8	65.8	Murciumbrío sarnoso
-1553	6	7	24	0	1420	55.3	62.6	Murciumbrío superior
-1554	8	9	24	0	1420	78.9	70.3	Murciumbrío vampírico
-1555	9	10	3	0	1420	84.9	51.8	Nocturácnida sañosa
-1557	40	41	9	0	1434	32.6	65.7	Gorila Velo de Bruma anciano
-1558	42	43	9	0	1434	35.8	63.1	Patriarca Lomoplata
-1689	9	10	5	0	1426	74.2	49.5	Jabalí del risco cicatríceo
-1693	14	15	6	0	1432	55.1	53.9	Crocolisco del lago
-1713	42	43	2	0	1434	36.3	55.8	Pantera Faucesombría vieja
-1765	10	11	1	0	1420	55.8	76.2	Lupo
-1766	11	12	1	0	1421	57	9.6	Huargo jaspeado
-1778	11	12	4	0	1421	50.6	17.8	Oso grisáceo feroz
-1780	12	13	3	0	1421	35	15.7	Acechamusgo
-1781	13	14	3	0	1421	35.1	9.6	Trepador de la niebla
-1797	12	13	4	0	1421	42.3	18.5	Oso grisáceo gigante
-1809	50	52	7	0	1420	86.4	67.7	Buitre carroñero
-1815	51	52	4	0	1420	89	69.3	Oso negro malsano
-1816	55	56	4	0	1422	53.3	49.9	Oso pardo malsano
-1817	53	54	1	0	1420	95.6	61.7	Lobo malsano
-1821	52	53	3	0	1420	97	61.7	Rondador carroñero
-1822	50	51	3	0	1420	85.8	69.3	Rondador Brumatósigo
-1824	54	55	3	0	1422	53.3	49.9	Rondador de peste
-1922	7	8	1	0	1429	59.8	64.4	Lobo gris del bosque
-1923	16	17	1	0	1421	48.6	81.3	Lupo Sangrocico
-1961	11	11	4	0	1426	78.3	37.8	Sarnagarra
-1984	1	2	5	0	1438	55.7	42.4	Jabalí cardo joven
-1985	2	3	5	0	1438	56.1	37.6	Jabalí Cardo
-1986	3	4	3	0	1438	57.1	33	Araña Tejemadera
-1994	5	5	3	0	1438	56.7	26.3	Githyiss la Vil
-1995	5	6	26	0	1438	53.3	59.6	Lechuza estrígida
-1996	7	8	26	0	1438	52.9	77.3	Estridador estrígido
-1997	8	9	26	0	1438	37.9	38.6	Cazador estrígido
-1998	5	6	3	0	1438	60	59.4	Rondador Tejemadera
-1999	7	8	3	0	1438	45.2	78.1	Venolmillo Tejemadera
-2000	8	9	3	0	1438	33.8	32	Virasedal Tejemadera
-2001	10	11	3	0	1438	38	27.9	Araña Tejemadera gigante
-2031	1	1	2	0	1438	61.3	44.9	Sable de la noche joven
-2032	2	2	2	0	1438	62.4	38	Sable de la noche sarnoso
-2033	8	9	2	0	1438	35.3	30	Sable de la noche mayor
-2034	10	11	2	0	1438	40.3	28	Sable de la noche salvaje
-2042	5	6	2	0	1438	53.4	62.9	Sable de la noche
-2043	7	8	2	0	1438	40.5	69.6	Acechador sable de la noche
-2069	14	15	2	0	1439	39.7	69.9	Acechalunas
-2070	10	11	2	0	1439	45	58	Cachorro Acechalunas
-2071	19	20	2	0	1439	36.7	90.1	Matriarca Acechalunas
-2089	25	26	6	0	1437	17.6	60.3	Crocolisco gigante de Los Humedales
-2163	11	12	4	0	1439	44.4	31.8	Oso Cardo
-2165	16	17	4	0	1439	40.4	81.6	Oso cardo grisáceo
-2172	20	20	12	4	1439	34.8	87.3	Zancador Madrezarpa
-2175	13	13	2	4	1439	40.3	40.5	Garrasombría
-2231	9	10	8	0	1439	37	39.7	Reptador de marea pigmeo
-2232	12	14	8	0	1439	36	65.5	Reptador de marea
-2233	18	20	8	0	1439	52.8	18.6	Reptador de marea escamado
-2234	10	11	8	0	1439	35.2	54.2	Reptador de arrecife joven
-2235	15	17	8	0	1439	35.4	72.8	Reptador de arrecife
-2236	20	21	8	0	1439	29.4	90.5	Reptador de arrecife enfurecido
-2237	17	18	2	0	1439	43.6	82.2	Patriarca Acechalunas
-2321	11	13	12	0	1439	44.2	29	Volantón zancudo del bosque
-2322	14	16	12	0	1439	48.5	34	Zancudo del bosque
-2323	17	19	12	0	1439	36.8	94.5	Zancudo del bosque gigante
-2348	26	27	3	0	1417	11.8	39	Trepamusgo anciano
-2349	24	25	3	0	1416	24.2	78.8	Trepamusgo gigante
-2350	20	21	3	0	1416	51.5	75.1	Trepamusgo del bosque
-2351	21	22	4	0	1416	51.9	69.1	Oso gris
-2354	22	23	4	0	1416	48.3	96.3	Oso gris sañoso
-2356	25	26	4	0	1416	22.1	74.9	Oso gris viejo
-2384	23	24	2	0	1416	51.3	95.4	León de montaña famélico
-2385	27	28	2	0	1417	6.7	49.7	León de montaña feral
-2406	32	33	2	0	1416	32.9	81.7	León de montaña
-2407	33	34	2	0	1416	51.6	23.7	León de montaña descomunal
-2476	22	22	6	4	1432	58.9	31.1	Crocolisco del lago grande
-2505	49	50	21	0	1425	82.2	54	Quijaforte marino
-2521	50	50	9	0	1434	40.6	81.2	Gorila Cieloleno
-2559	30	31	11	0	1417	40.8	48.3	Zancudo de las Tierras Altas
-2560	33	34	11	0	1417	31.4	56.6	Descarnador de las Tierras Altas
-2561	36	37	11	0	1417	46.1	77.7	Acechacarne de las Tierras Altas
-2563	32	33	3	0	1417	41.5	61	Trepador de las llanuras
-2565	35	36	3	0	1417	41.7	32.1	Trepador de las llanuras gigante
-2635	38	38	6	1	1434	25.4	19.2	Crocolisco marino mayor
-2686	44	45	3	0	1425	30.8	70.6	Guardia del linaje Secacorteza
-2727	35	36	1	0	1418	48.3	36.7	Coyote del risco
-2728	37	38	1	0	1418	54.2	58.7	Coyote del risco feral
-2729	39	40	1	0	1418	30.5	64.9	Coyote del risco mayor
-2730	42	43	1	0	1418	70.8	33.1	Coyote del risco rabioso
-2829	35	37	7	0	1418	48.9	27.4	Águila ratonera hambriento
-2830	37	39	7	0	1418	49.9	61.9	Águila ratonera
-2831	39	41	7	0	1418	16.2	60.1	Águila ratonera gigante
-2925	45	46	1	0	1425	47.6	60	Aullador melenargenta
-2926	47	48	1	0	1425	72.9	56.5	Acechador melenargenta
-2931	55	55	7	2	1418	31.9	69.7	Zaricotl
-2954	4	5	5	0	1412	60.3	78.6	Jabaguerrero Erizapúas
-2955	1	2	12	0	1412	44.3	84	Zancudo de llanura
-2956	6	7	12	0	1412	35.1	38.8	Zancudo de llanura adulto
-2957	8	9	12	0	1412	51.1	41.6	Zancudo de llanura viejo
-2958	5	6	1	0	1412	37.9	67.5	Lobo de pradera
-2959	7	8	1	0	1412	46.4	53.3	Acechador de pradera
-2960	9	10	1	0	1412	48.8	24.2	Lobo alfa de pradera
-2961	3	3	2	0	1412	51.1	88.7	Puma montés
-2966	3	4	5	0	1412	53.6	84.4	Jabaguerrero
-2969	5	7	7	0	1412	35.5	78.5	Aguilón nervudo
-2970	7	9	7	0	1412	42.5	50.2	Aguilón
-2971	8	10	7	0	1412	38.4	27.6	Aguilón garrudo
-3035	7	8	2	0	1412	51.1	43.6	Puma de las estepas
-3068	9	9	12	4	1412	35.2	48.8	Mazzranache
-3098	1	2	5	0	1411	42.4	64.3	Jabalí jaspeado
-3099	6	7	5	0	1411	51.9	62.2	Jabalí jaspeado feroz
-3100	8	9	5	0	1411	42.7	17.6	Jabalí jaspeado mayor
-3106	5	6	8	0	1411	54.3	82.7	Reptador de espuma pigmeo
-3107	7	8	8	0	1411	60.2	24.4	Reptador de espuma
-3108	9	10	8	0	1411	57.1	11.6	Reptador de espuma escamado
-3110	9	11	6	0	1411	34.7	53.4	Crocolisco Fauzatroz
-3121	7	8	2	0	1411	61.1	90.7	Tigre de Durotar
-3124	3	3	20	0	1411	40.5	67.5	Escórpido obrero
-3126	7	8	20	0	1411	36.2	37.2	Escórpido acorazado
-3127	9	10	20	0	1411	42	20.1	Escórpido Venocola
-3226	10	11	20	0	1411	36.4	48.4	Escórpido corrupto
-3228	10	11	8	0	1411	56.9	10.7	Reptador de espuma corrupto
-3231	11	12	6	0	1411	34.3	52.7	Crocolisco Fauzatroz corrupto
-3241	15	16	2	0	1413	43.1	15	Patriarca de la sabana
-3243	12	13	2	0	1413	49.9	15.9	Crinalta de la sabana
-3244	11	12	12	0	1413	47.6	14.3	Zancudo de llanura superior
-3245	16	17	12	0	1413	44.4	15.2	Zancudo de llanura ornario
-3246	12	13	12	0	1411	35.1	60.3	Zancudo veloz de llanura
-3247	18	20	27	0	1413	42.8	46	Prole de Halcón Trueno
-3249	23	24	27	0	1413	44.7	75.6	Halcón Trueno superior
-3250	20	21	20	0	1412	71.9	81.8	Trepador silítido
-3252	21	22	20	0	1412	71.4	81.1	Enjambrista silítido
-3254	11	13	11	0	1413	47.7	14.5	Colazote Solescama
-3255	13	15	11	0	1413	44.1	41	Estridador Solescama
-3256	16	18	11	0	1413	57.5	54.1	Segador Solescama
-3257	19	19	11	0	1413	59.8	30.6	Ishamuhale
-3281	4	4	20	0	1411	40.5	66.8	Sarkoth
-3415	11	12	2	0	1413	50	15.4	Cazadora de la sabana
-3416	17	18	2	0	1413	61.9	32.9	Matriarca de la sabana
-3424	20	22	27	0	1413	44.8	63.1	Desechanube Halcón Trueno
-3425	14	15	2	0	1413	53.5	15.5	Merodeador de la sabana
-3461	15	16	21	0	1413	46.1	39	Quijaforte de oasis
-3472	25	25	27	0	1413	43.2	80.9	Washte Pawne
-3475	16	16	2	0	1413	55.9	17.2	Echeyakee
-3503	18	19	8	0	1413	45.5	72.5	Protector silítido
-3566	9	9	2	0	1412	44.3	25.8	Merodeador de las estepas
-3809	21	22	4	0	1413	47.1	4.6	Oso de Vallefresno
-3810	25	26	4	0	1440	62	63.9	Oso viejo de Vallefresno
-3811	29	30	4	0	1440	82.8	47.7	Oso gigante de Vallefresno
-3820	24	25	3	0	1440	57.5	70.1	Escupeveneno Espinaferal
-3821	28	29	3	0	1440	83.4	48.6	Rondador Espinaferal
-3823	19	20	1	0	1439	42	97.3	Corredor Fangarra
-3824	23	24	1	0	1440	58.4	68.3	Aullador Fangarra
-3825	27	28	1	0	1440	65.5	68.9	Alfa Fangarra
-4005	16	17	3	0	1442	54.2	75.6	Trepador Musgondo
-4007	17	18	3	0	1442	52.9	74.8	Escupetósigo Musgondo
-4040	21	22	3	0	1437	49.5	59.9	Acechador de cuevas
-4067	23	24	2	0	1442	32	10.3	Corredor Crepuscular
-4128	22	23	25	0	1413	44.4	74.8	Acechador Dentecenado
-4139	33	34	20	0	1441	87.3	69.2	Terror escórpido
-4140	31	32	20	0	1441	71.7	56.7	Atracador escórpido
-4142	30	31	21	0	1441	82.4	54.3	Tortuga brillavalva
-4143	34	35	21	0	1441	82.3	54.9	Mordedor brillavalva
-4144	32	33	21	0	1441	72.4	88.8	Cazapozos brillavalva
-4154	30	32	7	0	1441	87.9	65.4	Carroñero del Desierto de Sal
-4158	32	34	7	0	1441	78.7	89.5	Buitre del Desierto de Sal
-4249	28	29	25	0	1413	35.8	87.4	Gruñidor Pestillejo
-4264	22	22	3	0	1442	53.3	73.6	Matriarca Musgondo
-4356	39	40	11	0	1413	52.2	87.3	Tajobuche Faucerroja
-4357	40	41	11	0	1413	52.5	87.4	Colazote Faucerroja
-4376	35	36	3	0	1413	51.5	64.9	Araña Niebla Negra
-4377	37	38	3	0	1413	52.1	65.6	Rondador Niebla Negra
-4378	36	37	3	0	1413	51.5	65.1	Ermitaña Niebla Negra
-4379	38	39	3	0	1413	51.7	65.2	Virasedal Niebla Negra
-4380	40	40	3	4	1413	51.6	64.5	Viuda Niebla Negra
-4396	36	37	21	0	1413	66.8	59.6	Tortuga Fangorroca
-4397	37	38	21	0	1413	64.9	58.6	Caparapico Fangorroca
-4398	39	40	21	0	1445	48.5	39.8	Hurgador Fangorroca
-4399	42	43	21	0	1445	59.6	63.6	Cavapozos Fangorroca
-4400	41	42	21	0	1445	59.9	52.8	Quijaforte Fangorroca
-4411	36	37	3	0	1413	54.8	77.2	Rondador Colmiumbrío
-4412	38	39	3	0	1413	54.3	82.8	Trepador Colmiumbrío
-4413	35	36	3	0	1445	42.7	13.9	Araña Colmiumbrío
-4414	37	38	3	0	1413	54	61.6	Escupetósigo Colmiumbrío
-4415	40	41	3	0	1445	50.3	48.2	Araña Colmiumbrío gigante
-4548	30	30	25	0	1413	37.9	91.2	Metaleador
-4660	37	38	25	0	1443	39.7	61.4	Zarpósea Maraudine
-4662	37	38	25	0	1443	65.4	77.3	Zarpósea Magram
-4690	36	38	25	0	1443	39.9	41.7	Zarpósea rabiosa
-4696	30	31	20	0	1442	26.3	82.1	Sacudidor Scorpashi
-4697	34	35	20	0	1443	37.5	73.8	Azotador Scorpashi
-4699	38	39	20	0	1443	28.9	82.3	Lativenenoso Scorpashi
-4841	45	45	6	0	1445	50.2	52.7	Lodomuerto
-5260	42	43	9	0	1444	58	58	Simio Groddoc
-5262	49	50	9	0	1444	41.3	16.6	Tronador Groddoc
-5268	41	42	4	0	1441	8	7.6	Oso Cueracero
-5272	44	45	4	0	1444	69.8	61.1	Oso Cueracero grisáceo
-5274	48	49	4	0	1444	49.8	28.5	Patriarca Cueracero
-5349	49	49	27	4	1444	44.8	25	Arash-ethis
-5352	43	43	4	4	1444	59.5	59.4	Viejo Tripasgrises
-5427	47	48	25	0	1446	43.4	51.2	Llagapata rabiosa
-5428	41	43	7	0	1446	49.4	36.1	Roc
-5429	43	45	7	0	1446	43.8	40.4	Roc de fuego
-5430	47	49	7	0	1446	41.4	63.8	Roc abrasador
-5431	48	50	21	0	1446	48.4	87.9	Planoleador
-5432	48	50	21	1	1446	48.4	86.5	Planoleador gigante
-5823	11	11	20	4	1411	36.5	49.7	Despellejador de la Muerte
-5828	23	23	2	2	1413	62.1	33.3	Humar el Señor Orgulloso
-5842	19	19	11	2	1413	59.6	8.3	Takk el Saltarín
-5856	43	45	3	0	1427	61.7	52.2	Araña Cristalderma
-5858	47	49	3	0	1427	23.2	76.3	Araña de lava superior
-5865	13	13	2	4	1413	49.6	15.8	Dishu
-5937	35	35	20	2	1441	69.5	65.4	Aguijón vil
-5982	46	48	7	0	1419	55.7	36.2	Destripador negro
-5983	49	50	7	0	1419	54	37.7	Escarbueso
-5984	45	46	25	0	1419	46.6	20.7	Hiena risitas famélica
-5985	49	50	25	0	1419	52	39	Hiena risitas
-5988	50	51	20	0	1419	48.4	22.5	Aguijonero Scorpok
-5992	48	49	5	0	1419	58.2	28.8	Jabalí Cenicrín
-6013	35	37	7	0	1418	43.5	53	Águila ratonera Guardapaso
-6369	50	52	21	0	1447	84.3	10.7	Tortuga Corazacoral
-6513	51	52	9	0	1449	67.9	14.9	Vapuleador de Un'Goro
-6514	50	51	9	0	1449	67.9	14.9	Gorila de Un'Goro
-6516	52	53	9	0	1449	67.9	14.9	Tronador de Un'Goro
-6788	18	19	4	0	1439	51.5	38.3	Madre del cubil
-7055	54	55	1	0	1428	48.9	58.1	Huargo Roca Negra
-7319	12	12	3	0	1438	48.1	25.5	Lady Sathrah
-7430	55	56	2	0	1452	48.5	7.8	Cachorro sable de hielo
-7431	56	57	2	0	1452	55	12.9	Sable de Hielo
-7432	59	60	2	0	1452	49.1	16.9	Acechador Sable de Hielo
-7433	58	59	2	0	1452	49.5	7.8	Cazadora Sable de Hielo
-7434	59	60	2	0	1452	50.7	8.1	Vigilorgullo Sable de Hielo
-7443	55	56	4	0	1452	59.9	41.9	Destructor dentoesquirla
-7444	53	54	4	0	1452	39.3	38.7	Oso Dentoesquirla
-7445	57	58	4	0	1452	60.1	14.4	Dentoesquirla anciano
-7446	59	60	4	0	1452	57	71.1	Dentoesquirla rabioso
-7455	54	56	26	0	1452	58.8	30	Lechuza invernal
-7456	57	59	26	0	1452	60.6	60.7	Estridador invernal
-7803	46	47	20	0	1446	61.3	54	Hurgadunas escórpido
-8207	46	46	7	4	1446	42	34.6	Pájaro de fuego superior
-8213	51	51	21	4	1425	81.5	49.2	Espaldacerada
-8299	52	52	7	4	1419	58.6	35	Escupetripas
-8300	51	51	25	4	1419	60.5	36.6	Devastatia
-8301	53	53	20	4	1419	54.6	30.7	Clack el Atracador
-8303	50	50	5	4	1419	56.5	29.4	Gruñón
-8600	53	55	24	0	1422	75.4	56.2	Murcipeste
-8601	54	56	24	0	1423	43.1	50.5	Murcipeste nocivo
-8602	56	58	24	0	1423	17	29.4	Murcipeste monstruoso
-8956	47	48	4	0	1440	57.4	25.5	Oso Zarpira
-8957	51	52	4	0	1448	50.4	12.6	Pardo Zarpira
-8958	49	50	4	0	1448	44	65.3	Aplastador Zarpira
-8959	47	48	1	0	1440	54.9	27	Lobo Zarpayel
-8960	49	50	1	0	1439	52.3	62	Carroñero Zarpayel
-8961	51	52	1	0	1448	53.3	27.6	Devastador Zarpayel
-9622	55	55	9	0	1449	68.1	12.6	U'cha
-9690	51	52	1	0	1428	89.6	51.2	Lupo Brasal
-9694	53	54	1	0	1428	58.4	63.9	Huargo brasal babeante
-9695	54	55	20	0	1428	48.9	28.7	Escórpido Latimorte
-9697	55	56	1	0	1428	23.6	59.5	Lupo Magnasaliza
-9698	56	57	20	0	1428	28.1	56.3	Escórpido Colafuego
-10200	57	57	2	4	1452	51.1	10.8	Rak'shiri
-10737	60	60	2	1	1452	49.8	9.8	Shi-Rotam
-10806	56	56	4	1	1452	60.9	32.9	Ursius
-10882	28	28	27	1	1441	38.1	35.4	Arikara
-10981	50	51	1	0	1459	45.1	52.7	Lobo Gélido
-11735	54	55	20	0	1449	9.7	42.4	Escórpido Latipiedra
-11736	56	56	20	0	1449	7.5	57.7	Tenazario Latipiedra
-11737	57	58	20	0	1449	9.7	73.4	Despellejador Latipiedra
-11738	55	56	3	0	1449	10.2	41.4	Arácnido de arena
-11739	57	58	3	0	1451	28.7	76.6	Acecharrocas
-11921	21	21	3	1	1442	52.5	73	Besseleth
-12037	31	31	4	4	1440	83.4	48.5	Ursol'lok
-12347	30	32	8	0	1443	33.5	31.3	Reptador Correarrecifes iracundo
-12431	13	13	1	4	1421	46.1	25	Mandisangre
-12432	14	14	4	4	1421	51.2	64.8	Viejo Malafauce
-12433	15	15	3	4	1421	35.4	17.7	Krethis Tejeumbra
-14123	42	43	21	0	1446	68.1	36.3	Sacudidor Mandiacero
-14266	19	19	3	4	1432	78.1	52.4	Shanda la Giratoria
-14268	15	16	7	4	1432	77.7	73.6	Lord Condar
-14279	24	24	3	4	1424	39.1	52.8	Trepazoso
-14280	27	27	4	4	1417	22.2	24.6	Gran Samras
-14339	49	49	1	4	1448	47.9	74.8	Aullador de la Muerte
-14344	50	50	4	4	1448	39.8	80.3	Mongress
-14430	9	9	2	4	1438	54.2	76.4	Acechapolvo
-14476	56	56	20	4	1451	63.2	16.7	Krellack
-1811	56	58	7	0	1422	56.8	78.7	Plaguewing Vulture]]
+43	8	9	3	0	1429	61.1	47.5	368	2000	Araña minera
+69	2	2	1	0	1429	46.1	35.2	604	2000	Lobo gris
+113	5	6	5	0	1429	32.2	85.5	503	2000	Jabalí Colmipétreo
+118	9	10	1	0	1429	74.4	39.1	11415	1500	Merodeador
+119	10	11	5	0	1429	25.1	83.1	381	2000	Morrolargo
+154	16	17	7	0	1436	26.7	43	1105	2000	Desgarrador superior
+157	14	15	5	0	1436	45.4	57	3027	2000	Dentosangre
+199	10	11	7	0	1429	16.8	76.8	410	2000	Desgarrador joven
+213	19	20	1	0	1429	41.7	97.2	801	2000	Lobo feroz hambriento
+217	19	20	3	0	1431	11.6	46.2	955	2000	Telarácnida venenosa
+299	1	1	1	0	1429	45.9	43.3	447	2000	Lobo joven
+330	9	9	5	0	1429	69.7	79.3	8871	2000	Princesa
+345	24	24	5	0	1433	10.6	49.3	703	2000	Panzallena
+428	18	19	7	0	1433	42.8	34.3	490	2000	Cóndor temible
+454	12	13	5	0	1429	16.7	76.9	8871	2000	Dentosangre joven
+462	26	26	7	4	1436	62.1	74.5	507	2000	Vultros
+471	10	10	3	4	1429	62.1	48.1	2541	2000	Madre Colmillo
+505	19	20	3	0	1433	50.1	44	520	2000	Tarántula superior
+524	7	8	5	0	1429	47.2	79.8	389	2000	Jabalí Pielroca
+539	18	19	3	0	1429	73.3	89.2	958	2000	Telarácnida venenosa pigmea
+547	16	17	5	0	1433	11.6	53	3035	2000	Gran dentosangre
+565	20	21	1	0	1429	31.3	98.2	802	2000	Lobo temible rabioso
+569	21	22	3	0	1431	56.1	21.2	2541	2000	Ermitaña verde
+574	27	27	3	4	1431	86.4	47.6	963	2000	Naraxis
+628	24	25	1	0	1431	64.7	27.4	741	2000	Devastador negro
+681	30	31	2	0	1434	32.7	10	598	1300	Tigre joven de Tuercespina
+682	32	33	2	0	1434	46	15	320	1300	Tigre de Tuercespina
+683	30	31	2	0	1434	41.7	13.1	2437	1300	Pantera joven
+684	37	38	2	0	1434	48.7	21.1	633	1500	Pantera Faucesombría
+685	33	34	11	0	1434	24.2	15.8	788	2000	Raptor de Tuercespina
+686	35	36	11	0	1434	30.6	23.8	788	2000	Raptor colazote
+687	40	41	11	0	1434	31.4	42.5	11317	2000	Acechador de la selva
+704	2	2	1	0	1426	23.8	78.6	11416	2000	Lobo gris pulgoso
+705	1	1	1	0	1426	28.5	74.5	855	2000	Lobo joven pulgoso
+708	3	3	5	0	1426	21.6	69.7	607	2000	Jabalí del risco pequeño
+728	40	40	2	1	1434	47.4	28.7	613	1500	Bhag'thera
+729	37	37	2	0	1434	31.5	15.5	471	1300	Sin'Dall
+730	43	43	11	1	1434	28.7	44.9	8472	2000	Tethis
+731	43	43	2	1	1434	38.2	35.6	616	1400	Rey Bangalash
+736	32	33	2	0	1434	28.9	9.8	599	1300	Pantera
+756	41	42	2	0	1434	45.6	41.6	633	2000	Pantera Machacacráneos
+767	36	37	2	0	1435	38.7	39.1	632	1200	Jaguar del pantano
+768	39	40	2	0	1435	69.2	24.9	633	1600	Pantera sombría
+772	37	38	2	0	1434	48.7	21.1	614	1300	Tigresa de Tuercespina
+822	8	9	4	0	1429	26.2	90	1006	2500	Oso del bosque joven
+858	36	37	3	0	1435	37.7	30.6	2543	2000	Hilapenas
+922	40	41	8	0	1435	80.2	7.9	9571	2000	Reptador de cieno
+923	23	24	1	0	1431	53	74.1	246	2000	Nicroyermo joven
+930	24	25	3	0	1431	30.9	48.9	368	2000	Prole de viuda negra
+949	25	26	3	0	1431	17.9	40.9	545	2000	Ermitaño carroñero
+1018	27	28	11	0	1437	67.3	32.2	180	2000	Tajobuche de las Tierras Altas
+1019	29	29	11	0	1417	25.3	98.6	788	2000	Ancestro Tajobuche
+1020	22	23	11	0	1437	23.9	50.4	960	2000	Raptor jaspeado
+1021	24	25	11	0	1437	23	56	677	2000	Estridador jaspeado
+1022	25	26	11	0	1437	34.5	44.5	648	2000	Segador jaspeado
+1023	26	27	11	0	1437	33.2	47.7	949	2000	Tajobuche jaspeado
+1082	38	39	6	0	1435	54.9	56.2	807	2000	Crocolisco Denteserra
+1084	35	36	6	0	1435	30.9	37	814	2000	Crocolisco Denteserra joven
+1085	34	35	2	0	1434	32.2	19.1	698	1300	Tigre de Tuercespina mayor
+1087	41	42	6	0	1415	56.5	79.4	815	2000	Sacudidor Denteserra
+1088	43	44	8	0	1415	56.7	79.4	699	2000	Reptador monstruoso
+1108	32	33	9	0	1434	37.3	17.4	843	2000	Gorila Velo de Bruma
+1109	13	14	7	0	1436	40.1	67.5	2305	2000	Desgarrador
+1111	21	22	3	0	1437	54.3	64.5	711	2000	Acechador sanguijuela
+1112	24	24	3	4	1437	47.3	59.2	955	2000	Viuda sanguijuela
+1114	37	38	9	0	1434	44.9	28.3	845	2000	Tronador de la selva
+1125	5	6	5	0	1426	42.8	66.6	607	2000	Jabalí del risco
+1126	6	7	5	0	1426	37.2	51.8	381	2000	Jabalí del risco grande
+1127	7	8	5	0	1426	59.1	59	744	2000	Jabalí del risco anciano
+1128	5	6	4	0	1426	39.4	61	8843	2000	Oso negro joven
+1129	6	7	4	0	1426	65.4	12.9	719	1950	Oso negro
+1150	30	31	6	0	1434	34.3	10	1039	2000	Crocolisco fluvial
+1151	35	36	6	0	1434	22.2	18.3	2548	2000	Crocolisco Aguasalada
+1152	35	36	6	0	1434	38.5	32	833	2000	Crocolisco Quijaforte
+1184	13	14	3	0	1432	48	72.6	827	2000	Rondador del risco
+1185	17	18	3	0	1432	75.2	36.9	520	2000	Rondadora maderera
+1186	11	12	4	0	1432	27.9	12.7	707	2000	Oso negro mayor
+1188	13	14	4	0	1432	65.8	45.2	762	2000	Oso negro grisáceo
+1189	16	17	4	0	1432	72.3	37.6	762	2000	Patriarca oso negro
+1190	10	11	5	0	1432	34.1	33.5	704	2000	Jabalí montés
+1191	14	15	5	0	1432	62.8	58.9	3027	2000	Jabalí montés sarnoso
+1192	16	17	5	0	1432	66.2	40	1208	2000	Jabalí montés mayor
+1194	15	16	7	0	1432	76.2	72.8	410	2000	Águila ratonera montés
+1195	10	11	3	0	1432	28.7	18.9	827	2000	Rondadora del bosque
+1196	7	8	4	0	1426	29.2	42.4	8840	2000	Oso zarpahelada
+1201	7	8	2	0	1426	28.4	54	954	2000	Leopardo de las nieves
+1225	20	20	4	1	1432	37.9	63.4	706	2000	Viejo Sooty
+1258	25	26	1	0	1431	66.2	33.1	9562	2000	Masadura Nicroyermo
+1353	29	29	11	0	1437	33.3	51.5	755	2000	Sarldente
+1400	23	24	6	0	1437	34.1	30.3	1036	2000	Crocolisco de Los Humedales
+1417	21	22	6	0	1437	65.3	72.2	1035	2000	Crocolisco joven de Los Humedales
+1504	2	3	3	0	1420	27.8	56.5	513	2000	Nocturácnida joven
+1505	3	4	3	0	1420	24	59.7	30	2000	Araña nocturácnida
+1508	1	1	1	0	1420	30.2	62.7	447	2000	Carroñero joven
+1509	2	3	1	0	1420	35.2	57.6	604	2000	Carroñero pulgoso
+1511	41	42	9	0	1434	35.1	60.8	837	2000	Gorila Lomoplata enfurecido
+1512	1	2	24	0	1420	35.2	70.5	4732	2000	Murciumbrío
+1513	3	4	24	0	1420	34.8	65.8	9535	2000	Murciumbrío sarnoso
+1553	6	7	24	0	1420	55.3	62.6	4734	2000	Murciumbrío superior
+1554	8	9	24	0	1420	78.9	70.3	8808	2000	Murciumbrío vampírico
+1555	9	10	3	0	1420	84.9	51.8	368	2000	Nocturácnida sañosa
+1557	40	41	9	0	1434	32.6	65.7	838	2000	Gorila Velo de Bruma anciano
+1558	42	43	9	0	1434	35.8	63.1	844	2000	Patriarca Lomoplata
+1689	9	10	5	0	1426	74.2	49.5	193	2000	Jabalí del risco cicatríceo
+1693	14	15	6	0	1432	55.1	53.9	1034	2000	Crocolisco del lago
+1713	42	43	2	0	1434	36.3	55.8	11452	1500	Pantera Faucesombría vieja
+1765	10	11	1	0	1420	55.8	76.2	11421	2000	Lupo
+1766	11	12	1	0	1421	57	9.6	246	2000	Huargo jaspeado
+1778	11	12	4	0	1421	50.6	17.8	902	2000	Oso grisáceo feroz
+1780	12	13	3	0	1421	35	15.7	827	2000	Acechamusgo
+1781	13	14	3	0	1421	35.1	9.6	760	2000	Trepador de la niebla
+1797	12	13	4	0	1421	42.3	18.5	820	2000	Oso grisáceo gigante
+1809	50	52	7	0	1420	86.4	67.7	1105	2000	Buitre carroñero
+1815	51	52	4	0	1420	89	69.3	1082	2000	Oso negro malsano
+1816	55	56	4	0	1422	53.3	49.9	1083	2000	Oso pardo malsano
+1817	53	54	1	0	1420	95.6	61.7	4124	2000	Lobo malsano
+1821	52	53	3	0	1420	97	61.7	1091	2000	Rondador carroñero
+1822	50	51	3	0	1420	85.8	69.3	1087	2000	Rondador Brumatósigo
+1824	54	55	3	0	1422	53.3	49.9	1088	2000	Rondador de peste
+1922	7	8	1	0	1429	59.8	64.4	380	1700	Lobo gris del bosque
+1923	16	17	1	0	1421	48.6	81.3	741	2000	Lupo Sangrocico
+1961	11	11	4	0	1426	78.3	37.8	913	2000	Sarnagarra
+1984	1	2	5	0	1438	55.7	42.4	8869	2000	Jabalí cardo joven
+1985	2	3	5	0	1438	56.1	37.6	6807	2000	Jabalí Cardo
+1986	3	4	3	0	1438	57.1	33	709	2000	Araña Tejemadera
+1994	5	5	3	0	1438	56.7	26.3	759	2000	Githyiss la Vil
+1995	5	6	26	0	1438	53.3	59.6	10832	2000	Lechuza estrígida
+1996	7	8	26	0	1438	52.9	77.3	4877	2000	Estridador estrígido
+1997	8	9	26	0	1438	37.9	38.6	10830	2000	Cazador estrígido
+1998	5	6	3	0	1438	60	59.4	760	2000	Rondador Tejemadera
+1999	7	8	3	0	1438	45.2	78.1	759	2000	Venolmillo Tejemadera
+2000	8	9	3	0	1438	33.8	32	1989	2000	Virasedal Tejemadera
+2001	10	11	3	0	1438	38	27.9	6808	2000	Araña Tejemadera gigante
+2031	1	1	2	0	1438	61.3	44.9	11454	2000	Sable de la noche joven
+2032	2	2	2	0	1438	62.4	38	11448	2000	Sable de la noche sarnoso
+2033	8	9	2	0	1438	35.3	30	3030	1400	Sable de la noche mayor
+2034	10	11	2	0	1438	40.3	28	3030	1500	Sable de la noche salvaje
+2042	5	6	2	0	1438	53.4	62.9	6805	1400	Sable de la noche
+2043	7	8	2	0	1438	40.5	69.6	14318	1400	Acechador sable de la noche
+2069	14	15	2	0	1439	39.7	69.9	321	1300	Acechalunas
+2070	10	11	2	0	1439	45	58	11449	1300	Cachorro Acechalunas
+2071	19	20	2	0	1439	36.7	90.1	3031	1300	Matriarca Acechalunas
+2089	25	26	6	0	1437	17.6	60.3	925	2000	Crocolisco gigante de Los Humedales
+2163	11	12	4	0	1439	44.4	31.8	1006	2000	Oso Cardo
+2165	16	17	4	0	1439	40.4	81.6	14316	2000	Oso cardo grisáceo
+2172	20	20	12	4	1439	34.8	87.3	38	2000	Zancador Madrezarpa
+2175	13	13	2	4	1439	40.3	40.5	3030	1500	Garrasombría
+2231	9	10	8	0	1439	37	39.7	1000	2000	Reptador de marea pigmeo
+2232	12	14	8	0	1439	36	65.5	979	2000	Reptador de marea
+2233	18	20	8	0	1439	52.8	18.6	9566	2000	Reptador de marea escamado
+2234	10	11	8	0	1439	35.2	54.2	999	2000	Reptador de arrecife joven
+2235	15	17	8	0	1439	35.4	72.8	981	2000	Reptador de arrecife
+2236	20	21	8	0	1439	29.4	90.5	1001	2000	Reptador de arrecife enfurecido
+2237	17	18	2	0	1439	43.6	82.2	11450	1300	Patriarca Acechalunas
+2321	11	13	12	0	1439	44.2	29	1042	2000	Volantón zancudo del bosque
+2322	14	16	12	0	1439	48.5	34	178	2000	Zancudo del bosque
+2323	17	19	12	0	1439	36.8	94.5	1283	2000	Zancudo del bosque gigante
+2348	26	27	3	0	1417	11.8	39	8014	2000	Trepamusgo anciano
+2349	24	25	3	0	1416	24.2	78.8	6808	2000	Trepamusgo gigante
+2350	20	21	3	0	1416	51.5	75.1	1989	2000	Trepamusgo del bosque
+2351	21	22	4	0	1416	51.9	69.1	806	2000	Oso gris
+2354	22	23	4	0	1416	48.3	96.3	1007	2000	Oso gris sañoso
+2356	25	26	4	0	1416	22.1	74.9	3201	2000	Oso gris viejo
+2384	23	24	2	0	1416	51.3	95.4	1059	1200	León de montaña famélico
+2385	27	28	2	0	1417	6.7	49.7	1056	1200	León de montaña feral
+2406	32	33	2	0	1416	32.9	81.7	1058	1400	León de montaña
+2407	33	34	2	0	1416	51.6	23.7	2300	1400	León de montaña descomunal
+2476	22	22	6	4	1432	58.9	31.1	831	2000	Crocolisco del lago grande
+2505	49	50	21	0	1425	82.2	54	5027	2000	Quijaforte marino
+2521	50	50	9	0	1434	40.6	81.2	809	2000	Gorila Cieloleno
+2559	30	31	11	0	1417	40.8	48.3	11316	2000	Zancudo de las Tierras Altas
+2560	33	34	11	0	1417	31.4	56.6	180	2000	Descarnador de las Tierras Altas
+2561	36	37	11	0	1417	46.1	77.7	961	2000	Acechacarne de las Tierras Altas
+2563	32	33	3	0	1417	41.5	61	1103	2000	Trepador de las llanuras
+2565	35	36	3	0	1417	41.7	32.1	1104	2000	Trepador de las llanuras gigante
+2635	38	38	6	1	1434	25.4	19.2	1038	2000	Crocolisco marino mayor
+2686	44	45	3	0	1425	30.8	70.6	1157	2000	Guardia del linaje Secacorteza
+2727	35	36	1	0	1418	48.3	36.7	161	2000	Coyote del risco
+2728	37	38	1	0	1418	54.2	58.7	557	2000	Coyote del risco feral
+2729	39	40	1	0	1418	30.5	64.9	1164	2000	Coyote del risco mayor
+2730	42	43	1	0	1418	70.8	33.1	161	2000	Coyote del risco rabioso
+2829	35	37	7	0	1418	48.9	27.4	10824	2000	Águila ratonera hambriento
+2830	37	39	7	0	1418	49.9	61.9	1105	2000	Águila ratonera
+2831	39	41	7	0	1418	16.2	60.1	1106	2000	Águila ratonera gigante
+2925	45	46	1	0	1425	47.6	60	11417	2000	Aullador melenargenta
+2926	47	48	1	0	1425	72.9	56.5	11418	2000	Acechador melenargenta
+2931	55	55	7	2	1418	31.9	69.7	1210	2000	Zaricotl
+2954	4	5	5	0	1412	60.3	78.6	6807	2000	Jabaguerrero Erizapúas
+2955	1	2	12	0	1412	44.3	84	1219	2000	Zancudo de llanura
+2956	6	7	12	0	1412	35.1	38.8	1220	2000	Zancudo de llanura adulto
+2957	8	9	12	0	1412	51.1	41.6	1221	2000	Zancudo de llanura viejo
+2958	5	6	1	0	1412	37.9	67.5	1100	1500	Lobo de pradera
+2959	7	8	1	0	1412	46.4	53.3	643	1500	Acechador de pradera
+2960	9	10	1	0	1412	48.8	24.2	161	1400	Lobo alfa de pradera
+2961	3	3	2	0	1412	51.1	88.7	11451	2000	Puma montés
+2966	3	4	5	0	1412	53.6	84.4	8869	2000	Jabaguerrero
+2969	5	7	7	0	1412	35.5	78.5	1228	2000	Aguilón nervudo
+2970	7	9	7	0	1412	42.5	50.2	1229	2000	Aguilón
+2971	8	10	7	0	1412	38.4	27.6	10824	2000	Aguilón garrudo
+3035	7	8	2	0	1412	51.1	43.6	1059	2000	Puma de las estepas
+3068	9	9	12	4	1412	35.2	48.8	1961	2000	Mazzranache
+3098	1	2	5	0	1411	42.4	64.3	503	2000	Jabalí jaspeado
+3099	6	7	5	0	1411	51.9	62.2	381	2000	Jabalí jaspeado feroz
+3100	8	9	5	0	1411	42.7	17.6	193	2000	Jabalí jaspeado mayor
+3106	5	6	8	0	1411	54.3	82.7	1307	2000	Reptador de espuma pigmeo
+3107	7	8	8	0	1411	60.2	24.4	1938	2000	Reptador de espuma
+3108	9	10	8	0	1411	57.1	11.6	999	2000	Reptador de espuma escamado
+3110	9	11	6	0	1411	34.7	53.4	1250	2000	Crocolisco Fauzatroz
+3121	7	8	2	0	1411	61.1	90.7	598	1300	Tigre de Durotar
+3124	3	3	20	0	1411	40.5	67.5	2485	2000	Escórpido obrero
+3126	7	8	20	0	1411	36.2	37.2	2487	2000	Escórpido acorazado
+3127	9	10	20	0	1411	42	20.1	2732	2000	Escórpido Venocola
+3226	10	11	20	0	1411	36.4	48.4	2488	2000	Escórpido corrupto
+3228	10	11	8	0	1411	56.9	10.7	1000	2000	Reptador de espuma corrupto
+3231	11	12	6	0	1411	34.3	52.7	1034	2000	Crocolisco Fauzatroz corrupto
+3241	15	16	2	0	1413	43.1	15	1977	1300	Patriarca de la sabana
+3243	12	13	2	0	1413	49.9	15.9	1973	1500	Crinalta de la sabana
+3244	11	12	12	0	1413	47.6	14.3	178	2000	Zancudo de llanura superior
+3245	16	17	12	0	1413	44.4	15.2	6076	1300	Zancudo de llanura ornario
+3246	12	13	12	0	1411	35.1	60.3	1284	2000	Zancudo veloz de llanura
+3247	18	20	27	0	1413	42.8	46	1742	2000	Prole de Halcón Trueno
+3249	23	24	27	0	1413	44.7	75.6	1974	2000	Halcón Trueno superior
+3250	20	21	20	0	1412	71.9	81.8	2730	2000	Trepador silítido
+3252	21	22	20	0	1412	71.4	81.1	2731	2000	Enjambrista silítido
+3254	11	13	11	0	1413	47.7	14.5	1744	2000	Colazote Solescama
+3255	13	15	11	0	1413	44.1	41	1747	2000	Estridador Solescama
+3256	16	18	11	0	1413	57.5	54.1	4442	2000	Segador Solescama
+3257	19	19	11	0	1413	59.8	30.6	2571	2000	Ishamuhale
+3281	4	4	20	0	1411	40.5	66.8	2864	2000	Sarkoth
+3415	11	12	2	0	1413	50	15.4	1056	1500	Cazadora de la sabana
+3416	17	18	2	0	1413	61.9	32.9	1058	1700	Matriarca de la sabana
+3424	20	22	27	0	1413	44.8	63.1	1975	2000	Desechanube Halcón Trueno
+3425	14	15	2	0	1413	53.5	15.5	1973	1400	Merodeador de la sabana
+3461	15	16	21	0	1413	46.1	39	6368	2000	Quijaforte de oasis
+3472	25	25	27	0	1413	43.2	80.9	2699	2000	Washte Pawne
+3475	16	16	2	0	1413	55.9	17.2	1934	2000	Echeyakee
+3503	18	19	8	0	1413	45.5	72.5	1307	2000	Protector silítido
+3566	9	9	2	0	1412	44.3	25.8	1056	2000	Merodeador de las estepas
+3809	21	22	4	0	1413	47.1	4.6	820	2000	Oso de Vallefresno
+3810	25	26	4	0	1440	62	63.9	982	2000	Oso viejo de Vallefresno
+3811	29	30	4	0	1440	82.8	47.7	14315	2000	Oso gigante de Vallefresno
+3820	24	25	3	0	1440	57.5	70.1	336	2000	Escupeveneno Espinaferal
+3821	28	29	3	0	1440	83.4	48.6	1104	2000	Rondador Espinaferal
+3823	19	20	1	0	1439	42	97.3	802	2000	Corredor Fangarra
+3824	23	24	1	0	1440	58.4	68.3	1207	2000	Aullador Fangarra
+3825	27	28	1	0	1440	65.5	68.9	776	1300	Alfa Fangarra
+4005	16	17	3	0	1442	54.2	75.6	760	2000	Trepador Musgondo
+4007	17	18	3	0	1442	52.9	74.8	759	2000	Escupetósigo Musgondo
+4040	21	22	3	0	1437	49.5	59.9	959	2000	Acechador de cuevas
+4067	23	24	2	0	1442	32	10.3	11453	1300	Corredor Crepuscular
+4128	22	23	25	0	1413	44.4	74.8	2712	2000	Acechador Dentecenado
+4139	33	34	20	0	1441	87.3	69.2	2491	2000	Terror escórpido
+4140	31	32	20	0	1441	71.7	56.7	3247	2000	Atracador escórpido
+4142	30	31	21	0	1441	82.4	54.3	5052	2000	Tortuga brillavalva
+4143	34	35	21	0	1441	82.3	54.9	2308	2000	Mordedor brillavalva
+4144	32	33	21	0	1441	72.4	88.8	2307	2000	Cazapozos brillavalva
+4154	30	32	7	0	1441	87.9	65.4	2305	2000	Carroñero del Desierto de Sal
+4158	32	34	7	0	1441	78.7	89.5	10825	2000	Buitre del Desierto de Sal
+4249	28	29	25	0	1413	35.8	87.4	10903	2000	Gruñidor Pestillejo
+4264	22	22	3	0	1442	53.3	73.6	336	2000	Matriarca Musgondo
+4356	39	40	11	0	1413	52.2	87.3	11315	2000	Tajobuche Faucerroja
+4357	40	41	11	0	1413	52.5	87.4	2573	2000	Colazote Faucerroja
+4376	35	36	3	0	1413	51.5	64.9	545	2000	Araña Niebla Negra
+4377	37	38	3	0	1413	52.1	65.6	2539	1640	Rondador Niebla Negra
+4378	36	37	3	0	1413	51.5	65.1	2538	2000	Ermitaña Niebla Negra
+4379	38	39	3	0	1413	51.7	65.2	2541	2000	Virasedal Niebla Negra
+4380	40	40	3	4	1413	51.6	64.5	2537	2000	Viuda Niebla Negra
+4396	36	37	21	0	1413	66.8	59.6	4829	2000	Tortuga Fangorroca
+4397	37	38	21	0	1413	64.9	58.6	7836	2000	Caparapico Fangorroca
+4398	39	40	21	0	1445	48.5	39.8	7837	2000	Hurgador Fangorroca
+4399	42	43	21	0	1445	59.6	63.6	7840	2000	Cavapozos Fangorroca
+4400	41	42	21	0	1445	59.9	52.8	7839	2000	Quijaforte Fangorroca
+4411	36	37	3	0	1413	54.8	77.2	2424	2000	Rondador Colmiumbrío
+4412	38	39	3	0	1413	54.3	82.8	2546	2000	Trepador Colmiumbrío
+4413	35	36	3	0	1445	42.7	13.9	2543	2000	Araña Colmiumbrío
+4414	37	38	3	0	1413	54	61.6	2542	2000	Escupetósigo Colmiumbrío
+4415	40	41	3	0	1445	50.3	48.2	11348	2000	Araña Colmiumbrío gigante
+4548	30	30	25	0	1413	37.9	91.2	2609	2000	Metaleador
+4660	37	38	25	0	1443	39.7	61.4	2710	2000	Zarpósea Maraudine
+4662	37	38	25	0	1443	65.4	77.3	2716	2000	Zarpósea Magram
+4690	36	38	25	0	1443	39.9	41.7	10271	2000	Zarpósea rabiosa
+4696	30	31	20	0	1442	26.3	82.1	2729	2000	Sacudidor Scorpashi
+4697	34	35	20	0	1443	37.5	73.8	2765	2000	Azotador Scorpashi
+4699	38	39	20	0	1443	28.9	82.3	2766	2000	Lativenenoso Scorpashi
+4841	45	45	6	0	1445	50.2	52.7	2850	2000	Lodomuerto
+5260	42	43	9	0	1444	58	58	3186	2000	Simio Groddoc
+5262	49	50	9	0	1444	41.3	16.6	3188	2000	Tronador Groddoc
+5268	41	42	4	0	1441	8	7.6	3201	2000	Oso Cueracero
+5272	44	45	4	0	1444	69.8	61.1	8838	2000	Oso Cueracero grisáceo
+5274	48	49	4	0	1444	49.8	28.5	3200	2000	Patriarca Cueracero
+5349	49	49	27	4	1444	44.8	25	7569	2000	Arash-ethis
+5352	43	43	4	4	1444	59.5	59.4	706	2000	Viejo Tripasgrises
+5427	47	48	25	0	1446	43.4	51.2	2609	2000	Llagapata rabiosa
+5428	41	43	7	0	1446	49.4	36.1	3248	2000	Roc
+5429	43	45	7	0	1446	43.8	40.4	7348	2000	Roc de fuego
+5430	47	49	7	0	1446	41.4	63.8	10827	2000	Roc abrasador
+5431	48	50	21	0	1446	48.4	87.9	7114	2000	Planoleador
+5432	48	50	21	1	1446	48.4	86.5	5127	2000	Planoleador gigante
+5823	11	11	20	4	1411	36.5	49.7	2491	1600	Despellejador de la Muerte
+5828	23	23	2	2	1413	62.1	33.3	4424	1300	Humar el Señor Orgulloso
+5842	19	19	11	2	1413	59.6	8.3	1337	2000	Takk el Saltarín
+5856	43	45	3	0	1427	61.7	52.2	4456	2000	Araña Cristalderma
+5858	47	49	3	0	1427	23.2	76.3	7510	2000	Araña de lava superior
+5865	13	13	2	4	1413	49.6	15.8	1043	1500	Dishu
+5937	35	35	20	2	1441	69.5	65.4	10988	2000	Aguijón vil
+5982	46	48	7	0	1419	55.7	36.2	10824	2000	Destripador negro
+5983	49	50	7	0	1419	54	37.7	1105	2000	Escarbueso
+5984	45	46	25	0	1419	46.6	20.7	8050	2000	Hiena risitas famélica
+5985	49	50	25	0	1419	52	39	2714	2000	Hiena risitas
+5988	50	51	20	0	1419	48.4	22.5	6068	2000	Aguijonero Scorpok
+5992	48	49	5	0	1419	58.2	28.8	3026	2000	Jabalí Cenicrín
+6013	35	37	7	0	1418	43.5	53	1105	1660	Águila ratonera Guardapaso
+6369	50	52	21	0	1447	84.3	10.7	2308	2000	Tortuga Corazacoral
+6513	51	52	9	0	1449	67.9	14.9	5294	2000	Vapuleador de Un'Goro
+6514	50	51	9	0	1449	67.9	14.9	844	2000	Gorila de Un'Goro
+6516	52	53	9	0	1449	67.9	14.9	5244	2000	Tronador de Un'Goro
+6788	18	19	4	0	1439	51.5	38.3	1007	2000	Madre del cubil
+7055	54	55	1	0	1428	48.9	58.1	741	2000	Huargo Roca Negra
+7319	12	12	3	0	1438	48.1	25.5	6214	2000	Lady Sathrah
+7430	55	56	2	0	1452	48.5	7.8	9958	1500	Cachorro sable de hielo
+7431	56	57	2	0	1452	55	12.9	9953	1500	Sable de Hielo
+7432	59	60	2	0	1452	49.1	16.9	11445	1500	Acechador Sable de Hielo
+7433	58	59	2	0	1452	49.5	7.8	11444	1500	Cazadora Sable de Hielo
+7434	59	60	2	0	1452	50.7	8.1	9954	1500	Vigilorgullo Sable de Hielo
+7443	55	56	4	0	1452	59.9	41.9	8842	2000	Destructor dentoesquirla
+7444	53	54	4	0	1452	39.3	38.7	865	2000	Oso Dentoesquirla
+7445	57	58	4	0	1452	60.1	14.4	8837	2000	Dentoesquirla anciano
+7446	59	60	4	0	1452	57	71.1	3200	2000	Dentoesquirla rabioso
+7455	54	56	26	0	1452	58.8	30	6212	2000	Lechuza invernal
+7456	57	59	26	0	1452	60.6	60.7	10833	2000	Estridador invernal
+7803	46	47	20	0	1446	61.3	54	2414	1520	Hurgadunas escórpido
+8207	46	46	7	4	1446	42	34.6	7349	2000	Pájaro de fuego superior
+8213	51	51	21	4	1425	81.5	49.2	7840	2000	Espaldacerada
+8299	52	52	7	4	1419	58.6	35	388	1200	Escupetripas
+8300	51	51	25	4	1419	60.5	36.6	10904	1300	Devastatia
+8301	53	53	20	4	1419	54.6	30.7	10983	2000	Clack el Atracador
+8303	50	50	5	4	1419	56.5	29.4	8870	2000	Gruñón
+8600	53	55	24	0	1422	75.4	56.2	7894	2000	Murcipeste
+8601	54	56	24	0	1423	43.1	50.5	7896	2000	Murcipeste nocivo
+8602	56	58	24	0	1423	17	29.4	7897	2000	Murcipeste monstruoso
+8956	47	48	4	0	1440	57.4	25.5	9276	2000	Oso Zarpira
+8957	51	52	4	0	1448	50.4	12.6	9277	2000	Pardo Zarpira
+8958	49	50	4	0	1448	44	65.3	1083	2000	Aplastador Zarpira
+8959	47	48	1	0	1440	54.9	27	4124	2000	Lobo Zarpayel
+8960	49	50	1	0	1439	52.3	62	9278	2000	Carroñero Zarpayel
+8961	51	52	1	0	1448	53.3	27.6	9280	2000	Devastador Zarpayel
+9622	55	55	9	0	1449	68.1	12.6	8844	2000	U'cha
+9690	51	52	1	0	1428	89.6	51.2	9371	2000	Lupo Brasal
+9694	53	54	1	0	1428	58.4	63.9	11420	2000	Huargo brasal babeante
+9695	54	55	20	0	1428	48.9	28.7	10984	2000	Escórpido Latimorte
+9697	55	56	1	0	1428	23.6	59.5	9370	2000	Lupo Magnasaliza
+9698	56	57	20	0	1428	28.1	56.3	10985	2000	Escórpido Colafuego
+10200	57	57	2	4	1452	51.1	10.8	10054	1500	Rak'shiri
+10737	60	60	2	1	1452	49.8	9.8	10113	1538	Shi-Rotam
+10806	56	56	4	1	1452	60.9	32.9	10618	2400	Ursius
+10882	28	28	27	1	1441	38.1	35.4	10183	1441	Arikara
+10981	50	51	1	0	1459	45.1	52.7	10278	2000	Lobo Gélido
+11735	54	55	20	0	1449	9.7	42.4	15383	2000	Escórpido Latipiedra
+11736	56	56	20	0	1449	7.5	57.7	15384	2000	Tenazario Latipiedra
+11737	57	58	20	0	1449	9.7	73.4	15385	2000	Despellejador Latipiedra
+11738	55	56	3	0	1449	10.2	41.4	8014	2000	Arácnido de arena
+11739	57	58	3	0	1451	28.7	76.6	711	2000	Acecharrocas
+11921	21	21	3	1	1442	52.5	73	11348	2000	Besseleth
+12037	31	31	4	4	1440	83.4	48.5	706	2000	Ursol'lok
+12347	30	32	8	0	1443	33.5	31.3	1001	2000	Reptador Correarrecifes iracundo
+12431	13	13	1	4	1421	46.1	25	11413	2000	Mandisangre
+12432	14	14	4	4	1421	51.2	64.8	982	2000	Viejo Malafauce
+12433	15	15	3	4	1421	35.4	17.7	368	2000	Krethis Tejeumbra
+14123	42	43	21	0	1446	68.1	36.3	7114	2000	Sacudidor Mandiacero
+14266	19	19	3	4	1432	78.1	52.4	1103	2000	Shanda la Giratoria
+14268	15	16	7	4	1432	77.7	73.6	14313	2000	Lord Condar
+14279	24	24	3	4	1424	39.1	52.8	1091	2000	Trepazoso
+14280	27	27	4	4	1417	22.2	24.6	706	2000	Gran Samras
+14339	49	49	1	4	1448	47.9	74.8	11412	2000	Aullador de la Muerte
+14344	50	50	4	4	1448	39.8	80.3	14315	2000	Mongress
+14430	9	9	2	4	1438	54.2	76.4	11453	1400	Acechapolvo
+14476	56	56	20	4	1451	63.2	16.7	6068	2000	Krellack
+1811	56	58	7	0	1422	56.8	78.7	388	2000	Plaguewing Vulture]]

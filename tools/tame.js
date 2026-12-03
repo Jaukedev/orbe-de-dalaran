@@ -9,7 +9,7 @@ const create = sql.indexOf('CREATE TABLE `creature_template`');
 const body = sql.slice(create, sql.indexOf(') ENGINE', create));
 const cols = [...body.matchAll(/^\s*`(\w+)`/gm)].map(m => m[1]);
 const C = n => { const i = cols.indexOf(n); if (i < 0) throw new Error('sin columna ' + n); return i; };
-const iE = C('Entry'), iN = C('Name'), iMin = C('MinLevel'), iMax = C('MaxLevel'), iF = C('Family'), iT = C('CreatureTypeFlags'), iR = C('Rank');
+const iE = C('Entry'), iN = C('Name'), iMin = C('MinLevel'), iMax = C('MaxLevel'), iF = C('Family'), iT = C('CreatureTypeFlags'), iR = C('Rank'), iM = C('ModelId1'), iS = C('MeleeBaseAttackTime');
 
 // Tuplas de los INSERT de creature_template
 function* tuples(s) {
@@ -61,7 +61,7 @@ for (const r of tuples(sql)) {
   const w = where[r[iE]];
   if (!w) continue;
   placed++;
-  out.push([r[iE], r[iN], r[iMin], r[iMax], fam, FAM[fam] || ('familia ' + fam), r[iR], w[0], w[1], w[2]].join('\t'));
+  out.push([r[iE], r[iN], r[iMin], r[iMax], fam, FAM[fam] || ('familia ' + fam), r[iR], w[0], w[1], w[2], r[iM], r[iS]].join('\t'));
 }
 process.stdout.write(out.join('\n') + '\n');
 console.error(`filas: ${total}, domables: ${n}, con lugar en el mundo: ${placed}`);

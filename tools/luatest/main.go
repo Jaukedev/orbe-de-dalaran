@@ -143,7 +143,9 @@ check("cazador 20 sin malla", mail, false)
 check("mago sin arcos", #ns.Vitrina.Filter(cats["A distancia"], { mine = true, sub = 202 }, "MAGE", 60, "Horde"), 0)
 check("cazador con arcos", #ns.Vitrina.Filter(cats["A distancia"], { mine = true, sub = 202 }, "HUNTER", 60, "Horde") > 10, true)
 check("lobos hasta el 20", #ns.Vitrina.Filter(cats["Todas las bestias"], { fam = 1, upto = true }, "HUNTER", 20, "Horde") > 3, true)
-check("buscar Echeyakee", #ns.Vitrina.Filter(cats["Todas las bestias"], { text = "echeyakee" }, "HUNTER", 60, "Horde"), 1)
+check("Echeyakee con modelo", ns.Vitrina.Beast(3475).model, 1934)
+check("estadísticas de lobo", ns.Vitrina.PetStats(1, 1500):find("1.5 s", 1, true) ~= nil and ns.Vitrina.PetStats(1):find("Aullido furioso", 1, true) ~= nil, true)
+check("buscar Echeyakee",#ns.Vitrina.Filter(cats["Todas las bestias"], { text = "echeyakee" }, "HUNTER", 60, "Horde"), 1)
 -- teclas: un libro de hechizos de juguete (Disparo Arcano con dos rangos)
 local NAMES = { [75] = "Disparo automático", [3044] = "Disparo Arcano", [14281] = "Disparo Arcano", [2973] = "Golpe de raptor", [19434] = "Disparo apuntado" }
 GetSpellInfo = function(id) return NAMES[id] end
