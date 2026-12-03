@@ -52,17 +52,19 @@ for (const [id, n] of Object.entries(en)) {
 
 const beasts = [];
 for (const l of fs.readFileSync(tamePath, 'utf8').split('\n')) {
-  const [id, name, min, max, fam, , rank, zone, x, y, model, speed] = l.split('\t');
+  const [id, name, min, max, fam, , rank, zone, x, y, model, speed, inst] = l.split('\t');
   if (!id) continue;
-  beasts.push([id, min, max, fam, rank, zone, x, y, model, speed, clean(es.npc[id] || name)].join('\t'));
+  beasts.push([id, min, max, fam, rank, zone, x, y, model, speed, inst || 0, clean(es.npc[id] || name)].join('\t'));
 }
 
 const long = s => { let e = ''; while (s.includes(']' + e + ']')) e += '='; return '[' + e + '[\n' + s + ']' + e + ']'; };
 process.stdout.write(
   '-- Generado por tools/vitrina-gen.js. No editar.\n' +
   '-- Aspectos: id, ranura, calidad, clase, subclase, nivel requerido, nombre (de Polestar_ItemDB).\n' +
-  '-- Bestias domables: id, nivel min, max, familia, rango (0 normal, 1 élite, 2 raro élite, 4 raro), mapa, x, y, modelo (ModelId1), ataque en ms, nombre\n' +
-  '-- (cmangos classic-db: creature_template Family > 0 y CreatureTypeFlags & 1; lugar de Polestar_QuestDB).\n' +
+  '-- Bestias domables: id, nivel min, max, familia, rango (0 normal, 1 élite, 2 raro élite, 4 raro), mapa, x, y, modelo (ModelId1), ataque en ms,\n' +
+  '-- mazmorra (mapa de cmangos; 0 = al aire libre, si no x y es la entrada), nombre\n' +
+  '-- (cmangos classic-db: creature_template Family > 0 y CreatureTypeFlags & 1; lugar de Polestar_QuestDB\n' +
+  '-- o, si no está, el aparecimiento de cmangos).\n' +
   'OrbeDeDalaran_Looks = ' + long([...items.values()].join('\n')) + '\n' +
   'OrbeDeDalaran_Beasts = ' + long(beasts.join('\n')) + '\n');
 console.error(`aspectos: ${items.size}, bestias: ${beasts.length}`);

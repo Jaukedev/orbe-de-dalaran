@@ -223,6 +223,13 @@ local FAM = { [1] = "Lobo", [2] = "Felino", [3] = "Araña", [4] = "Oso", [5] = "
 local FAM_ICON = { [1] = "Wolf", [2] = "Cat", [3] = "Spider", [4] = "Bear", [5] = "Boar", [6] = "Crocolisk", [7] = "Vulture",
 	[8] = "Crab", [9] = "Gorilla", [11] = "Raptor", [12] = "TallStrider", [20] = "Scorpid", [21] = "Turtle", [24] = "Bat",
 	[25] = "Hyena", [26] = "Owl", [27] = "WindSerpent" }
+-- Mazmorras donde hay bestias domables (mapa de cmangos); su x, y en los datos es la entrada
+local DUNGEON = { [30] = "Valle de Alterac", [33] = "Castillo de Colmillo Oscuro", [36] = "Minas de la Muerte",
+	[43] = "Cuevas de los Lamentos", [47] = "Horado Rajacieno", [48] = "Cavernas de Brazanegra", [70] = "Uldaman",
+	[90] = "Gnomeregan", [109] = "Templo de Atal'Hakkar", [129] = "Zahúrda Rajacieno", [189] = "Monasterio Escarlata",
+	[209] = "Zul'Farrak", [229] = "Cumbre de Roca Negra", [230] = "Profundidades de Roca Negra", [289] = "Scholomance",
+	[309] = "Zul'Gurub", [329] = "Stratholme", [349] = "Maraudon", [429] = "La Masacre" }
+
 -- Por familia (Classic 1.12): vida, armadura y daño en %, qué come y qué habilidades aprende
 local FAM_STATS = {
 	[1] = { 100, 105, 100, "carne", "Mordisco, Carrera, Aullido furioso" },
@@ -305,11 +312,11 @@ local function data()
 		end
 	end
 	for line in (OrbeDeDalaran_Beasts or ""):gmatch("[^\n]+") do
-		local id, mn, mx, fam, rank, map, x, y, model, speed, name = line:match("^(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t([%d.]+)\t([%d.]+)\t(%d+)\t(%d+)\t(.+)$")
+		local id, mn, mx, fam, rank, map, x, y, model, speed, inst, name = line:match("^(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t([%d.]+)\t([%d.]+)\t(%d+)\t(%d+)\t(%d+)\t(.+)$")
 		if id then
 			beasts[#beasts + 1] = { id = tonumber(id), min = tonumber(mn), max = tonumber(mx), fam = tonumber(fam),
 				rank = tonumber(rank), map = tonumber(map), x = tonumber(x), y = tonumber(y), model = tonumber(model),
-				speed = tonumber(speed), name = name }
+				speed = tonumber(speed), inst = DUNGEON[tonumber(inst)], name = name }
 		end
 	end
 	table.sort(looks, function(a, b) return a.req < b.req or (a.req == b.req and a.name < b.name) end)
@@ -420,7 +427,7 @@ V.ui = ui -- para los tests
 
 local function rowLook(e, kind)
 	if kind == "beast" then
-		local zone = zoneName(e.map)
+		local zone = e.inst or zoneName(e.map)
 		return "Interface\\Icons\\Ability_Hunter_Pet_" .. (FAM_ICON[e.fam] or "Wolf"),
 			(e.rank == 2 or e.rank == 4) and ("|cffa335ee" .. e.name .. "|r") or e.name,
 			("%s %s%s"):format(e.min == e.max and e.min or (e.min .. "-" .. e.max), FAM[e.fam] or "", zone and (" · " .. zone) or "")
@@ -554,7 +561,8 @@ show = function(e)
 		else
 			local rank = (e.rank == 2 or e.rank == 4) and " |cffa335eeraro|r" or (e.rank == 1 and " élite" or "")
 			ui.info:SetText(("|cffffd200%s|r  |cff9d9d9d%s, nivel %s%s|r\n%s (%.1f, %.1f)%s\n%s"):format(e.name, FAM[e.fam] or "",
-				e.min == e.max and e.min or (e.min .. "-" .. e.max), rank, zoneName(e.map) or "", e.x, e.y,
+				e.min == e.max and e.min or (e.min .. "-" .. e.max), rank,
+				e.inst and ("Dentro de |cffffd200" .. e.inst .. "|r; entrada en " .. (zoneName(e.map) or "")) or zoneName(e.map) or "", e.x, e.y,
 				level < e.min and ("\n|cffff9040Necesitas nivel " .. e.min .. " para domarlo.|r") or "", V.PetStats(e.fam, e.speed)))
 		end
 	elseif kind == "set" then
