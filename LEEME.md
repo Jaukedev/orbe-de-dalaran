@@ -22,7 +22,8 @@ león de montaña?") las responde el addon al instante, sin programa ni internet
 2. **Descomprímelo** dentro de `World of Warcraft\_forever_\Interface\AddOns\`. Tiene que quedar
    `AddOns\OrbeDeDalaran\OrbeDeDalaran.toc` y `AddOns\OrbeDeDalaran\Programa\orbe.exe`.
    Con [Polestar](https://github.com/fitzforge/polestar) instalado tienes rutas, la flecha y los datos de
-   misiones; el programa lo necesita para leer esos datos.
+   misiones. Sin Polestar el Orbe funciona igual: responde con la IA y marca los lugares en el mapa del
+   juego, pero sin rutas ni búsqueda de misiones.
 3. **Abre el programa** una vez: `AddOns\OrbeDeDalaran\Programa\orbe.exe`. No muestra ventana, aparece
    como un orbe en la bandeja, junto al reloj. Windows puede avisar que es de un editor desconocido:
    "Más información" > "Ejecutar de todas formas".
