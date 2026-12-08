@@ -1,0 +1,1 @@
+-- Vacío a propósito: orbe.exe escribe aquí el índice de búsqueda cada vez que arranca.

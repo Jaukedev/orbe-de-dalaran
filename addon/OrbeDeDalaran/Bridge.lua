@@ -125,7 +125,7 @@ local function newId()
 end
 
 local function write(id, kind, fn)
-	if not B.Ready() then return nil, "el programa Orbe no está configurado (falta Data\\Key.lua)" end
+	if not B.Ready() then return nil, L["falta abrir el programa Orbe (orbe.exe, en la carpeta Programa del addon)"] end
 	local ok, err = pcall(function()
 		if not LoggingChat() then LoggingChat(true) end
 		fn()

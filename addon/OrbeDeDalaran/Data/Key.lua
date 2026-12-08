@@ -1,0 +1,1 @@
+-- Vacío a propósito: orbe.exe escribe aquí la clave del puente la primera vez que lo abres.

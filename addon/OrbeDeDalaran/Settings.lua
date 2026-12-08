@@ -97,14 +97,16 @@ function St.Build(parent)
 		local r = db.ready[n]
 		if n == "custom" then
 			ready:SetText(""); activate:Hide()
+		elseif not ns.Bridge.Ready() then -- sin el programa nadie contesta: no quedarse en "Revisando…"
+			ready:SetText(L["|cffff9040Falta abrir el programa Orbe (paso 1, abajo).|r"]); activate:Hide()
 		elseif not r then
-			ready:SetText(L["|cff9d9d9d● Revisando…|r"]); activate:Hide()
+			ready:SetText(L["|cff9d9d9dRevisando…|r"]); activate:Hide()
 		elseif r.ok then
-			ready:SetText(L["|cff40ff40● Activo|r"])
+			ready:SetText(L["|cff40ff40Activo|r"])
 			activate:SetLabel(L["Cambiar clave"])
 			activate:SetShown(KEYED[n] or false)
 		else
-			ready:SetText(L["|cffff6060● No activo:|r "] .. r.why)
+			ready:SetText(L["|cffff6060No activo:|r "] .. r.why)
 			activate:SetLabel(L["Activar"])
 			activate:Show()
 		end
@@ -154,18 +156,20 @@ function St.Build(parent)
 
 	-- Primeros pasos: lo que falta para usar todo (la primera vez el orbe abre aquí)
 	local steps = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-	row(steps, -398)
+	row(steps, -384)
 	steps:SetText(L["Primeros pasos"])
-	local agentLine = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	row(agentLine, -418)
-	agentLine:SetJustifyH("LEFT")
-	local polestarLine = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	row(polestarLine, -436)
-	polestarLine:SetJustifyH("LEFT")
+	local function stepLine(y)
+		local s = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		row(s, y)
+		s:SetJustifyH("LEFT")
+		return s
+	end
+	local programLine, agentLine, polestarLine = stepLine(-402), stepLine(-420), stepLine(-438)
 	local gamesLabel = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	gamesLabel:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -460)
-	gamesLabel:SetText(L["3. Juegos para los vuelos:"])
-	local OK, NO = "|cff40ff40✓|r ", "|cffff9040✗|r "
+	gamesLabel:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -462)
+	gamesLabel:SetText(L["4. Juegos para los vuelos:"])
+	-- íconos del juego: la fuente de WoW no trae ✓ ni ✗
+	local OK, NO = "|TInterface\\RaidFrame\\ReadyCheck-Ready:14|t ", "|TInterface\\RaidFrame\\ReadyCheck-NotReady:14|t "
 	local games, prev = {}, gamesLabel
 	for _, g in ipairs(St.GAMES) do
 		local b = W.OrbButton(f, g.name, 150, 22, function()
@@ -175,14 +179,16 @@ function St.Build(parent)
 		games[#games + 1], prev = { g = g, b = b }, b
 	end
 	local function stepsRefresh()
-		local r = db.ready[db.name]
-		agentLine:SetText(L["1. Agente: "] .. (r and r.ok and (OK .. L["listo"]) or (NO .. L["elígelo arriba y pulsa Activar"])))
-		polestarLine:SetText(L["2. Polestar: "] .. (ns.Guide.HasPolestar() and (OK .. L["instalado"])
+		local r, bridge = db.ready[db.name], ns.Bridge.Ready()
+		programLine:SetText(L["1. Programa Orbe: "] .. (bridge and (OK .. L["abierto"])
+			or (NO .. L["abre orbe.exe (carpeta Programa del addon) y reinicia el juego"])))
+		agentLine:SetText(L["2. Agente: "] .. (r and r.ok and (OK .. L["listo"]) or (NO .. L["elígelo arriba y pulsa Activar"])))
+		polestarLine:SetText(L["3. Polestar: "] .. (ns.Guide.HasPolestar() and (OK .. L["instalado"])
 			or (NO .. L["instálalo desde CurseForge (busca «Polestar»): trae las rutas y el árbol de talentos"])))
 		for _, x in ipairs(games) do
 			local have = St.Installed(x.g.addon)
 			x.b:SetLabel((have and OK or "") .. x.g.name)
-			x.b:SetEnabled(not have)
+			x.b:SetEnabled(bridge and not have) -- lo baja orbe.exe: sin el programa no hay quién
 		end
 	end
 	local oldRefresh = refresh

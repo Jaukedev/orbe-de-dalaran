@@ -58,3 +58,23 @@ func TestTagOf(t *testing.T) {
 		}
 	}
 }
+
+// El zip trae Data\Key.lua vacío (para que el juego cargue sin errores antes de abrir
+// orbe.exe): Setup tiene que reemplazarlo por una clave real.
+func TestSetupReplacesShippedKey(t *testing.T) {
+	wow := t.TempDir()
+	data := filepath.Join(wow, "Interface", "AddOns", "OrbeDeDalaran", "Data")
+	os.MkdirAll(data, 0o755)
+	shipped, err := os.ReadFile(filepath.Join("..", "addon", "OrbeDeDalaran", "Data", "Key.lua"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	os.WriteFile(filepath.Join(data, "Key.lua"), shipped, 0o644)
+	need, err := NewBridge(wow).Setup()
+	if err != nil || need == "" { // pide recargar o reiniciar el juego
+		t.Fatalf("need=%q err=%v", need, err)
+	}
+	if b, _ := os.ReadFile(filepath.Join(data, "Key.lua")); !keyLine.Match(b) {
+		t.Errorf("no quedó una clave: %s", b)
+	}
+}

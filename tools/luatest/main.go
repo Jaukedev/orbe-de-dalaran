@@ -389,7 +389,7 @@ func main() {
 	must(L.DoString(stubs))
 	must(L.DoString(`ns = {}`))
 	// Cada archivo del addon recibe (ADDON, ns), como en el juego, en el orden del TOC.
-	files := []string{"Locale.lua", "Locale_T.lua", "Core.lua", "Widgets.lua", "Links.lua", "Search.lua", "Engine.lua", "Guide.lua", "Bridge.lua", "Float.lua", "Talents.lua", "VitrinaData.lua", "Vitrina.lua", "Bars.lua", "Settings.lua", "Window.lua"}
+	files := []string{"Data/Key.lua", "Data/Index.lua", "Locale.lua", "Locale_T.lua", "Core.lua", "Widgets.lua", "Links.lua", "Search.lua", "Engine.lua", "Guide.lua", "Bridge.lua", "Float.lua", "Talents.lua", "VitrinaData.lua", "Vitrina.lua", "Bars.lua", "Settings.lua", "Window.lua"}
 	src := L.NewTable()
 	for _, f := range files {
 		src.Append(lua.LString(f))
