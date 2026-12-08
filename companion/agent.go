@@ -33,6 +33,8 @@ func agentFor(cfg *Config, ollama *Ollama) Agent {
 		return &claudeAgent{cfg: cfg}
 	case "muse":
 		return museAgent(cfg)
+	case "chatgpt":
+		return chatgptAgent(cfg)
 	case "api":
 		return otherAPIAgent(cfg)
 	case "custom":
@@ -188,6 +190,13 @@ func museAgent(cfg *Config) *apiAgent {
 		keyHelp: "tu clave de la API de Meta (empieza con LLM_). Se crea en https://dev.meta.ai > API keys > Create API key."}
 }
 
+// ChatGPT por la API de OpenAI (de pago por uso, aparte de la suscripción de ChatGPT), con su búsqueda web.
+func chatgptAgent(cfg *Config) *apiAgent {
+	return &apiAgent{name: "ChatGPT (" + cfg.ChatGPT.Model + ")", url: "https://api.openai.com/v1", model: cfg.ChatGPT.Model,
+		keyFile: "clave-chatgpt.txt", search: true,
+		keyHelp: "tu clave de la API de OpenAI (empieza con sk-). Se crea en https://platform.openai.com/api-keys."}
+}
+
 func otherAPIAgent(cfg *Config) *apiAgent {
 	return &apiAgent{name: "API (" + cfg.API.Model + ")", url: strings.TrimRight(cfg.API.URL, "/"), model: cfg.API.Model,
 		keyFile: "clave-api.txt", search: cfg.API.Search,
@@ -206,8 +215,11 @@ func (a *apiAgent) key() string {
 			return l
 		}
 	}
-	if a.keyFile == "clave-muse.txt" {
+	switch a.keyFile {
+	case "clave-muse.txt":
 		return os.Getenv("MODEL_API_KEY")
+	case "clave-chatgpt.txt":
+		return os.Getenv("OPENAI_API_KEY")
 	}
 	return ""
 }

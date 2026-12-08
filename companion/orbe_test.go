@@ -288,3 +288,33 @@ func TestLoadDBSinPolestar(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestAgentStatus(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("OLLAMA_MODELS", dir)
+	if ollamaHasModel("qwen2.5:3b") {
+		t.Fatal("sin manifiesto no hay modelo")
+	}
+	os.MkdirAll(filepath.Join(dir, "manifests", "registry.ollama.ai", "library", "qwen2.5"), 0o755)
+	os.WriteFile(filepath.Join(dir, "manifests", "registry.ollama.ai", "library", "qwen2.5", "3b"), []byte("{}"), 0o644)
+	if !ollamaHasModel("qwen2.5:3b") {
+		t.Fatal("con manifiesto el modelo está")
+	}
+	cfg := &Config{}
+	cfg.ChatGPT.Model = "gpt-5-mini"
+	t.Setenv("OPENAI_API_KEY", "")
+	if ok, why := readiness(cfg, "chatgpt"); ok || why != "falta la clave" {
+		t.Fatalf("chatgpt sin clave: %v %q", ok, why)
+	}
+	t.Setenv("OPENAI_API_KEY", "sk-prueba")
+	if ok, _ := readiness(cfg, "chatgpt"); !ok {
+		t.Fatal("chatgpt con clave debería estar listo")
+	}
+	b := statusBlock(cfg)
+	if !strings.Contains(b, "##ESTADOS##") || !strings.Contains(b, "\nchatgpt=true=listo") {
+		t.Fatalf("bloque de estados: %q", b)
+	}
+	if got := configReply(cfg, map[string]string{"revisar": "1"}, nil); got != "" {
+		t.Fatalf("revisar no debe decir nada más: %q", got)
+	}
+}

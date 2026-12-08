@@ -325,6 +325,20 @@ for _, b in ipairs(ns.Vitrina.ui.cats) do if b.cat.label == "Pecho" then b._s_On
 check("pecho con resultados", tonumber(ns.Vitrina.ui.count._text:match("%d+")) > 100, true)
 local bt = ns.Bars.Build(nf())
 check("pestaña teclas se arma", bt ~= nil, true)
+-- Ajustes: el estado de los agentes llega al final de la respuesta
+ns.db.agent = ns.db.agent or { name = "chatgpt", model = "sonnet", muse = "normal" }
+ns.db.float = ns.db.float or {}
+local st = ns.Settings.Build(nf())
+check("pestaña ajustes se arma", st ~= nil, true)
+ns.Settings.Status("Listo: ahora te responde Claude (sonnet).\n##ESTADOS##\nclaude=true=listo\nchatgpt=false=falta la clave\nlocal=false=falta instalar Ollama")
+check("estado de chatgpt", ns.db.agent.ready.chatgpt.ok, false)
+check("qué le falta", ns.db.agent.ready.chatgpt.why, "falta la clave")
+check("claude activo", ns.db.agent.ready.claude.ok, true)
+check("el mensaje queda sin el bloque", ns.db.agent.status:find("ESTADOS") == nil and ns.db.agent.status:find("Listo") ~= nil, true)
+ns.db.agent.status = "antes"
+ns.Settings.Status("\n##ESTADOS##\nclaude=false=falta iniciar sesión en Claude")
+check("solo estado no pisa el mensaje", ns.db.agent.status, "antes")
+check("y actualiza", ns.db.agent.ready.claude.why, "falta iniciar sesión en Claude")
 CreateFrame = oldCF
 -- sin Polestar: las guías ponen una marca en el mapa del juego; las rutas avisan
 local savedP, wp, tracked = Polestar, nil, false

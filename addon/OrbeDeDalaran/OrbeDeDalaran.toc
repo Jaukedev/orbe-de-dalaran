@@ -4,7 +4,7 @@
 ## Notes-esMX: La IA de Azeroth. Pregúntale al orbe por misiones, NPCs y objetos; te responde con datos reales y te lleva con la flecha de Polestar. Con el programa Orbe, también entiende lenguaje natural.
 ## Notes-esES: La IA de Azeroth. Pregúntale al orbe por misiones, NPCs y objetos; te responde con datos reales y te lleva con la flecha de Polestar. Con el programa Orbe, también entiende lenguaje natural.
 ## Author: Darío
-## Version: 1.0.2
+## Version: 1.1.0
 ## IconTexture: Interface\AddOns\OrbeDeDalaran\Media\Orb
 ## Category: Quests
 ## Category-esMX: Misiones

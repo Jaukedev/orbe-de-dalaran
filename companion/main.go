@@ -24,11 +24,14 @@ import (
 )
 
 type Config struct {
-	Agent  string `json:"agent"` // claude | muse | api | local | custom (se elige en el juego: Orbe > Ajustes)
+	Agent  string `json:"agent"` // claude | chatgpt | muse | api | local | custom (se elige en el juego: Orbe > Ajustes)
 	Claude struct {
 		Model string `json:"model"` // haiku | sonnet | opus
 		Exe   string `json:"exe"`   // vacío: el claude.exe de Claude Code
 	} `json:"claude"`
+	ChatGPT struct {
+		Model string `json:"model"` // gpt-5-nano | gpt-5-mini | gpt-5; la clave va en clave-chatgpt.txt
+	} `json:"chatgpt"`
 	Muse struct {
 		Model string `json:"model"` // muse-spark-1.3 | muse-spark-1.3-contributor (más barato; Meta entrena con lo que mandas)
 	} `json:"muse"`
@@ -84,6 +87,9 @@ func loadConfig() (*Config, error) {
 	if cfg.Claude.Model == "" {
 		cfg.Claude.Model = "sonnet"
 	}
+	if cfg.ChatGPT.Model == "" {
+		cfg.ChatGPT.Model = "gpt-5-mini"
+	}
 	if cfg.Muse.Model == "" {
 		cfg.Muse.Model = "muse-spark-1.3"
 	}
@@ -95,13 +101,28 @@ func saveConfig(cfg *Config) error {
 	return writeAtomic(filepath.Join(exeDir(), "orbe.json"), out)
 }
 
-var agentNames = map[string]bool{"claude": true, "muse": true, "api": true, "local": true, "custom": true}
+var agentNames = map[string]bool{"claude": true, "chatgpt": true, "muse": true, "api": true, "local": true, "custom": true}
+var chatgptModels = map[string]string{"rapido": "gpt-5-nano", "equilibrado": "gpt-5-mini", "maximo": "gpt-5"}
 var claudeModels = map[string]bool{"haiku": true, "sonnet": true, "opus": true}
 var museModels = map[string]string{"normal": "muse-spark-1.3", "economico": "muse-spark-1.3-contributor"}
 
 // applyConfig aplica un cambio pedido desde el juego ("agent=claude model=sonnet"),
-// lo guarda y prueba el agente. Devuelve lo que se muestra en Ajustes.
+// lo guarda y prueba el agente. Devuelve lo que se muestra en Ajustes, y al final el
+// estado de todos los agentes (statusBlock) para que el juego lo muestre al elegir.
 func applyConfig(cfg *Config, kv map[string]string, agent func() Agent) string {
+	return configReply(cfg, kv, agent) + statusBlock(cfg)
+}
+
+func configReply(cfg *Config, kv map[string]string, agent func() Agent) string {
+	if kv["revisar"] != "" { // solo el estado, sin cambiar ni probar nada
+		return ""
+	}
+	if v := kv["activar"]; agentNames[v] {
+		return activate(cfg, v)
+	}
+	if v := chatgptModels[kv["gpt"]]; v != "" {
+		cfg.ChatGPT.Model = v
+	}
 	if v := kv["agent"]; agentNames[v] {
 		cfg.Agent = v
 	}

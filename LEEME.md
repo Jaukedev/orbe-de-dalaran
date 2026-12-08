@@ -67,6 +67,22 @@ Corre encerrado: sin herramientas que toquen tu PC (solo búsqueda web), sin tus
 proyectos, en una carpeta vacía (`Programa\agente`). Si `claude` está en otro lugar, pon su
 ruta en `orbe.json`, en `"claude": {"exe": "..."}`.
 
+### En el juego: ver si está activo y activarlo
+
+En **Ajustes**, al elegir un agente se ve al momento si está **Activo** o qué le falta. El
+botón **Activar** abre justo lo que falta: el instalador de Claude Code y su inicio de sesión,
+la página para crear la clave y el Bloc de notas donde pegarla, o la descarga de Ollama y su
+modelo. Al terminar, pulsa **Revisar** o **Guardar y probar**.
+
+### ChatGPT (API de OpenAI, de pago por uso)
+
+Se paga aparte de la suscripción de ChatGPT (centavos por pregunta). Busca en la web.
+
+1. En Ajustes elige **ChatGPT** y el modelo (Rápido, Equilibrado o Máximo).
+2. **Activar**: se abre [platform.openai.com/api-keys](https://platform.openai.com/api-keys) y el
+   Bloc de notas. Crea una clave (empieza con `sk-`), pégala, guarda y cierra.
+3. **Guardar y probar**.
+
 ### Muse Spark (API de Meta, de pago)
 
 1. Crea una clave en [dev.meta.ai](https://dev.meta.ai) > API keys > Create API key.
