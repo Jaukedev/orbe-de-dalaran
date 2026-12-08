@@ -7,13 +7,14 @@
 --     armados desde Polestar_QuestDB. Nunca con coordenadas que diga el modelo.
 
 local _, ns = ...
+local L = ns.L
 local G = {}
 ns.Guide = G
 
 local function api()
 	local API = Polestar and Polestar.API
 	if not (API and API.version == 1 and Polestar.Lookup and Polestar.Engine) then
-		return nil, "para esta ruta hace falta el addon Polestar"
+		return nil, L["para esta ruta hace falta el addon Polestar"]
 	end
 	return API
 end
@@ -36,7 +37,7 @@ function G.To(kind, id)
 	local API, why = api()
 	if not API then return false, why end
 	local guide, reason = Polestar.Lookup.BuildGuide(kind, id)
-	if not guide then return false, "Polestar no pudo armar la ruta (" .. tostring(reason) .. ")" end
+	if not guide then return false, L["Polestar no pudo armar la ruta ("] .. tostring(reason) .. ")" end
 	return open(guide)
 end
 
@@ -68,7 +69,7 @@ local function steps(questIds)
 		if not q and not C.IsQuestCompleted(qid) then
 			-- misión nueva de Forever que la base de Polestar no tiene: al menos su paso, con su nombre
 			local title = (C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(qid))
-				or Q.GetQuestTitle(qid) or ("misión " .. qid)
+				or Q.GetQuestTitle(qid) or (L["misión "] .. qid)
 			works[#works + 1] = { title = title, goals = { { t = "complete", quest = qid, title = title } } }
 		end
 		if q and not C.IsQuestCompleted(qid) then
@@ -96,10 +97,10 @@ end
 
 local function planner(id)
 	local list = plans[tonumber(id)]
-	if not list then return nil, "plan desconocido" end
+	if not list then return nil, L["plan desconocido"] end
 	local s = list.build and list.build() or steps(list.quests)
-	if not s or #s == 0 then return nil, "ya completaste todas las misiones de esa ruta" end
-	return { title = "Orbe: " .. list.title, steps = s, category = "Leveling" }
+	if not s or #s == 0 then return nil, L["ya completaste todas las misiones de esa ruta"] end
+	return { title = L["Orbe: "] .. list.title, steps = s, category = "Leveling" }
 end
 
 local registered
@@ -128,10 +129,10 @@ function G.HasPolestar() return api() ~= nil end
 -- Sin Polestar: una marca en el mapa del juego, con su flecha (map = uiMapID, x/y en %).
 function G.Waypoint(map, x, y)
 	if not (C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates) then
-		return false, "este cliente no permite marcas en el mapa"
+		return false, L["este cliente no permite marcas en el mapa"]
 	end
 	local ok = pcall(C_Map.SetUserWaypoint, UiMapPoint.CreateFromCoordinates(map, x / 100, y / 100))
-	if not ok then return false, "no pude poner la marca en ese mapa" end
+	if not ok then return false, L["no pude poner la marca en ese mapa"] end
 	if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then C_SuperTrack.SetSuperTrackedUserWaypoint(true) end
 	return true
 end
@@ -145,7 +146,7 @@ function G.Steps(title, build)
 			for _, g in ipairs(step.goals or {}) do
 				if g.t == "goto" and g.map then
 					local ok, err = G.Waypoint(g.map, g.x, g.y)
-					return ok, err, ok and ("Marqué en tu mapa: " .. (g.text or title) .. " (con Polestar tendrías la guía completa).") or nil
+					return ok, err, ok and (L["Marqué en tu mapa: "] .. (g.text or title) .. L[" (con Polestar tendrías la guía completa)."]) or nil
 				end
 			end
 		end
@@ -225,17 +226,17 @@ end
 function G.Do(action)
 	if action.kind == "guide" then -- "guide:mascotas" / "guide:transfiguracion"
 		local ok, why, info = ns.Vitrina.OpenGuide(action.name)
-		return ok, why, info or (ok and "Abrí la guía en otra pestaña de Polestar." or nil)
+		return ok, why, info or (ok and L["Abrí la guía en otra pestaña de Polestar."] or nil)
 	end
 	local final = action.kind == "route" and action.quests[#action.quests] or (action.kind == "quest" and action.id)
 	local pid = G.FindPolestar(final, action.kind == "item" and action.id)
 	if pid then
 		openExisting(pid)
-		return true, nil, "Polestar ya tenía una guía para esto: la abrí en otra pestaña."
+		return true, nil, L["Polestar ya tenía una guía para esto: la abrí en otra pestaña."]
 	end
 	if action.kind == "route" then
 		local ok, why = G.Route(action.quests, action.title)
-		return ok, why, ok and "Abrí la guía del orbe en otra pestaña de Polestar, desde donde vas." or nil
+		return ok, why, ok and L["Abrí la guía del orbe en otra pestaña de Polestar, desde donde vas."] or nil
 	end
 	return G.To(action.kind, action.id)
 end
@@ -245,8 +246,8 @@ ns.Command("ruta", function()
 	local map = C_Map.GetBestMapForUnit("player")
 	local list = G.LogQuests(map)
 	if #list == 0 then list = G.LogQuests(nil) end
-	if #list == 0 then return ns.Print("No tienes misiones en el registro.") end
+	if #list == 0 then return ns.Print(L["No tienes misiones en el registro."]) end
 	local info = C_Map.GetMapInfo(map)
 	local ok, why = G.Route(list, info and info.name)
-	if not ok then ns.Print("No pude armar la ruta: %s", tostring(why)) end
-end, "tus misiones de esta zona como ruta de Polestar")
+	if not ok then ns.Print(L["No pude armar la ruta: %s"], tostring(why)) end
+end, L["tus misiones de esta zona como ruta de Polestar"])

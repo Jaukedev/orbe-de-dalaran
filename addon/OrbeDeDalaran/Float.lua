@@ -4,6 +4,7 @@
 -- que llegaron sin que las leyeras.
 
 local _, ns = ...
+local L = ns.L
 local F = {}
 ns.Float = F
 local M = ns.MEDIA
@@ -12,9 +13,9 @@ local frame, glow, pulse, tag, tagText, badge, badgeText
 local state, unread = "idle", 0
 
 local LABEL = {
-	thinking = "|cffd9c2ffPensando…|r",
-	answer = "|cffffd200¡Respuesta!|r",
-	waiting = "|cff9d9d9d¿Programa abierto?|r",
+	thinking = L["|cffd9c2ffPensando…|r"],
+	answer = L["|cffffd200¡Respuesta!|r"],
+	waiting = L["|cff9d9d9d¿Programa abierto?|r"],
 }
 
 local function save()
@@ -70,11 +71,11 @@ local function build()
 	f:SetScript("OnClick", function() ns.Window.Show() end)
 	f:SetScript("OnEnter", function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-		GameTooltip:AddLine(ns.COLOR .. "Orbe de Dalaran|r")
-		if state == "thinking" then GameTooltip:AddLine("Pensando tu pregunta…", 0.85, 0.76, 1) end
-		if unread > 0 then GameTooltip:AddLine(("%d respuesta%s sin leer"):format(unread, unread == 1 and "" or "s"), 1, 0.82, 0) end
-		GameTooltip:AddLine("Clic: abrir el orbe", 1, 1, 1)
-		GameTooltip:AddLine("Arrastrar: mover", 0.7, 0.7, 0.7)
+		GameTooltip:AddLine(ns.COLOR .. L["Orbe de Dalaran|r"])
+		if state == "thinking" then GameTooltip:AddLine(L["Pensando tu pregunta…"], 0.85, 0.76, 1) end
+		if unread > 0 then GameTooltip:AddLine((L["%d respuesta%s sin leer"]):format(unread, unread == 1 and "" or "s"), 1, 0.82, 0) end
+		GameTooltip:AddLine(L["Clic: abrir el orbe"], 1, 1, 1)
+		GameTooltip:AddLine(L["Arrastrar: mover"], 0.7, 0.7, 0.7)
 		GameTooltip:Show()
 	end)
 	f:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -127,5 +128,5 @@ end
 ns.Command("flotante", function()
 	ns.db.float.off = not ns.db.float.off
 	if ns.db.float.off then F.Hide() else F.Show() end
-	ns.Print("Orbe flotante %s.", ns.db.float.off and "apagado (queda el botón del minimapa)" or "encendido")
-end, "muestra u oculta el orbe flotante")
+	ns.Print(L["Orbe flotante %s."], ns.db.float.off and L["apagado (queda el botón del minimapa)"] or "encendido")
+end, L["muestra u oculta el orbe flotante"])

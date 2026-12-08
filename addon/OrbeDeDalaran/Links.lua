@@ -3,6 +3,7 @@
 -- y aquí se leen sus IDs.
 
 local _, ns = ...
+local L = ns.L
 local Links = {}
 ns.Links = Links
 
@@ -41,11 +42,11 @@ function Links.Item(id, fallback)
 	if ok and link then return link end
 	-- aún no está en caché: enlace real igual, al pasar el mouse el juego muestra el ítem
 	if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
-	return ("|cffffffff|Hitem:%d::::::::|h[%s]|h|r"):format(id, fallback or "ver ítem")
+	return ("|cffffffff|Hitem:%d::::::::|h[%s]|h|r"):format(id, fallback or L["ver ítem"])
 end
 
 function Links.Quest(id, title)
-	return ("|cffffff00|Hquest:%d:-1|h[%s]|h|r"):format(id, title or ("misión " .. id))
+	return ("|cffffff00|Hquest:%d:-1|h[%s]|h|r"):format(id, title or (L["misión "] .. id))
 end
 
 -- Un enlace propio del orbe, que la ventana atiende al hacer clic.

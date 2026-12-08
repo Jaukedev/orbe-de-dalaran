@@ -84,6 +84,12 @@ check("eñe", S.Normalize("Sangre de león de montaña"), "sangre de leon de mon
 check("dos puntos", S.Normalize("Wanted: Gath'Ilzogg"), "wanted gathilzogg")
 check("intención dónde", E.Intent(S.Normalize("¿dónde está Senani?")), "where")
 check("intención suelta", E.Intent(S.Normalize("¿quién suelta la lengua de oso?")), "drop")
+check("intención en inglés", E.Intent(S.Normalize("Where is Senani?")), "where")
+check("intención en portugués", E.Intent(S.Normalize("Onde está Senani?")), "where")
+check("suelta en inglés", E.Intent(S.Normalize("what drops bear tongue")), "drop")
+check("ruta en inglés", E.Intent(S.Normalize("take me to Senani")), "route")
+check("pregunta en inglés encuentra", (S.Find("where is Senani?", { n = 3 })[1] or {}).id, 12696)
+check("pregunta en portugués encuentra", (S.Find("onde está Senani?", { n = 3 })[1] or {}).id, 12696)
 local found = S.Find("¿dónde está Senani?", { n = 3 })
 check("busca Senani", found[1] and found[1].id, 12696)
 check("busca en inglés", (S.Find("sharptalon's claw", { q = 3 })[1] or {}).id, 2)
@@ -353,6 +359,23 @@ check("dice que marcó", info:find("Cuevas", 1, true) ~= nil, true)
 local ok2, why2 = ns.Guide.To("npc", 1)
 check("ruta sin Polestar avisa", ok2 == false and why2:find("Polestar", 1, true) ~= nil, true)
 Polestar = savedP
+-- idiomas: cada L["..."] tiene inglés y portugués, con los mismos %s/%d en el mismo orden
+do
+	local missing, BS = {}, string.char(92)
+	local function specs(s) local o = {}; for p in s:gmatch("%%[%-%d%.]*[%a%%]") do o[#o + 1] = p end; return table.concat(o) end
+	for _, f in ipairs(SOURCES) do
+		local h = assert(io.open(ADDON_DIR .. "/" .. f, "rb"))
+		local src = h:read("*a")
+		h:close()
+		for k in src:gmatch('L%["(.-[^' .. BS .. BS .. '])"%]') do
+			k = k:gsub(BS .. "n", "\n"):gsub(BS .. '"', '"')
+			local t = ns.LT[k]
+			if not (t and t[1] and t[2]) then missing[#missing + 1] = k
+			elseif specs(t[1]) ~= specs(k) or specs(t[2]) ~= specs(k) then missing[#missing + 1] = "formato: " .. k end
+		end
+	end
+	check("todo traducido", table.concat(missing, " | "), "")
+end
 `
 
 func main() {
@@ -366,7 +389,14 @@ func main() {
 	must(L.DoString(stubs))
 	must(L.DoString(`ns = {}`))
 	// Cada archivo del addon recibe (ADDON, ns), como en el juego, en el orden del TOC.
-	for _, f := range []string{"Core.lua", "Widgets.lua", "Links.lua", "Search.lua", "Engine.lua", "Guide.lua", "Bridge.lua", "Float.lua", "Talents.lua", "VitrinaData.lua", "Vitrina.lua", "Bars.lua", "Settings.lua", "Window.lua"} {
+	files := []string{"Locale.lua", "Locale_T.lua", "Core.lua", "Widgets.lua", "Links.lua", "Search.lua", "Engine.lua", "Guide.lua", "Bridge.lua", "Float.lua", "Talents.lua", "VitrinaData.lua", "Vitrina.lua", "Bars.lua", "Settings.lua", "Window.lua"}
+	src := L.NewTable()
+	for _, f := range files {
+		src.Append(lua.LString(f))
+	}
+	L.SetGlobal("SOURCES", src)
+	L.SetGlobal("ADDON_DIR", lua.LString(addon))
+	for _, f := range files {
 		fn, err := L.LoadFile(filepath.Join(addon, f))
 		must(err)
 		L.Push(fn)

@@ -13,6 +13,7 @@
 --   entonces: un archivo vacío no suena. El juego prueba la señal cada segundo.
 
 local _, ns = ...
+local L = ns.L
 local B = {}
 ns.Bridge = B
 
@@ -130,7 +131,7 @@ local function write(id, kind, fn)
 		fn()
 		pad()
 	end)
-	if not ok then return nil, "no pude escribir en el registro de chat: " .. tostring(err) end
+	if not ok then return nil, L["no pude escribir en el registro de chat: "] .. tostring(err) end
 	pending[id] = { at = time(), kind = kind }
 	B.armedAt, B.step = time(), 1
 	return id
@@ -140,7 +141,7 @@ end
 -- tipo: "chat" (por defecto) o "talents"; la respuesta vuelve a esa pestaña.
 function B.Send(question, found, facts, kind)
 	question = (question or ""):gsub("[\r\n]+", " ")
-	if question:match("^%s*$") then return nil, "la pregunta está vacía" end
+	if question:match("^%s*$") then return nil, L["la pregunta está vacía"] end
 	local id = newId()
 	return write(id, kind or "chat", function()
 		line(TAG .. " " .. OrbeDeDalaranKey .. " ask " .. id .. " " .. question)
@@ -177,13 +178,13 @@ end
 
 local loadAddOn = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
 function B.Fetch(why)
-	if not gen then return "sin sesión" end
-	if nextSlot > SLOTS then return "ranuras llenas: /reload para vaciarlas" end
+	if not gen then return L["sin sesión"] end
+	if nextSlot > SLOTS then return L["ranuras llenas: /reload para vaciarlas"] end
 	local n = nextSlot
 	nextSlot = n + 1 -- gastada pase lo que pase: no se puede cargar dos veces
 	local ok, loaded, reason = pcall(loadAddOn, ("OrbeInbox%02d"):format(n))
-	local r = ok and (loaded and "cargada" or ("no cargó: " .. tostring(reason))) or ("error: " .. tostring(loaded))
-	note("ranura %d (%s): %s", n, why or "a mano", r)
+	local r = ok and (loaded and "cargada" or (L["no cargó: "] .. tostring(reason))) or (L["error: "] .. tostring(loaded))
+	note(L["ranura %d (%s): %s"], n, why or L["a mano"], r)
 	return r
 end
 
@@ -236,16 +237,16 @@ ns.On("PLAYER_LOGIN", function()
 	watching = tonumber(ns.db.nextSignal) or 1
 	if watching < 1 or watching > SIGNALS then watching = 1 end
 	local ok = hello()
-	note("sesión %s, saludo %s, señales %s", gen, ok and "enviado" or "NO enviado",
-		signals and ("activas (" .. watching .. ")") or "apagadas: ¿está el sonido activo?")
+	note(L["sesión %s, saludo %s, señales %s"], gen, ok and "enviado" or L["NO enviado"],
+		signals and (L["activas ("] .. watching .. ")") or L["apagadas: ¿está el sonido activo?"])
 	C_Timer.NewTicker(1, tick)
 end)
 
 ns.Command("estado", function()
-	ns.Print("Puente: %s. Ranuras libres: %d de %d. Esperando: %d.", B.Ready() and "listo" or "sin configurar",
+	ns.Print(L["Puente: %s. Ranuras libres: %d de %d. Esperando: %d."], B.Ready() and "listo" or L["sin configurar"],
 		B.FreeSlots(), SLOTS, B.Waiting())
 	for _, s in ipairs(B.status) do ns.Print("  %s", s) end
-end, "estado del puente con el programa Orbe")
+end, L["estado del puente con el programa Orbe"])
 
-ns.Command("buscar", function() ns.Print("Búsqueda: %s", B.Fetch("a mano")) end,
-	"buscar la respuesta del programa ahora")
+ns.Command("buscar", function() ns.Print(L["Búsqueda: %s"], B.Fetch(L["a mano"])) end,
+	L["buscar la respuesta del programa ahora"])

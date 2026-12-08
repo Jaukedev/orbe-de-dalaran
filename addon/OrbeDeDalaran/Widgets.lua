@@ -5,6 +5,7 @@
 -- El botón se arma en tres piezas para estirarse sin deformar el orbe.
 
 local _, ns = ...
+local L = ns.L
 local W = {}
 ns.Widgets = W
 
@@ -126,9 +127,9 @@ function W.MinimapButton(onClick)
 	b:SetScript("OnClick", onClick)
 	b:SetScript("OnEnter", function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-		GameTooltip:AddLine(ns.COLOR .. "Orbe de Dalaran|r")
-		GameTooltip:AddLine("Clic: abrir o cerrar el orbe", 1, 1, 1)
-		GameTooltip:AddLine("Arrastrar: mover el botón", 0.7, 0.7, 0.7)
+		GameTooltip:AddLine(ns.COLOR .. L["Orbe de Dalaran|r"])
+		GameTooltip:AddLine(L["Clic: abrir o cerrar el orbe"], 1, 1, 1)
+		GameTooltip:AddLine(L["Arrastrar: mover el botón"], 0.7, 0.7, 0.7)
 		GameTooltip:Show()
 	end)
 	b:SetScript("OnLeave", function() GameTooltip:Hide() end)

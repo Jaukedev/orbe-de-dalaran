@@ -35,6 +35,18 @@ león de montaña?") las responde el addon al instante, sin programa ni internet
 Sin el programa el addon igual funciona: responde al instante lo que tiene un nombre concreto
 (PNJ, misiones, objetos). El programa agrega las preguntas en lenguaje natural.
 
+## Primeros pasos
+
+La primera vez, el orbe abre en **Ajustes**. Abajo, «Primeros pasos» muestra lo que falta:
+
+1. **Agente**: elige quién responde y pulsa Activar (ver abajo).
+2. **Polestar**: si no está, instálalo desde CurseForge (trae las rutas y el árbol de talentos).
+3. **Juegos para los vuelos**: un botón por juego (Asedio Arcano, Criptas de Karazhan). El
+   programa baja la última versión publicada en GitHub y la deja en `Interface\AddOns`; luego `/reload`.
+
+El addon está en inglés, español y portugués (según el idioma del juego), y el agente responde
+en ese mismo idioma.
+
 ## Configurar el agente (quién responde)
 
 En el juego: **`/orbe ajustes`** (o la pestaña **Ajustes** del orbe) > **Quién te responde** >

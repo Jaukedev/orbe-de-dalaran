@@ -6,15 +6,16 @@
 -- (Bridge.lua) y las respuestas vuelven por las ranuras OrbeInbox.
 
 local ADDON, ns = ...
+local L = ns.L
 OrbeDeDalaran = ns -- global, para depurar con /dump OrbeDeDalaran
 
 ns.VERSION = "0.1.0"
 
 -- Nombres de las teclas (Bindings.xml) en Opciones > Teclado
-BINDING_HEADER_ORBEDEDALARAN = "Orbe de Dalaran"
-BINDING_NAME_ORBEDEDALARAN_TOGGLE = "Abrir o cerrar el orbe"
-BINDING_NAME_ORBEDEDALARAN_TARGET = "Preguntar por mi objetivo"
-BINDING_NAME_ORBEDEDALARAN_CURSOR = "Preguntar por el ítem bajo el cursor"
+BINDING_HEADER_ORBEDEDALARAN = L["Orbe de Dalaran"]
+BINDING_NAME_ORBEDEDALARAN_TOGGLE = L["Abrir o cerrar el orbe"]
+BINDING_NAME_ORBEDEDALARAN_TARGET = L["Preguntar por mi objetivo"]
+BINDING_NAME_ORBEDEDALARAN_CURSOR = L["Preguntar por el ítem bajo el cursor"]
 ns.COLOR = "|cffb48cff"
 ns.MEDIA = "Interface\\AddOns\\OrbeDeDalaran\\Media\\"
 
@@ -44,7 +45,7 @@ end
 
 function ns.Print(fmt, ...)
 	local msg = select("#", ...) > 0 and fmt:format(...) or fmt
-	print(ns.COLOR .. "Orbe|r " .. msg)
+	print(ns.COLOR .. L["Orbe|r "] .. msg)
 end
 
 -- Eventos: ns.On("PLAYER_LOGIN", fn). Varias funciones por evento.
@@ -92,8 +93,8 @@ SlashCmdList.ORBEDEDALARAN = function(msg)
 end
 
 ns.Command("ayuda", function()
-	ns.Print("/orbe abre o cierra la ventana. /orbe <pregunta> pregunta directo.")
+	ns.Print(L["/orbe abre o cierra la ventana. /orbe <pregunta> pregunta directo."])
 	for name, c in pairs(commands) do
-		if c.help then ns.Print("  /orbe %s: %s", name, c.help) end
+		if c.help then ns.Print(L["  /orbe %s: %s"], name, c.help) end
 	end
 end)

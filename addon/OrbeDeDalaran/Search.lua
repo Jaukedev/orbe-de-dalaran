@@ -9,6 +9,7 @@
 -- Normalize() debe dar exactamente lo mismo que normalize() en companion/index.go.
 
 local _, ns = ...
+local L = ns.L
 local S = {}
 ns.Search = S
 
@@ -35,7 +36,8 @@ for w in ([[a al algo alguien aqui ahi alla con como cual cuales cuando cuanto c
 	uno unos voy y ya yo dime dame quiero busco buscar ver saber sabes conseguir consigo obtengo obtener
 	suelta sueltan dropea dropean drop vende venden compro comprar comprarlo sirve sirven vale
 	mision misiones quest npc item objeto llevame lleva guiame guia ruta ir llego llegar
-	the of to where is find get]]):gmatch("%S+") do STOP[w] = true end
+	the of to where is find get what who how does can drops sells buy take guide worth reward and
+	onde quem esta dropa compra leve leva missao recompensa achar acho]]):gmatch("%S+") do STOP[w] = true end
 
 -- Las palabras útiles de un texto: sin las vacías ni las de menos de 3 letras.
 -- Igual que contentWords() en companion/llm.go.
@@ -55,7 +57,7 @@ end
 -- (prefer) y el nombre más corto. La misma regla que candidates() en llm.go.
 function S.Find(question, prefer, max)
 	local text = OrbeDeDalaran_Index
-	if type(text) ~= "string" then return {}, "sin índice" end
+	if type(text) ~= "string" then return {}, L["sin índice"] end
 	max, prefer = max or 8, prefer or {}
 	local words = S.Words(question)
 	if #words == 0 then return {} end
@@ -85,4 +87,4 @@ function S.Find(question, prefer, max)
 	return kept
 end
 
-S.KIND_NAME = { n = "PNJ", q = "misión", i = "ítem", o = "objeto" }
+S.KIND_NAME = { n = "PNJ", q = L["misión"], i = L["ítem"], o = "objeto" }

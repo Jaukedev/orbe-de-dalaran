@@ -6,23 +6,24 @@
 -- Solo fuera de combate (el juego no deja mover barras ni teclas en combate).
 
 local _, ns = ...
+local L = ns.L
 local B = {}
 ns.Bars = B
 local W = ns.Widgets
 
 -- Barras: comando de tecla del juego, primera casilla de acción y nombre.
 B.BARS = {
-	{ id = "MAIN", cmd = "ACTIONBUTTON", first = 1, name = "Barra principal: lo de siempre" },
-	{ id = "LEFT", cmd = "MULTIACTIONBAR1BUTTON", first = 61, name = "Abajo a la izquierda: lo de cada tanto (con Mayús)" },
-	{ id = "RIGHT", cmd = "MULTIACTIONBAR2BUTTON", first = 49, name = "Abajo a la derecha: utilidades y, al final, tu racial" },
-	{ id = "SIDE", cmd = "MULTIACTIONBAR3BUTTON", first = 25, name = "A la derecha: para clic, sin tecla" },
+	{ id = "MAIN", cmd = "ACTIONBUTTON", first = 1, name = L["Barra principal: lo de siempre"] },
+	{ id = "LEFT", cmd = "MULTIACTIONBAR1BUTTON", first = 61, name = L["Abajo a la izquierda: lo de cada tanto (con Mayús)"] },
+	{ id = "RIGHT", cmd = "MULTIACTIONBAR2BUTTON", first = 49, name = L["Abajo a la derecha: utilidades y, al final, tu racial"] },
+	{ id = "SIDE", cmd = "MULTIACTIONBAR3BUTTON", first = 25, name = L["A la derecha: para clic, sin tecla"] },
 }
 -- Comandos de la mascota (barra de mascota del juego, 10 botones); sin casillas que llenar
-local PET = { id = "PET", cmd = "BONUSACTIONBUTTON", pet = true, name = "Tu mascota: comandos (Alt + número)" }
+local PET = { id = "PET", cmd = "BONUSACTIONBUTTON", pet = true, name = L["Tu mascota: comandos (Alt + número)"] }
 B.PET_ACTIONS = {
-	{ "Atacar", "Ability_GhoulFrenzy" }, { "Seguir", "Ability_Tracking" }, { "Quieto", "Spell_Nature_TimeStop" },
-	{ "Habilidad 1 de la mascota" }, { "Habilidad 2 de la mascota" }, { "Habilidad 3 de la mascota" }, { "Habilidad 4 de la mascota" },
-	{ "Agresivo", "Ability_Racial_BloodRage" }, { "Defensivo", "Ability_Defend" }, { "Pasivo", "Ability_Seal" },
+	{ L["Atacar"], "Ability_GhoulFrenzy" }, { L["Seguir"], "Ability_Tracking" }, { L["Quieto"], "Spell_Nature_TimeStop" },
+	{ L["Habilidad 1 de la mascota"] }, { L["Habilidad 2 de la mascota"] }, { L["Habilidad 3 de la mascota"] }, { L["Habilidad 4 de la mascota"] },
+	{ L["Agresivo"], "Ability_Racial_BloodRage" }, { L["Defensivo"], "Ability_Defend" }, { L["Pasivo"], "Ability_Seal" },
 }
 local PET_ICON = { HUNTER = "Ability_Hunter_BeastTraining", WARLOCK = "Spell_Shadow_SummonImp" }
 
@@ -56,15 +57,15 @@ B.CLASSES = {
 		left = { 2457, 71, 2458, 2687, 1160, 5246, 12323, 12809, 12975, 12328, 12292, 1161 },
 		right = { 20230, 871, 1719, 676, 72, 6552, 355 },
 		pages = {
-			{ 73, "Postura de batalla (reemplaza a la principal; mismas teclas)", WAR_BATTLE },
-			{ 85, "Postura defensiva (mismas teclas)", { 78, 7386, { 23922, 12294, 23881 }, 6572, 2565, 355, 72, 1160, 676, 6673, 845, 871 } },
-			{ 97, "Postura rabiosa (mismas teclas)", { 78, 1680, { 23881, 12294, 23922 }, 5308, 1464, 20252, 1715, 6552, 7386, 6673, 845, 18499 } },
+			{ 73, L["Postura de batalla (reemplaza a la principal; mismas teclas)"], WAR_BATTLE },
+			{ 85, L["Postura defensiva (mismas teclas)"], { 78, 7386, { 23922, 12294, 23881 }, 6572, 2565, 355, 72, 1160, 676, 6673, 845, 871 } },
+			{ 97, L["Postura rabiosa (mismas teclas)"], { 78, 1680, { 23881, 12294, 23922 }, 5308, 1464, 20252, 1715, 6552, 7386, 6673, 845, 18499 } },
 		} },
 	ROGUE = {
 		main = { 1752, 2098, 5171, 53, { 16511, 14278, 14251 }, 1776, 1766, 408, 1966, 1943, 5277, 2983 },
 		left = { 1784, 1856, 2094, 8647, 13750, 13877, 14177, 14185, 14251, 14278, 14183, 703 },
 		right = { 2836, 1842, 1804, 1725, 6770, 921 },
-		pages = { { 73, "En sigilo (reemplaza a la principal; mismas teclas)", { 1833, 8676, 703, 6770, 921, 1725, 14183, 408, 14177, 53, 5277, 2983 } } } },
+		pages = { { 73, L["En sigilo (reemplaza a la principal; mismas teclas)"], { 1833, 8676, 703, 6770, 921, 1725, 14183, 408, 14177, 53, 5277, 2983 } } } },
 	PRIEST = {
 		main = { 585, 589, 8092, 5019, 17, 139, 2061, { 2060, 2054, 2050 }, 8122, 586, 527, { 15407, 14914 } },
 		left = { 588, 1243, 976, 14752, 8129, 15487, 15286, 15473, 14751, 10060, 596, { 552, 528 } },
@@ -94,9 +95,9 @@ B.CLASSES = {
 		left = { 1126, 467, 22812, 29166, 16689, 2637, 2908, { 2893, 8946 }, 2782, 16914, 740, 17116 },
 		right = { 20484, 18562, 24858, 1066, 18960 },
 		pages = {
-			{ 73, "Forma felina (reemplaza a la principal; mismas teclas)", DRUID_CAT },
-			{ 85, "Felina en sigilo (mismas teclas)", { 9005, 6785, 5221, 1822, 1082, 5217, 0, 0, 1850, 0, 5215, 0 } },
-			{ 97, "Forma de oso (mismas teclas)", { 6807, 779, 99, 6795, 5211, 5229, 16857, 16979, 22842, 5209, 768, 783 } },
+			{ 73, L["Forma felina (reemplaza a la principal; mismas teclas)"], DRUID_CAT },
+			{ 85, L["Felina en sigilo (mismas teclas)"], { 9005, 6785, 5221, 1822, 1082, 5217, 0, 0, 1850, 0, 5215, 0 } },
+			{ 97, L["Forma de oso (mismas teclas)"], { 6807, 779, 99, 6795, 5211, 5229, 16857, 16979, 22842, 5209, 768, 783 } },
 		} },
 }
 
@@ -123,18 +124,18 @@ local function numbers()
 	return k
 end
 B.KEYSETS = {
-	{ id = "wasd", name = "Junto a WASD (recomendada)", move = true,
-		desc = "Lo más usado en 1-5 y Q E R F T G; lo de cada tanto con Mayús; tu racial en H. A/D te mueven de lado y giras con el mouse.",
+	{ id = "wasd", name = L["Junto a WASD (recomendada)"], move = true,
+		desc = L["Lo más usado en 1-5 y Q E R F T G; lo de cada tanto con Mayús; tu racial en H. A/D te mueven de lado y giras con el mouse."],
 		keys = { "1", "2", "3", "4", "5", "Q", "E", "R", "F", "T", "G", "Z",
 			"SHIFT-1", "SHIFT-2", "SHIFT-3", "SHIFT-4", "SHIFT-5", "SHIFT-Q", "SHIFT-E", "SHIFT-R", "SHIFT-F", "SHIFT-T", "SHIFT-G", "X",
 			"C", "V", "SHIFT-Z", "SHIFT-X", "SHIFT-C", "SHIFT-V", "6", "7", "8", "9", "0", "H" } },
-	{ id = "mouse", name = "Teclado y mouse", move = false,
-		desc = "Lo principal en 1-5 y en el mouse: clic de la rueda y botones laterales (con Mayús, lo de cada tanto). Q/E siguen moviéndote de lado.",
+	{ id = "mouse", name = L["Teclado y mouse"], move = false,
+		desc = L["Lo principal en 1-5 y en el mouse: clic de la rueda y botones laterales (con Mayús, lo de cada tanto). Q/E siguen moviéndote de lado."],
 		keys = { "1", "2", "3", "4", "5", "BUTTON3", "BUTTON4", "BUTTON5", "F", "R", "T", "G",
 			"SHIFT-1", "SHIFT-2", "SHIFT-3", "SHIFT-4", "SHIFT-5", "SHIFT-BUTTON3", "SHIFT-BUTTON4", "SHIFT-BUTTON5", "SHIFT-F", "SHIFT-R", "SHIFT-T", "SHIFT-G",
 			"C", "V", "X", "Z", "SHIFT-C", "SHIFT-V", "6", "7", "8", "9", "0", "SHIFT-X" } },
-	{ id = "numbers", name = "Números (como viene el juego)", move = false, keys = numbers(),
-		desc = "1 a = en la principal, Mayús+número abajo a la izquierda y Ctrl+número abajo a la derecha. No cambia cómo te mueves." },
+	{ id = "numbers", name = L["Números (como viene el juego)"], move = false, keys = numbers(),
+		desc = L["1 a = en la principal, Mayús+número abajo a la izquierda y Ctrl+número abajo a la derecha. No cambia cómo te mueves."] },
 }
 
 function B.Set()
@@ -206,7 +207,7 @@ end
 -- Intercambiar los hechizos de dos botones (las teclas se quedan en su lugar)
 function B.Swap(class, a, b)
 	local l = editable(class)
-	if l[a][1] == "PET" or l[b][1] == "PET" then return false, "los comandos de mascota no se mueven" end
+	if l[a][1] == "PET" or l[b][1] == "PET" then return false, L["los comandos de mascota no se mueven"] end
 	l[a][4], l[b][4] = l[b][4], l[a][4]
 	return true
 end
@@ -214,7 +215,7 @@ end
 -- Poner una tecla a un botón; si otro la tenía, se la cambia por la vieja de este.
 function B.SetKey(class, row, key)
 	local l = editable(class)
-	if l[row][1]:find("^PAGE") then return false, "en esta barra van las teclas de la principal: cámbiala ahí" end
+	if l[row][1]:find("^PAGE") then return false, L["en esta barra van las teclas de la principal: cámbiala ahí"] end
 	for _, r in ipairs(l) do if key and r[3] == key and r ~= l[row] then r[3] = l[row][3] end end
 	l[row][3] = key
 	return true
@@ -314,11 +315,11 @@ end
 
 -- -> true, hechizos puestos, hechizos que sabes | false, motivo
 function B.Apply()
-	if InCombatLockdown() then return false, "no se puede en combate" end
-	if GetCursorInfo and GetCursorInfo() then return false, "suelta primero lo que tienes en el cursor" end
+	if InCombatLockdown() then return false, L["no se puede en combate"] end
+	if GetCursorInfo and GetCursorInfo() then return false, L["suelta primero lo que tienes en el cursor"] end
 	local _, class = UnitClass("player")
 	local plan = B.Plan(class)
-	if not plan then return false, "todavía no tengo una distribución para tu clase" end
+	if not plan then return false, L["todavía no tengo una distribución para tu clase"] end
 	local who = store()
 	local db = ns.db.bars
 	local fresh = not db[who]
@@ -344,10 +345,10 @@ function B.Apply()
 end
 
 function B.Undo()
-	if InCombatLockdown() then return false, "no se puede en combate" end
+	if InCombatLockdown() then return false, L["no se puede en combate"] end
 	local who = store()
 	local backup = ns.db.bars[who]
-	if not backup then return false, "no hay nada que deshacer" end
+	if not backup then return false, L["no hay nada que deshacer"] end
 	for slot, old in pairs(backup.slots) do putBack(slot, old) end
 	for k, cmd in pairs(backup.keys) do
 		if cmd == "" then SetBinding(k) else SetBinding(k, cmd) end
@@ -365,11 +366,11 @@ local pane, cells, status, moveBtn, pickA, capture, catcher, setBtns, setDesc = 
 local function say(msg, bad) status:SetText((bad and "|cffff6060" or "|cffd9c2ff") .. msg .. "|r") end
 local function myClass() return select(2, UnitClass("player")) end
 -- Nombres de teclas: largo para leer, corto para la esquina del botón
-local MOUSE = { BUTTON3 = "Clic de la rueda", BUTTON4 = "Mouse 4", BUTTON5 = "Mouse 5", MOUSEWHEELUP = "Rueda arriba", MOUSEWHEELDOWN = "Rueda abajo" }
+local MOUSE = { BUTTON3 = L["Clic de la rueda"], BUTTON4 = L["Mouse 4"], BUTTON5 = L["Mouse 5"], MOUSEWHEELUP = L["Rueda arriba"], MOUSEWHEELDOWN = L["Rueda abajo"] }
 local MOUSE_SHORT = { BUTTON3 = "M3", BUTTON4 = "M4", BUTTON5 = "M5", MOUSEWHEELUP = "RA", MOUSEWHEELDOWN = "RB" }
 local function split(key) local base = key:match("([^%-]+)$") or "-"; return key:sub(1, #key - #base), base end
 local function long(key)
-	if not key then return "sin tecla" end
+	if not key then return L["sin tecla"] end
 	local mods, base = split(key)
 	return mods:gsub("SHIFT%-", "Mayús+"):gsub("CTRL%-", "Ctrl+"):gsub("ALT%-", "Alt+") .. (MOUSE[base] or base)
 end
@@ -393,9 +394,9 @@ function B.Refresh()
 		c.sel:SetShown(pickA == i or capture == i)
 		c.plan = p
 	end
-	moveBtn:SetLabel((B.UseMove() and "|cff40ff40[x]|r" or "[  ]") .. " A y D: moverte de lado")
+	moveBtn:SetLabel((B.UseMove() and "|cff40ff40[x]|r" or "[  ]") .. L[" A y D: moverte de lado"])
 	local set = B.Set()
-	for _, b in ipairs(setBtns) do b:SetLabel(b.set == set and ("|cff40ff40» |r" .. b.set.name) or b.set.name) end
+	for _, b in ipairs(setBtns) do b:SetLabel(b.set == set and (L["|cff40ff40» |r"] .. b.set.name) or b.set.name) end
 	setDesc:SetText(set.desc)
 	catcher:SetShown(capture ~= nil)
 end
@@ -403,31 +404,31 @@ end
 local function tip(c)
 	local p = c.plan
 	GameTooltip:SetOwner(c, "ANCHOR_RIGHT")
-	if p and p.pet then GameTooltip:SetText(p.name, 1, 1, 1); GameTooltip:AddLine("Comando de tu mascota (su barra aparece cuando la tienes).", 0.8, 0.8, 0.8, true)
+	if p and p.pet then GameTooltip:SetText(p.name, 1, 1, 1); GameTooltip:AddLine(L["Comando de tu mascota (su barra aparece cuando la tienes)."], 0.8, 0.8, 0.8, true)
 	elseif p and p.base and GameTooltip.SetSpellByID then GameTooltip:SetSpellByID(p.spell or p.base)
-	else GameTooltip:SetText("Vacío", 1, 1, 1) end
-	if p and p.base and not p.spell then GameTooltip:AddLine("Aún no lo sabes: el lugar queda guardado para cuando lo aprendas.", 1, 0.6, 0.25, true) end
-	GameTooltip:AddLine("Tecla: " .. long(p and p.key), 1, 0.82, 0)
-	if p and not p.pet then GameTooltip:AddLine("Clic: elegir y luego clic en otro para intercambiarlos", 0.6, 0.8, 1, true) end
-	if p and p.command then GameTooltip:AddLine("Clic derecho: cambiar su tecla", 0.6, 0.8, 1, true)
-	elseif p then GameTooltip:AddLine("Usa la tecla del mismo botón de la barra principal.", 0.6, 0.8, 1, true) end
+	else GameTooltip:SetText(L["Vacío"], 1, 1, 1) end
+	if p and p.base and not p.spell then GameTooltip:AddLine(L["Aún no lo sabes: el lugar queda guardado para cuando lo aprendas."], 1, 0.6, 0.25, true) end
+	GameTooltip:AddLine(L["Tecla: "] .. long(p and p.key), 1, 0.82, 0)
+	if p and not p.pet then GameTooltip:AddLine(L["Clic: elegir y luego clic en otro para intercambiarlos"], 0.6, 0.8, 1, true) end
+	if p and p.command then GameTooltip:AddLine(L["Clic derecho: cambiar su tecla"], 0.6, 0.8, 1, true)
+	elseif p then GameTooltip:AddLine(L["Usa la tecla del mismo botón de la barra principal."], 0.6, 0.8, 1, true) end
 	GameTooltip:Show()
 end
 
 local function onCell(i, button)
 	local p = cells[i].plan
 	if button == "RightButton" then
-		if p and not p.command then say("En esta barra van las teclas de la principal: cámbiala ahí.", true)
+		if p and not p.command then say(L["En esta barra van las teclas de la principal: cámbiala ahí."], true)
 		else capture, pickA = i, nil end
 	elseif pickA and pickA ~= i then
 		local ok, why = B.Swap(myClass(), pickA, i)
 		pickA = nil
-		say(ok and "Intercambiados. Pulsa «Aplicar en el juego» cuando te guste." or ("No: " .. why .. "."), not ok)
+		say(ok and L["Intercambiados. Pulsa «Aplicar en el juego» cuando te guste."] or ("No: " .. why .. "."), not ok)
 	elseif p and p.pet then
-		say("Los comandos de mascota van fijos; con clic derecho le cambias la tecla.")
+		say(L["Los comandos de mascota van fijos; con clic derecho le cambias la tecla."])
 	else
 		pickA = pickA ~= i and i or nil
-		if pickA then say("Ahora clic en el botón con el que lo quieres intercambiar.") end
+		if pickA then say(L["Ahora clic en el botón con el que lo quieres intercambiar."]) end
 	end
 	B.Refresh()
 end
@@ -437,7 +438,7 @@ local MODIFIERS = { LSHIFT = true, RSHIFT = true, LCTRL = true, RCTRL = true, LA
 -- Captura de la tecla nueva (la pestaña toma el teclado solo mientras esperas la tecla)
 function B.KeyPressed(key)
 	if not capture or MODIFIERS[key] then return false end
-	if key == "ESCAPE" then say("Sin cambios.")
+	if key == "ESCAPE" then say(L["Sin cambios."])
 	else
 		local full = key
 		if key ~= "BACKSPACE" then
@@ -446,7 +447,7 @@ function B.KeyPressed(key)
 			if IsShiftKeyDown and IsShiftKeyDown() then full = "SHIFT-" .. full end
 		end
 		B.SetKey(myClass(), capture, key ~= "BACKSPACE" and full or nil)
-		say(key == "BACKSPACE" and "Ese botón queda sin tecla." or ("Tecla puesta: " .. long(full) .. "."))
+		say(key == "BACKSPACE" and L["Ese botón queda sin tecla."] or (L["Tecla puesta: "] .. long(full) .. "."))
 	end
 	capture = nil
 	B.Refresh()
@@ -462,14 +463,14 @@ function B.Build(parent)
 	intro:SetPoint("TOPRIGHT", -12, -10)
 	intro:SetJustifyH("LEFT")
 	local _, className = UnitClass("player")
-	intro:SetText(("|cffffd200Barras y teclas para tu %s.|r Elige una distribución, mírala y cámbiala a tu gusto: " ..
-		"clic para intercambiar dos botones, clic derecho para cambiar la tecla (también la rueda y los botones del mouse). " ..
-		"Los grises aún no los sabes."):format((className or "clase"):lower()))
+	intro:SetText((L["|cffffd200Barras y teclas para tu %s.|r Elige una distribución, mírala y cámbiala a tu gusto: "] ..
+		L["clic para intercambiar dos botones, clic derecho para cambiar la tecla (también la rueda y los botones del mouse). "] ..
+		L["Los grises aún no los sabes."]):format((className or "clase"):lower()))
 
 	for k, set in ipairs(B.KEYSETS) do
 		local b = W.OrbButton(f, set.name, 236, 24, function()
 			B.ChooseSet(set.id); pickA, capture = nil, nil
-			say("Distribución «" .. set.name .. "». Pulsa «Aplicar en el juego» para usarla.")
+			say(L["Distribución «"] .. set.name .. L["». Pulsa «Aplicar en el juego» para usarla."])
 			B.Refresh()
 		end)
 		b:SetPoint("TOPLEFT", 12 + (k - 1) * 242, -48)
@@ -523,35 +524,35 @@ function B.Build(parent)
 	end
 	rows:SetSize(14 + 12 * (SIZE + GAP), -y)
 
-	local apply = W.OrbButton(f, "Aplicar en el juego", 170, 30, function()
+	local apply = W.OrbButton(f, L["Aplicar en el juego"], 170, 30, function()
 		local ok, done, placed, want = pcall(B.Apply)
-		if not ok then say("Algo falló: " .. tostring(done), true)
-		elseif not done then say("No pude: " .. tostring(placed) .. ".", true)
-		elseif placed < want then say(("Puse %d de %d hechizos; los demás no entraron (¿barra bloqueada?). Las teclas sí quedaron."):format(placed, want), true)
-		else say(("Listo: %d hechizos en su lugar y teclas guardadas. ¿No te gusta? «Deshacer»."):format(placed)) end
+		if not ok then say(L["Algo falló: "] .. tostring(done), true)
+		elseif not done then say(L["No pude: "] .. tostring(placed) .. ".", true)
+		elseif placed < want then say((L["Puse %d de %d hechizos; los demás no entraron (¿barra bloqueada?). Las teclas sí quedaron."]):format(placed, want), true)
+		else say((L["Listo: %d hechizos en su lugar y teclas guardadas. ¿No te gusta? «Deshacer»."]):format(placed)) end
 		local off = ok and done and B.HiddenBars() or {}
 		if #off > 0 then
-			say(("Hechizos y teclas puestos, pero tienes apagadas: %s. Préndelas en Opciones > Barras de acción."):format(table.concat(off, ", ")), true)
+			say((L["Hechizos y teclas puestos, pero tienes apagadas: %s. Préndelas en Opciones > Barras de acción."]):format(table.concat(off, ", ")), true)
 		end
 		B.Refresh()
 	end)
 	apply:SetPoint("BOTTOMLEFT", 12, 30)
-	apply.tip = "Pone cada hechizo en su botón y las teclas. Guarda lo que tenías para poder deshacerlo."
-	local undo = W.OrbButton(f, "Deshacer", 100, 30, function()
+	apply.tip = L["Pone cada hechizo en su botón y las teclas. Guarda lo que tenías para poder deshacerlo."]
+	local undo = W.OrbButton(f, L["Deshacer"], 100, 30, function()
 		local ok, why = B.Undo()
-		say(ok and "Barras y teclas como estaban antes." or ("No pude: " .. tostring(why) .. "."), not ok)
+		say(ok and L["Barras y teclas como estaban antes."] or (L["No pude: "] .. tostring(why) .. "."), not ok)
 	end)
 	undo:SetPoint("LEFT", apply, "RIGHT", 6, 0)
-	undo.tip = "Devuelve las barras y teclas a como estaban antes de aplicar"
-	local reset = W.OrbButton(f, "Quitar mis cambios", 170, 30, function()
+	undo.tip = L["Devuelve las barras y teclas a como estaban antes de aplicar"]
+	local reset = W.OrbButton(f, L["Quitar mis cambios"], 170, 30, function()
 		B.Reset(); pickA, capture = nil, nil
-		say("De vuelta a la distribución elegida, sin tus cambios (el juego no cambia hasta que apliques).")
+		say(L["De vuelta a la distribución elegida, sin tus cambios (el juego no cambia hasta que apliques)."])
 		B.Refresh()
 	end)
 	reset:SetPoint("LEFT", undo, "RIGHT", 6, 0)
 	moveBtn = W.OrbButton(f, "", 190, 30, function() ns.db.barsMove = not B.UseMove(); B.Refresh() end)
 	moveBtn:SetPoint("LEFT", reset, "RIGHT", 6, 0)
-	moveBtn.tip = "Lo más cómodo: A y D te mueven de lado y giras con el mouse. Las flechas siguen girando."
+	moveBtn.tip = L["Lo más cómodo: A y D te mueven de lado y giras con el mouse. Las flechas siguen girando."]
 
 	status = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	status:SetPoint("BOTTOMLEFT", 14, 10)
@@ -567,14 +568,14 @@ function B.Build(parent)
 	shade:SetColorTexture(0, 0, 0, 0.75)
 	local ask = catcher:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
 	ask:SetPoint("CENTER")
-	ask:SetText("Pulsa la tecla nueva o un botón del mouse\n|cffd9c2ff(clic de la rueda, rueda arriba/abajo, botones laterales; con Mayús o Ctrl si quieres)|r\n\n|cff9d9d9dRetroceso: sin tecla · Esc: cancelar|r")
+	ask:SetText(L["Pulsa la tecla nueva o un botón del mouse\n|cffd9c2ff(clic de la rueda, rueda arriba/abajo, botones laterales; con Mayús o Ctrl si quieres)|r\n\n|cff9d9d9dRetroceso: sin tecla · Esc: cancelar|r"])
 	catcher:RegisterForClicks("AnyUp")
 	catcher:EnableMouseWheel(true)
 	catcher:EnableKeyboard(true)
 	local BUTTONS = { MiddleButton = "BUTTON3", Button4 = "BUTTON4", Button5 = "BUTTON5" }
 	catcher:SetScript("OnClick", function(_, btn)
 		if BUTTONS[btn] then B.KeyPressed(BUTTONS[btn])
-		else capture = nil; say("Clic izquierdo y derecho no se usan: son para jugar. Prueba de nuevo con otra tecla."); B.Refresh() end
+		else capture = nil; say(L["Clic izquierdo y derecho no se usan: son para jugar. Prueba de nuevo con otra tecla."]); B.Refresh() end
 	end)
 	catcher:SetScript("OnMouseWheel", function(_, d) B.KeyPressed(d > 0 and "MOUSEWHEELUP" or "MOUSEWHEELDOWN") end)
 	catcher:SetScript("OnKeyDown", function(self, key)
@@ -584,7 +585,7 @@ function B.Build(parent)
 	catcher:Hide()
 	f:SetScript("OnShow", B.Refresh)
 	f:SetScript("OnHide", function() pickA, capture = nil, nil end)
-	if not B.Layout(myClass()) then say("Todavía no tengo una distribución para tu clase.", true) end
+	if not B.Layout(myClass()) then say(L["Todavía no tengo una distribución para tu clase."], true) end
 	B.Refresh()
 	return f
 end
@@ -592,8 +593,8 @@ end
 ns.Command("teclas", function(rest)
 	if rest == "deshacer" then
 		local ok, why = B.Undo()
-		ns.Print(ok and "Barras y teclas como estaban antes." or ("No pude: %s."):format(why))
+		ns.Print(ok and L["Barras y teclas como estaban antes."] or (L["No pude: %s."]):format(why))
 		return
 	end
 	ns.Window.Show(); ns.Window.Tab(4)
-end, "tus barras y teclas recomendadas, con vista previa (deshacer: /orbe teclas deshacer)")
+end, L["tus barras y teclas recomendadas, con vista previa (deshacer: /orbe teclas deshacer)"])

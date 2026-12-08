@@ -2,6 +2,7 @@
 -- la conversación arriba y la pregunta abajo, con botones de orbe.
 
 local _, ns = ...
+local L = ns.L
 local Win = {}
 ns.Window = Win
 local W, Links = ns.Widgets, ns.Links
@@ -40,13 +41,13 @@ end
 local function setActions(actions)
 	lastActions = actions or {}
 	goBtn:SetEnabled(#lastActions > 0)
-	goBtn.tip = lastActions[1] and lastActions[1].label or "Pregunta por un lugar, un PNJ o una misión para poder llevarte."
+	goBtn.tip = lastActions[1] and lastActions[1].label or L["Pregunta por un lugar, un PNJ o una misión para poder llevarte."]
 end
 
 local function actionLinks(actions)
 	local out = {}
 	for i, a in ipairs(actions or {}) do
-		out[#out + 1] = Links.Orbe("go:" .. i, a.label or "Llevarme")
+		out[#out + 1] = Links.Orbe("go:" .. i, a.label or L["Llevarme"])
 	end
 	return #out > 0 and ("  " .. table.concat(out, " ")) or ""
 end
@@ -76,7 +77,7 @@ function Win.Render(text)
 	text = tostring(text)
 	text = text:gsub("{mapa:(%d+)}", function(id)
 		local info = C_Map.GetMapInfo(tonumber(id))
-		return ICON.map .. " " .. C.text .. (info and info.name or "esa zona") .. "|r"
+		return ICON.map .. " " .. C.text .. (info and info.name or L["esa zona"]) .. "|r"
 	end)
 	text = text:gsub("{mision:(%d+)}", function(id)
 		id = tonumber(id)
@@ -150,7 +151,7 @@ function ns.Ask(question)
 	local _, cls = UnitClass("player")
 	local icon = cls and ("|TInterface\\Icons\\ClassIcon_" .. cls:sub(1, 1) .. cls:sub(2):lower() .. ":16:16|t ") or ""
 	local rule = "|TInterface\\Buttons\\WHITE8X8:2:340:0:0:8:8:0:8:0:8:90:160:255|t"
-	say(" \n" .. rule .. "\n" .. icon .. YOU .. "Tú:|r |cffd6ecff" .. question .. "|r")
+	say(" \n" .. rule .. "\n" .. icon .. YOU .. L["Tú:|r |cffd6ecff"] .. question .. "|r")
 	local answer, found, intent = ns.Engine.Answer(question)
 	if answer then return show(answer) end
 	-- El motor no lo sabe: al modelo, con lo que encontró como pistas.
@@ -158,19 +159,19 @@ function ns.Ask(question)
 		local id, why = ns.Bridge.Send(Links.Parse(question).plain, found)
 		if id then
 			setThinking(true)
-			say(GREY .. "El orbe se nubla mientras piensa…|r", false)
+			say(GREY .. L["El orbe se nubla mientras piensa…|r"], false)
 			-- la primera respuesta tarda más (el modelo despierta); a los 60 s algo pasa
 			C_Timer.After(60, function()
 				if ns.Bridge.IsPending(id) then
-					say(GREY .. "Sigo esperando… El programa Orbe arranca solo con Windows; si reiniciaste " ..
-						"hace poco, espera un momento. Si no, ábrelo desde el escritorio: responde lo que " ..
-						"preguntaste en los últimos 10 minutos.|r", false)
+					say(GREY .. L["Sigo esperando… El programa Orbe arranca solo con Windows; si reiniciaste "] ..
+						L["hace poco, espera un momento. Si no, ábrelo desde el escritorio: responde lo que "] ..
+						L["preguntaste en los últimos 10 minutos.|r"], false)
 					ns.Float.SetState("waiting")
 				end
 			end)
 			return
 		end
-		say(GREY .. "No pude preguntarle al modelo: " .. tostring(why) .. "|r", false)
+		say(GREY .. L["No pude preguntarle al modelo: "] .. tostring(why) .. "|r", false)
 	end
 	if found and found[1] then
 		local opts = {}
@@ -178,9 +179,9 @@ function ns.Ask(question)
 			local c = found[i]
 			opts[#opts + 1] = Links.Orbe(("ask:%s:%d"):format(c.kind, c.id), c.name .. " (" .. ns.Search.KIND_NAME[c.kind] .. ")")
 		end
-		show({ text = "No estoy seguro de qué buscas. ¿Es alguno de estos? " .. table.concat(opts, " ") })
+		show({ text = L["No estoy seguro de qué buscas. ¿Es alguno de estos? "] .. table.concat(opts, " ") })
 	else
-		show({ text = "No lo sé. Prueba con el nombre de una misión, un PNJ o un objeto, o pégalo con Shift+clic." })
+		show({ text = L["No lo sé. Prueba con el nombre de una misión, un PNJ o un objeto, o pégalo con Shift+clic."] })
 	end
 end
 
@@ -197,30 +198,30 @@ function ns.OnReply(_, text, actions, kind)
 	local list = {}
 	for part in (actions or ""):gmatch("[^,;]+") do
 		local kind, id = part:match("^(%a+):(%d+)$")
-		if kind then list[#list + 1] = { kind = kind, id = tonumber(id), label = "Llevarme" } end
+		if kind then list[#list + 1] = { kind = kind, id = tonumber(id), label = L["Llevarme"] } end
 	end
 	local route, title = (actions or ""):match("^route:([%d, ]+)|?(.*)$")
 	if route then
 		local qs = {}
 		for id in route:gmatch("%d+") do qs[#qs + 1] = tonumber(id) end
-		list = { { kind = "route", quests = qs, title = title ~= "" and title or "ruta del orbe", label = "Seguir la ruta con Polestar" } }
+		list = { { kind = "route", quests = qs, title = title ~= "" and title or L["ruta del orbe"], label = L["Seguir la ruta con Polestar"] } }
 	end
 	local guide = (actions or ""):match("^guide:(%a+)$")
 	if guide and ns.Vitrina.GUIDES[guide] then
-		list = { { kind = "guide", name = guide, label = "Abrir la guía de " .. ns.Vitrina.GUIDES[guide].title:lower() .. " en Polestar" } }
+		list = { { kind = "guide", name = guide, label = L["Abrir la guía de "] .. ns.Vitrina.GUIDES[guide].title:lower() .. L[" en Polestar"] } }
 	end
 	if not ns.Guide.HasPolestar() then -- sin Polestar solo las guías (marca en el mapa); el resto no tiene ruta
 		local keep = {}
 		for _, a in ipairs(list) do
-			if a.kind == "guide" then a.label = "Marcar en el mapa: " .. ns.Vitrina.GUIDES[a.name].title:lower(); keep[#keep + 1] = a end
+			if a.kind == "guide" then a.label = L["Marcar en el mapa: "] .. ns.Vitrina.GUIDES[a.name].title:lower(); keep[#keep + 1] = a end
 		end
 		list = keep
 	end
 	-- nombres de verdad en los botones
 	local Q = ns.Engine.DB()
 	for _, a in ipairs(list) do
-		if Q and a.kind == "npc" then local n = Q.GetNpc(a.id); a.label = n and ("Llevarme con " .. n.name) or a.label end
-		if Q and a.kind == "quest" then a.label = "Llevarme: " .. (Q.GetQuestTitle(a.id) or "misión") end
+		if Q and a.kind == "npc" then local n = Q.GetNpc(a.id); a.label = n and (L["Llevarme con "] .. n.name) or a.label end
+		if Q and a.kind == "quest" then a.label = L["Llevarme: "] .. (Q.GetQuestTitle(a.id) or L["misión"]) end
 	end
 	show({ text = text, actions = list })
 	if ns.Voice then ns.Voice(text) end
@@ -230,7 +231,7 @@ end
 local function doAction(act)
 	local ok, why, info = ns.Guide.Do(act)
 	if not ok then
-		say(GREY .. "No pude abrir la ruta: " .. tostring(why) .. "|r", false)
+		say(GREY .. L["No pude abrir la ruta: "] .. tostring(why) .. "|r", false)
 	elseif info then
 		say(GREY .. info .. "|r", false)
 	end
@@ -275,7 +276,7 @@ function build()
 	f:SetScript("OnShow", function() ns.db.window.shown = true; ns.Float.Hide(); ns.Float.ClearUnread() end)
 	tinsert(UISpecialFrames, "OrbeDeDalaranFrame") -- Escape la cierra
 
-	if f.SetTitle then f:SetTitle("Orbe de Dalaran") end
+	if f.SetTitle then f:SetTitle(L["Orbe de Dalaran"]) end
 	if f.SetPortraitToAsset then
 		f:SetPortraitToAsset(ns.MEDIA .. "Orb")
 	elseif f.portrait then
@@ -304,7 +305,7 @@ function build()
 	mini:SetScript("OnClick", function() f:Hide() end)
 	mini:SetScript("OnEnter", function(self)
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-		GameTooltip:SetText("Minimizar al orbe flotante", 1, 1, 1)
+		GameTooltip:SetText(L["Minimizar al orbe flotante"], 1, 1, 1)
 		GameTooltip:Show()
 	end)
 	mini:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -317,19 +318,19 @@ function build()
 	local function pane(name, fn)
 		local ok, p = pcall(fn, root)
 		if ok then return p end
-		ns.Print("|cffff6060la pestaña %s falló:|r %s", name, tostring(p))
+		ns.Print(L["|cffff6060la pestaña %s falló:|r %s"], name, tostring(p))
 		local e = CreateFrame("Frame", nil, root)
 		e:SetAllPoints()
 		local t = e:CreateFontString(nil, "OVERLAY", "GameFontRedSmall")
 		t:SetPoint("TOPLEFT", 12, -12)
 		t:SetPoint("TOPRIGHT", -12, -12)
 		t:SetJustifyH("LEFT")
-		t:SetText("Esta pestaña falló al abrirse. Mándale una captura a quien hizo el orbe:\n" .. tostring(p))
+		t:SetText(L["Esta pestaña falló al abrirse. Mándale una captura a quien hizo el orbe:\n"] .. tostring(p))
 		return e
 	end
-	panes = { chat, pane("Talentos", ns.Talents.Build), pane("Vitrina", ns.Vitrina.Build), pane("Teclas", ns.Bars.Build), pane("Ajustes", ns.Settings.Build) }
+	panes = { chat, pane(L["Talentos"], ns.Talents.Build), pane(L["Vitrina"], ns.Vitrina.Build), pane(L["Teclas"], ns.Bars.Build), pane(L["Ajustes"], ns.Settings.Build) }
 	local tabs = {}
-	for i, name in ipairs({ "Orbe", "Talentos", "Vitrina", "Teclas", "Ajustes" }) do
+	for i, name in ipairs({ L["Orbe"], L["Talentos"], L["Vitrina"], L["Teclas"], L["Ajustes"] }) do
 		local ok, t = pcall(CreateFrame, "Button", "OrbeDeDalaranFrameTab" .. i, f, "PanelTabButtonTemplate")
 		if not ok then t = W.OrbButton(f, name, 80, 24) end -- cliente sin la plantilla de pestañas
 		t:SetID(i)
@@ -380,25 +381,25 @@ function build()
 	box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
 	Links.SetBox(box)
 
-	askBtn = W.OrbButton(inset, "Preguntar", 80, 26, function()
+	askBtn = W.OrbButton(inset, L["Preguntar"], 80, 26, function()
 		local q = box:GetText()
 		box:SetText("")
 		ns.Ask(q)
 	end)
 	askBtn:SetPoint("LEFT", box, "RIGHT", 6, 0)
-	askBtn.tip = "Pregunta al orbe. Puedes pegar ítems y misiones con Shift+clic."
+	askBtn.tip = L["Pregunta al orbe. Puedes pegar ítems y misiones con Shift+clic."]
 
-	local mine = W.OrbButton(inset, "Mi misión", 80, 26, function()
+	local mine = W.OrbButton(inset, L["Mi misión"], 80, 26, function()
 		local qid = ns.Engine.CurrentQuest()
-		if not qid then return say(GREY .. "No tienes misiones en el registro.|r", false) end
-		say(YOU .. "Tú:|r ¿qué hago en mi misión actual?")
+		if not qid then return say(GREY .. L["No tienes misiones en el registro.|r"], false) end
+		say(YOU .. L["Tú:|r ¿qué hago en mi misión actual?"])
 		local a = ns.Engine.Quest(qid)
 		if a then show(a) end
 	end)
 	mine:SetPoint("LEFT", askBtn, "RIGHT", 4, 0)
-	mine.tip = "La misión que tienes seleccionada en el registro."
+	mine.tip = L["La misión que tienes seleccionada en el registro."]
 
-	goBtn = W.OrbButton(inset, "Llévame", 62, 26, function()
+	goBtn = W.OrbButton(inset, L["Llévame"], 62, 26, function()
 		if lastActions[1] then doAction(lastActions[1]) end
 	end)
 	goBtn:SetPoint("LEFT", mine, "RIGHT", 4, 0)
@@ -417,11 +418,13 @@ function build()
 	-- lo que se habló antes del /reload
 	for _, h in ipairs(ns.db.history) do say(h, false) end
 	if #ns.db.history == 0 then
-		say(GOLD .. "Orbe:|r Pregúntame por una misión, un PNJ o un objeto: " ..
-			"\"¿dónde está Senani?\", \"¿qué suelta Sangre de león de montaña?\". " ..
-			"Pega cosas con Shift+clic o pulsa Mi misión.")
+		say(GOLD .. L["Orbe:|r Pregúntame por una misión, un PNJ o un objeto: "] ..
+			L["\"¿dónde está Senani?\", \"¿qué suelta Sangre de león de montaña?\". "] ..
+			L["Pega cosas con Shift+clic o pulsa Mi misión."])
 	end
-	Win.Tab(1)
+	-- la primera vez, Ajustes: elegir el agente, Polestar y los juegos
+	Win.Tab(ns.db.setupSeen and 1 or 5)
+	ns.db.setupSeen = true
 	f:Hide()
 end
 
@@ -430,10 +433,11 @@ function Win.Tab(i)
 	if not frame then build() end
 	if PanelTemplates_SetTab then pcall(PanelTemplates_SetTab, frame, i) end
 	-- Talentos y Vitrina necesitan espacio: la ventana crece sola (no se achica)
-	if i >= 2 and i <= 4 then
+	if i >= 2 then
 		local w, h = frame:GetSize()
-		if w < 760 or h < 520 then
-			frame:SetSize(math.max(w, 760), math.max(h, 520))
+		local minH = i == 5 and 600 or 520 -- Ajustes: los primeros pasos van abajo
+		if w < 760 or h < minH then
+			frame:SetSize(math.max(w, 760), math.max(h, minH))
 			save()
 		end
 	end
@@ -457,36 +461,36 @@ end)
 -- Tu objetivo actual: quién es y dónde está (por su nombre).
 ns.Command("objetivo", function()
 	local name = UnitExists("target") and UnitName("target")
-	if not name then return ns.Print("No tienes a nadie seleccionado.") end
+	if not name then return ns.Print(L["No tienes a nadie seleccionado."]) end
 	Win.Show()
-	ns.Ask("¿dónde está " .. name .. "?")
-end, "pregunta por tu objetivo actual")
+	ns.Ask(L["¿dónde está "] .. name .. "?")
+end, L["pregunta por tu objetivo actual"])
 
 -- El ítem que muestra la descripción emergente (pasa el ratón por encima y escribe el comando).
 ns.Command("cursor", function()
 	local _, link = GameTooltip:GetItem()
-	if not link then return ns.Print("Pasa el ratón sobre un ítem y vuelve a escribir /orbe cursor.") end
+	if not link then return ns.Print(L["Pasa el ratón sobre un ítem y vuelve a escribir /orbe cursor."]) end
 	Win.Show()
 	ns.Ask(link)
-end, "pregunta por el ítem bajo el cursor")
+end, L["pregunta por el ítem bajo el cursor"])
 
 ns.Command("mision", function()
 	local qid = ns.Engine.CurrentQuest()
-	if not qid then return ns.Print("No tienes misiones en el registro.") end
+	if not qid then return ns.Print(L["No tienes misiones en el registro."]) end
 	Win.Show()
 	local a = ns.Engine.Quest(qid)
 	if a then show(a) end
-end, "qué hacer en tu misión actual")
+end, L["qué hacer en tu misión actual"])
 
 -- Para teclas (Opciones > Teclado > AddOns): Bindings.xml llama a estas.
 function OrbeDeDalaran_Toggle() Win.Toggle() end
 function OrbeDeDalaran_AskTarget() SlashCmdList.ORBEDEDALARAN("objetivo") end
 function OrbeDeDalaran_AskCursor() SlashCmdList.ORBEDEDALARAN("cursor") end
 
-ns.Command("talentos", function() Win.Show(); Win.Tab(2) end, "build de talentos recomendada")
-ns.Command("ajustes", function() Win.Show(); Win.Tab(5) end, "elegir quién responde (Claude, local, otro)")
+ns.Command("talentos", function() Win.Show(); Win.Tab(2) end, L["build de talentos recomendada"])
+ns.Command("ajustes", function() Win.Show(); Win.Tab(5) end, L["elegir quién responde (Claude, local, otro)"])
 
 ns.Command("limpiar", function()
 	wipe(ns.db.history)
 	if log then log:Clear() end
-end, "borra la conversación")
+end, L["borra la conversación"])

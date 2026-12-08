@@ -318,3 +318,14 @@ func TestAgentStatus(t *testing.T) {
 		t.Fatalf("revisar no debe decir nada más: %q", got)
 	}
 }
+
+func TestLangOf(t *testing.T) {
+	for loc, want := range map[string]string{"esMX": "es", "esES": "es", "ptBR": "pt", "enUS": "en", "deDE": "en"} {
+		if got := langOf([]string{"yo nivel 1", "idioma " + loc}); got != want {
+			t.Errorf("%s: %s, quería %s", loc, got, want)
+		}
+	}
+	if langOf(nil) != "es" || !dontKnow("Não sei: nada") || dontKnow("Sé dónde está") {
+		t.Error("sin idioma o dontKnow fallan")
+	}
+}

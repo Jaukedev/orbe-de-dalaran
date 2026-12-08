@@ -1,19 +1,26 @@
 ## Interface: 16001
-## Title: |cffb48cffOrbe de Dalaran|r
-## Notes: La IA de Azeroth. Pregúntale al orbe por misiones, NPCs y objetos; te responde con datos reales y te lleva con la flecha de Polestar. Con el programa Orbe, también entiende lenguaje natural.
+## Title: |cffb48cffOrb of Dalaran|r
+## Title-esES: |cffb48cffOrbe de Dalaran|r
+## Title-esMX: |cffb48cffOrbe de Dalaran|r
+## Title-ptBR: |cffb48cffOrbe de Dalaran|r
+## Notes: The AI of Azeroth. Ask the orb about quests, NPCs and items; it answers with real data and guides you with the Polestar arrow. With the Orb program, it also understands natural language.
+## Notes-ptBR: A IA de Azeroth. Pergunte ao orbe sobre missões, PNJs e itens; ele responde com dados reais e te leva com a seta do Polestar. Com o programa Orbe, também entende linguagem natural.
 ## Notes-esMX: La IA de Azeroth. Pregúntale al orbe por misiones, NPCs y objetos; te responde con datos reales y te lleva con la flecha de Polestar. Con el programa Orbe, también entiende lenguaje natural.
 ## Notes-esES: La IA de Azeroth. Pregúntale al orbe por misiones, NPCs y objetos; te responde con datos reales y te lleva con la flecha de Polestar. Con el programa Orbe, también entiende lenguaje natural.
 ## Author: Darío
-## Version: 1.1.0
+## Version: 1.2.0
 ## IconTexture: Interface\AddOns\OrbeDeDalaran\Media\Orb
 ## Category: Quests
 ## Category-esMX: Misiones
 ## Category-esES: Misiones
+## Category-ptBR: Missões
 ## OptionalDeps: Polestar, Polestar_esMX, Polestar_esES
 ## SavedVariables: OrbeDeDalaranDB
 
 Data\Key.lua
 Data\Index.lua
+Locale.lua
+Locale_T.lua
 Core.lua
 Widgets.lua
 Links.lua

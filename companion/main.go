@@ -120,6 +120,9 @@ func configReply(cfg *Config, kv map[string]string, agent func() Agent) string {
 	if v := kv["activar"]; agentNames[v] {
 		return activate(cfg, v)
 	}
+	if v := kv["instalar"]; v != "" {
+		return installGame(cfg, v)
+	}
 	if v := chatgptModels[kv["gpt"]]; v != "" {
 		cfg.ChatGPT.Model = v
 	}
