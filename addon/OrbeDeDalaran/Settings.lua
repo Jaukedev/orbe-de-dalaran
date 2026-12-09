@@ -149,6 +149,12 @@ function St.Build(parent)
 			end },
 		{ L["Preguntarle al agente lo que el orbe no sabe"],
 			function() return ns.db.bridge end, function(v) ns.db.bridge = v end },
+		-- shortcut: la marca vive en el addon, no se lee de orbe.json; basta mientras solo se cambie desde aquí
+		{ L["Abrir el programa Orbe solo al prender Windows"],
+			function() return ns.db.autostart ~= false end, function(v)
+				ns.db.autostart = v
+				send({ autoarranque = v and "1" or "0" }, L["Revisando…"])
+			end },
 	}
 	for i, o in ipairs(opts) do
 		check(f, o[1], o[2], o[3]):SetPoint("TOPLEFT", f, "TOPLEFT", 8, -308 - (i - 1) * 26)
@@ -156,7 +162,7 @@ function St.Build(parent)
 
 	-- Primeros pasos: lo que falta para usar todo (la primera vez el orbe abre aquí)
 	local steps = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-	row(steps, -384)
+	row(steps, -410)
 	steps:SetText(L["Primeros pasos"])
 	local function stepLine(y)
 		local s = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -164,9 +170,9 @@ function St.Build(parent)
 		s:SetJustifyH("LEFT")
 		return s
 	end
-	local programLine, agentLine, polestarLine = stepLine(-402), stepLine(-420), stepLine(-438)
+	local programLine, agentLine, polestarLine = stepLine(-428), stepLine(-446), stepLine(-464)
 	local gamesLabel = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-	gamesLabel:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -462)
+	gamesLabel:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -488)
 	gamesLabel:SetText(L["4. Juegos para los vuelos:"])
 	-- íconos del juego: la fuente de WoW no trae ✓ ni ✗
 	local OK, NO = "|TInterface\\RaidFrame\\ReadyCheck-Ready:14|t ", "|TInterface\\RaidFrame\\ReadyCheck-NotReady:14|t "

@@ -181,6 +181,7 @@ add({
 	["instálalo desde CurseForge (busca «Polestar»): trae las rutas y el árbol de talentos"] = { "install it from CurseForge (search “Polestar”): it brings the routes and the talent tree", "instale pelo CurseForge (busque “Polestar”): traz as rotas e a árvore de talentos" },
 	["4. Juegos para los vuelos:"] = { "4. Games for flights:", "4. Jogos para os voos:" },
 	["1. Programa Orbe: "] = { "1. Orb program: ", "1. Programa Orbe: " },
+	["Abrir el programa Orbe solo al prender Windows"] = { "Start the Orb program with Windows", "Abrir o programa Orbe junto com o Windows" },
 	["abierto"] = { "open", "aberto" },
 	["abre orbe.exe (carpeta Programa del addon) y reinicia el juego"] = { "open orbe.exe (the addon's Programa folder) and restart the game", "abra o orbe.exe (pasta Programa do addon) e reinicie o jogo" },
 	["|cffff9040Falta abrir el programa Orbe (paso 1, abajo).|r"] = { "|cffff9040The Orb program isn't open (step 1, below).|r", "|cffff9040Falta abrir o programa Orbe (passo 1, abaixo).|r" },

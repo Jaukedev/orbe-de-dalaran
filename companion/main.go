@@ -43,12 +43,13 @@ type Config struct {
 	Custom struct {
 		Command []string `json:"command"` // otra CLI de agente; la pregunta entra por stdin
 	} `json:"custom"`
-	WowDir    string `json:"wowDir"`
-	Model     string `json:"model"`
-	OllamaURL string `json:"ollamaURL"`
-	OllamaExe string `json:"ollamaExe"`
-	GPULayers int    `json:"gpuLayers"` // 0: el modelo va por CPU y la VRAM queda para el juego
-	Voice     struct {
+	NoAutostart bool   `json:"noAutostart"` // true: no arrancar con Windows (casilla en Orbe > Ajustes)
+	WowDir      string `json:"wowDir"`
+	Model       string `json:"model"`
+	OllamaURL   string `json:"ollamaURL"`
+	OllamaExe   string `json:"ollamaExe"`
+	GPULayers   int    `json:"gpuLayers"` // 0: el modelo va por CPU y la VRAM queda para el juego
+	Voice       struct {
 		Enabled    bool   `json:"enabled"`
 		PiperExe   string `json:"piperExe"`
 		PiperModel string `json:"piperModel"`
@@ -122,6 +123,16 @@ func configReply(cfg *Config, kv map[string]string, agent func() Agent) string {
 	}
 	if v := kv["instalar"]; v != "" {
 		return installGame(cfg, v)
+	}
+	if v := kv["autoarranque"]; v != "" {
+		cfg.NoAutostart = v == "0"
+		if err := saveConfig(cfg); err != nil {
+			return "No pude guardar orbe.json: " + err.Error()
+		}
+		if err := setAutostart(!cfg.NoAutostart); err != nil {
+			return "No pude cambiar el arranque con Windows: " + err.Error()
+		}
+		return map[bool]string{true: "Listo: el programa Orbe se abrirá solo con Windows.", false: "Listo: el programa Orbe ya no se abrirá con Windows."}[!cfg.NoAutostart]
 	}
 	if v := chatgptModels[kv["gpt"]]; v != "" {
 		cfg.ChatGPT.Model = v
@@ -209,6 +220,11 @@ func main() {
 	cfg, err := loadConfig()
 	if err != nil {
 		fail("orbe.json: %v", err)
+	}
+	if listening {
+		if err := setAutostart(!cfg.NoAutostart); err != nil {
+			say("no pude ajustar el arranque con Windows: %v", err)
+		}
 	}
 	addons := filepath.Join(cfg.WowDir, "Interface", "AddOns")
 	if _, err := os.Stat(filepath.Join(addons, "OrbeDeDalaran")); err != nil {

@@ -435,7 +435,7 @@ function Win.Tab(i)
 	-- Talentos y Vitrina necesitan espacio: la ventana crece sola (no se achica)
 	if i >= 2 then
 		local w, h = frame:GetSize()
-		local minH = i == 5 and 600 or 520 -- Ajustes: los primeros pasos van abajo
+		local minH = i == 5 and 620 or 520 -- Ajustes: los primeros pasos van abajo
 		if w < 760 or h < minH then
 			frame:SetSize(math.max(w, 760), math.max(h, minH))
 			save()
