@@ -182,6 +182,8 @@ add({
 	["4. Juegos para los vuelos:"] = { "4. Games for flights:", "4. Jogos para os voos:" },
 	["1. Programa Orbe: "] = { "1. Orb program: ", "1. Programa Orbe: " },
 	["Abrir el programa Orbe solo al prender Windows"] = { "Start the Orb program with Windows", "Abrir o programa Orbe junto com o Windows" },
+	["|cffffd200ChatGPT|r usa tu suscripción (Plus o Pro) con Codex, el programa oficial de OpenAI con tu "] = { "|cffffd200ChatGPT|r uses your subscription (Plus or Pro) through Codex, OpenAI's official program, with your ", "|cffffd200ChatGPT|r usa sua assinatura (Plus ou Pro) com o Codex, o programa oficial da OpenAI, com sua " },
+	["sesión iniciada. No se paga aparte. Activar lo instala y te pide entrar con tu cuenta de ChatGPT."] = { "account signed in. No extra cost. Activate installs it and asks you to sign in with your ChatGPT account.", "sessão iniciada. Sem custo extra. Ativar instala e pede para entrar com sua conta do ChatGPT." },
 	["abierto"] = { "open", "aberto" },
 	["abre orbe.exe (carpeta Programa del addon) y reinicia el juego"] = { "open orbe.exe (the addon's Programa folder) and restart the game", "abra o orbe.exe (pasta Programa do addon) e reinicie o jogo" },
 	["|cffff9040Falta abrir el programa Orbe (paso 1, abajo).|r"] = { "|cffff9040The Orb program isn't open (step 1, below).|r", "|cffff9040Falta abrir o programa Orbe (passo 1, abaixo).|r" },

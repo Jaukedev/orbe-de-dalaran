@@ -239,20 +239,6 @@ func TestFactsDoneAndBags(t *testing.T) {
 	}
 }
 
-func TestParseAPIReply(t *testing.T) {
-	chat := `{"choices":[{"message":{"content":"{\"respuesta\":\"hola\"}"}}]}`
-	if got, err := parseAPIReply(200, []byte(chat)); err != nil || got != `{"respuesta":"hola"}` {
-		t.Fatalf("chat: %q %v", got, err)
-	}
-	resp := `{"output":[{"type":"web_search_call"},{"type":"message","content":[{"type":"output_text","text":"uno "},{"type":"output_text","text":"dos"}]}]}`
-	if got, err := parseAPIReply(200, []byte(resp)); err != nil || got != "uno dos" {
-		t.Fatalf("responses: %q %v", got, err)
-	}
-	if _, err := parseAPIReply(401, []byte(`{"error":"bad key"}`)); err == nil || !strings.Contains(err.Error(), "clave") {
-		t.Fatalf("401: %v", err)
-	}
-}
-
 func TestOpenOrbGuide(t *testing.T) {
 	br := &Brain{}
 	_, actions, err := br.validate(`{"respuesta": "Ahí va.", "abrir": "Mascotas"}`, map[string]bool{})
@@ -301,17 +287,8 @@ func TestAgentStatus(t *testing.T) {
 		t.Fatal("con manifiesto el modelo está")
 	}
 	cfg := &Config{}
-	cfg.ChatGPT.Model = "gpt-5-mini"
-	t.Setenv("OPENAI_API_KEY", "")
-	if ok, why := readiness(cfg, "chatgpt"); ok || why != "falta la clave" {
-		t.Fatalf("chatgpt sin clave: %v %q", ok, why)
-	}
-	t.Setenv("OPENAI_API_KEY", "sk-prueba")
-	if ok, _ := readiness(cfg, "chatgpt"); !ok {
-		t.Fatal("chatgpt con clave debería estar listo")
-	}
 	b := statusBlock(cfg)
-	if !strings.Contains(b, "##ESTADOS##") || !strings.Contains(b, "\nchatgpt=true=listo") {
+	if !strings.Contains(b, "##ESTADOS##") || !strings.Contains(b, "\nchatgpt=") || strings.Contains(b, "muse=") {
 		t.Fatalf("bloque de estados: %q", b)
 	}
 	if got := configReply(cfg, map[string]string{"revisar": "1"}, nil); got != "" {

@@ -83,47 +83,23 @@ ruta en `orbe.json`, en `"claude": {"exe": "..."}`.
 
 En **Ajustes**, al elegir un agente se ve al momento si está **Activo** o qué le falta. El
 botón **Activar** abre justo lo que falta: el instalador de Claude Code y su inicio de sesión,
-la página para crear la clave y el Bloc de notas donde pegarla, o la descarga de Ollama y su
+el instalador de Codex y el inicio de sesión de ChatGPT, o la descarga de Ollama y su
 modelo. Al terminar, pulsa **Revisar** o **Guardar y probar**.
 
-### ChatGPT (API de OpenAI, de pago por uso)
+### ChatGPT (con tu suscripción, por Codex)
 
-Se paga aparte de la suscripción de ChatGPT (centavos por pregunta). Busca en la web.
+Usa Codex, el programa oficial de OpenAI, con tu cuenta de ChatGPT (Plus o Pro): entra en tu
+suscripción y no se paga aparte. Ningún agente del orbe usa claves de API.
 
-1. En Ajustes elige **ChatGPT** y el modelo (Rápido, Equilibrado o Máximo).
-2. **Activar**: se abre [platform.openai.com/api-keys](https://platform.openai.com/api-keys) y el
-   Bloc de notas. Crea una clave (empieza con `sk-`), pégala, guarda y cierra.
+1. En Ajustes elige **ChatGPT**.
+2. **Activar**: se abre una ventana que instala Codex y te pide iniciar sesión con tu cuenta.
+   Cuando termine, cierra y vuelve a abrir `orbe.exe` (para que encuentre Codex).
 3. **Guardar y probar**.
-
-### Muse Spark (API de Meta, de pago)
-
-1. Crea una clave en [dev.meta.ai](https://dev.meta.ai) > API keys > Create API key.
-2. En Ajustes elige **Muse Spark** y el modelo (Económico es más barato, pero Meta entrena
-   con lo que mandas).
-3. Pulsa **Poner clave**: se abre el Bloc de notas (puede quedar detrás del juego: Alt+Tab).
-   Pega la clave en la línea vacía, guarda (Ctrl+S) y cierra.
-4. **Guardar y probar**.
-
-### Otra API compatible con OpenAI (OpenRouter, DeepSeek, Groq…)
-
-1. Cierra el orbe desde la bandeja y edita `Programa\orbe.json`:
-   ```json
-   "api": { "url": "https://openrouter.ai/api/v1", "model": "nombre-del-modelo", "search": false }
-   ```
-   `"search": true` usa la Responses API con búsqueda web (solo si tu proveedor la tiene).
-2. Vuelve a abrir `orbe.exe`. En Ajustes elige **Otra API** > **Poner clave** > pega la
-   clave en el Bloc de notas, guarda y cierra > **Guardar y probar**.
 
 ### Otra herramienta de línea de comandos
 
 En `orbe.json`: `"agent": "custom"` y `"custom": {"command": ["mi-cli", "--opcion"]}`. La
 pregunta entra por la entrada estándar y la respuesta se lee de la salida.
-
-### Las claves
-
-Se guardan solo en tu PC, en `Programa\clave-muse.txt` o `Programa\clave-api.txt`, y solo se
-usan para hablar con esa API. Nunca pasan por el juego ni por el chat. No las subas a
-ningún lado.
 
 ### Si no responde
 

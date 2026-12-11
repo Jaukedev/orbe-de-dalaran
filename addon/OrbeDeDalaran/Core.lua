@@ -22,7 +22,7 @@ ns.MEDIA = "Interface\\AddOns\\OrbeDeDalaran\\Media\\"
 local DEFAULTS = {
 	window = { point = "CENTER", x = 260, y = 0, w = 420, h = 360, shown = true },
 	float = { point = "TOPLEFT", x = 70, y = -140, off = false },
-	agent = { name = "claude", model = "sonnet", muse = "normal", status = "" }, -- pestaña Ajustes
+	agent = { name = "claude", model = "sonnet", status = "" }, -- pestaña Ajustes
 	talents = {},        -- pestaña Talentos, por personaje: preferencias y la última build
 	minimap = { angle = 200, hide = false },
 	history = {},        -- últimas preguntas y respuestas, para volver a verlas tras /reload

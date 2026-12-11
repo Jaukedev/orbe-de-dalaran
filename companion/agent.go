@@ -12,7 +12,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
 	"os"
 	"os/exec"
@@ -31,12 +30,8 @@ func agentFor(cfg *Config, ollama *Ollama) Agent {
 	switch cfg.Agent {
 	case "claude":
 		return &claudeAgent{cfg: cfg}
-	case "muse":
-		return museAgent(cfg)
 	case "chatgpt":
-		return chatgptAgent(cfg)
-	case "api":
-		return otherAPIAgent(cfg)
+		return &codexAgent{}
 	case "custom":
 		return &customAgent{cfg: cfg}
 	}
@@ -175,135 +170,51 @@ func (a *customAgent) Ask(system, user string) (string, error) {
 	return string(out), nil
 }
 
-// API compatible con OpenAI: Muse Spark de Meta, u otra (OpenRouter, DeepSeek,
-// Groq…) configurada en orbe.json. La clave va en un .txt aparte que se abre con
-// el Bloc de notas desde Ajustes: nunca pasa por el juego ni por su registro de chat.
+// ChatGPT (Codex CLI) ---------------------------------------------------------
+// Como Claude: el programa oficial de OpenAI con la sesión de tu cuenta de ChatGPT,
+// así que entra en tu suscripción (Plus o Pro) y no se paga aparte como la API.
 
-type apiAgent struct {
-	name, url, model, keyFile, keyHelp string
-	search                             bool // Responses API con la búsqueda web de la propia API
+type codexAgent struct{}
+
+func (a *codexAgent) Name() string { return "ChatGPT (Codex)" }
+
+func codexExe() string {
+	if p, err := exec.LookPath("codex"); err == nil {
+		return p
+	}
+	return "codex"
 }
 
-func museAgent(cfg *Config) *apiAgent {
-	return &apiAgent{name: "Muse Spark (" + cfg.Muse.Model + ")", url: "https://api.meta.ai/v1", model: cfg.Muse.Model,
-		keyFile: "clave-muse.txt", search: true,
-		keyHelp: "tu clave de la API de Meta (empieza con LLM_). Se crea en https://dev.meta.ai > API keys > Create API key."}
-}
-
-// ChatGPT por la API de OpenAI (de pago por uso, aparte de la suscripción de ChatGPT), con su búsqueda web.
-func chatgptAgent(cfg *Config) *apiAgent {
-	return &apiAgent{name: "ChatGPT (" + cfg.ChatGPT.Model + ")", url: "https://api.openai.com/v1", model: cfg.ChatGPT.Model,
-		keyFile: "clave-chatgpt.txt", search: true,
-		keyHelp: "tu clave de la API de OpenAI (empieza con sk-). Se crea en https://platform.openai.com/api-keys."}
-}
-
-func otherAPIAgent(cfg *Config) *apiAgent {
-	return &apiAgent{name: "API (" + cfg.API.Model + ")", url: strings.TrimRight(cfg.API.URL, "/"), model: cfg.API.Model,
-		keyFile: "clave-api.txt", search: cfg.API.Search,
-		keyHelp: "la clave de tu API compatible con OpenAI. La dirección y el modelo van en orbe.json, en \"api\"."}
-}
-
-func (a *apiAgent) Name() string { return a.name }
-
-func (a *apiAgent) keyPath() string { return filepath.Join(exeDir(), a.keyFile) }
-
-// key: la primera línea del .txt que no sea un comentario.
-func (a *apiAgent) key() string {
-	data, _ := os.ReadFile(a.keyPath())
-	for _, l := range strings.Split(string(data), "\n") {
-		if l = strings.TrimSpace(l); l != "" && !strings.HasPrefix(l, "#") {
-			return l
-		}
+func (a *codexAgent) Ask(system, user string) (string, error) {
+	dir := filepath.Join(exeDir(), "agente") // la misma carpeta vacía que Claude
+	os.MkdirAll(dir, 0o755)
+	outFile := filepath.Join(dir, "codex-respuesta.txt")
+	os.Remove(outFile)
+	// sin -m: el modelo que tu plan tenga por defecto. exec ya corre en solo lectura.
+	cmd := exec.Command(codexExe(), "exec", "--skip-git-repo-check", "-o", outFile, "-")
+	cmd.Dir = dir
+	cmd.Stdin = strings.NewReader(system + "\n\n---\n\n" + user) // Codex no tiene instrucciones aparte: van primero
+	hideWindow(cmd)
+	var out bytes.Buffer
+	cmd.Stdout, cmd.Stderr = &out, &out
+	done := make(chan error, 1)
+	if err := cmd.Start(); err != nil {
+		return "", fmt.Errorf("no encuentro Codex (%v): pulsa Activar en Ajustes", err)
 	}
-	switch a.keyFile {
-	case "clave-muse.txt":
-		return os.Getenv("MODEL_API_KEY")
-	case "clave-chatgpt.txt":
-		return os.Getenv("OPENAI_API_KEY")
+	go func() { done <- cmd.Wait() }()
+	var err error
+	select {
+	case err = <-done:
+	case <-time.After(150 * time.Second):
+		killTree(cmd)
+		return "", fmt.Errorf("ChatGPT tardó demasiado")
 	}
-	return ""
-}
-
-// OpenKeyFile crea el .txt con instrucciones si no existe y lo abre en el Bloc de notas.
-func (a *apiAgent) OpenKeyFile() error {
-	if _, err := os.Stat(a.keyPath()); os.IsNotExist(err) {
-		help := "# Pega en la línea de abajo " + a.keyHelp + "\n# Guarda (Ctrl+S), cierra y pulsa \"Guardar y probar\" en el juego.\n# La clave solo se usa desde este PC para hablar con la API.\n\n"
-		if err := os.WriteFile(a.keyPath(), []byte(help), 0o600); err != nil {
-			return err
-		}
+	if reply, _ := os.ReadFile(outFile); len(bytes.TrimSpace(reply)) > 0 {
+		return strings.TrimSpace(string(reply)), nil
 	}
-	return exec.Command("notepad.exe", a.keyPath()).Start()
-}
-
-func (a *apiAgent) Ask(system, user string) (string, error) {
-	key := a.key()
-	if key == "" {
-		return "", fmt.Errorf("falta la clave: en Ajustes pulsa \"Poner clave\"")
+	log := strings.ToLower(out.String())
+	if strings.Contains(log, "login") || strings.Contains(log, "401") || strings.Contains(log, "auth") {
+		return "", fmt.Errorf("ChatGPT necesita iniciar sesión: pulsa Activar en Ajustes")
 	}
-	if a.url == "" || a.model == "" {
-		return "", fmt.Errorf("falta \"api\": {\"url\": ..., \"model\": ...} en orbe.json")
-	}
-	var body []byte
-	endpoint := a.url + "/chat/completions"
-	if a.search { // la búsqueda web solo existe en la Responses API
-		endpoint = a.url + "/responses"
-		body, _ = json.Marshal(map[string]any{"model": a.model, "instructions": system, "input": user,
-			"tools": []map[string]string{{"type": "web_search"}}})
-	} else {
-		body, _ = json.Marshal(map[string]any{"model": a.model,
-			"messages": []map[string]string{{"role": "system", "content": system}, {"role": "user", "content": user}}})
-	}
-	req, _ := http.NewRequest("POST", endpoint, bytes.NewReader(body))
-	req.Header.Set("Authorization", "Bearer "+key)
-	req.Header.Set("Content-Type", "application/json")
-	resp, err := (&http.Client{Timeout: 150 * time.Second}).Do(req)
-	if err != nil {
-		return "", fmt.Errorf("%s no responde: %v", a.name, err)
-	}
-	defer resp.Body.Close()
-	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
-	return parseAPIReply(resp.StatusCode, raw)
-}
-
-// parseAPIReply saca el texto de una respuesta de chat/completions o de responses.
-func parseAPIReply(status int, raw []byte) (string, error) {
-	var r struct {
-		Choices []struct {
-			Message struct{ Content string } `json:"message"`
-		} `json:"choices"`
-		OutputText string `json:"output_text"`
-		Output     []struct {
-			Type    string `json:"type"`
-			Content []struct {
-				Type string `json:"type"`
-				Text string `json:"text"`
-			} `json:"content"`
-		} `json:"output"`
-		Error json.RawMessage `json:"error"`
-	}
-	json.Unmarshal(raw, &r)
-	switch {
-	case status == 401 || status == 403:
-		return "", fmt.Errorf("la API rechazó la clave o tu cuenta (%d): %s", status, firstLine(string(raw)))
-	case status >= 300:
-		return "", fmt.Errorf("la API respondió %d: %s", status, firstLine(string(raw)))
-	}
-	if len(r.Choices) > 0 {
-		return r.Choices[0].Message.Content, nil
-	}
-	if r.OutputText != "" {
-		return r.OutputText, nil
-	}
-	var sb strings.Builder
-	for _, o := range r.Output {
-		for _, c := range o.Content {
-			if c.Type == "output_text" {
-				sb.WriteString(c.Text)
-			}
-		}
-	}
-	if sb.Len() == 0 {
-		return "", fmt.Errorf("la API no devolvió texto: %s", firstLine(string(raw)))
-	}
-	return sb.String(), nil
+	return "", fmt.Errorf("ChatGPT no respondió (%v: %s)", err, firstLine(out.String()))
 }

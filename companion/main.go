@@ -24,22 +24,11 @@ import (
 )
 
 type Config struct {
-	Agent  string `json:"agent"` // claude | chatgpt | muse | api | local | custom (se elige en el juego: Orbe > Ajustes)
+	Agent  string `json:"agent"` // claude | chatgpt (Codex) | local | custom (se elige en el juego: Orbe > Ajustes)
 	Claude struct {
 		Model string `json:"model"` // haiku | sonnet | opus
 		Exe   string `json:"exe"`   // vacío: el claude.exe de Claude Code
 	} `json:"claude"`
-	ChatGPT struct {
-		Model string `json:"model"` // gpt-5-nano | gpt-5-mini | gpt-5; la clave va en clave-chatgpt.txt
-	} `json:"chatgpt"`
-	Muse struct {
-		Model string `json:"model"` // muse-spark-1.3 | muse-spark-1.3-contributor (más barato; Meta entrena con lo que mandas)
-	} `json:"muse"`
-	API struct { // otra API compatible con OpenAI; la clave va en clave-api.txt
-		URL    string `json:"url"` // p. ej. https://openrouter.ai/api/v1
-		Model  string `json:"model"`
-		Search bool   `json:"search"` // usar la Responses API con su búsqueda web
-	} `json:"api"`
 	Custom struct {
 		Command []string `json:"command"` // otra CLI de agente; la pregunta entra por stdin
 	} `json:"custom"`
@@ -88,11 +77,8 @@ func loadConfig() (*Config, error) {
 	if cfg.Claude.Model == "" {
 		cfg.Claude.Model = "sonnet"
 	}
-	if cfg.ChatGPT.Model == "" {
-		cfg.ChatGPT.Model = "gpt-5-mini"
-	}
-	if cfg.Muse.Model == "" {
-		cfg.Muse.Model = "muse-spark-1.3"
+	if cfg.Agent == "muse" || cfg.Agent == "api" { // agentes de API de versiones anteriores: ya no existen
+		cfg.Agent = "claude"
 	}
 	return cfg, saveConfig(cfg) // deja escritas las claves nuevas para quien quiera editarlas
 }
@@ -102,10 +88,8 @@ func saveConfig(cfg *Config) error {
 	return writeAtomic(filepath.Join(exeDir(), "orbe.json"), out)
 }
 
-var agentNames = map[string]bool{"claude": true, "chatgpt": true, "muse": true, "api": true, "local": true, "custom": true}
-var chatgptModels = map[string]string{"rapido": "gpt-5-nano", "equilibrado": "gpt-5-mini", "maximo": "gpt-5"}
+var agentNames = map[string]bool{"claude": true, "chatgpt": true, "local": true, "custom": true}
 var claudeModels = map[string]bool{"haiku": true, "sonnet": true, "opus": true}
-var museModels = map[string]string{"normal": "muse-spark-1.3", "economico": "muse-spark-1.3-contributor"}
 
 // applyConfig aplica un cambio pedido desde el juego ("agent=claude model=sonnet"),
 // lo guarda y prueba el agente. Devuelve lo que se muestra en Ajustes, y al final el
@@ -134,32 +118,16 @@ func configReply(cfg *Config, kv map[string]string, agent func() Agent) string {
 		}
 		return map[bool]string{true: "Listo: el programa Orbe se abrirá solo con Windows.", false: "Listo: el programa Orbe ya no se abrirá con Windows."}[!cfg.NoAutostart]
 	}
-	if v := chatgptModels[kv["gpt"]]; v != "" {
-		cfg.ChatGPT.Model = v
-	}
 	if v := kv["agent"]; agentNames[v] {
 		cfg.Agent = v
 	}
 	if v := kv["model"]; claudeModels[v] {
 		cfg.Claude.Model = v
 	}
-	if v := museModels[kv["muse"]]; v != "" {
-		cfg.Muse.Model = v
-	}
 	if err := saveConfig(cfg); err != nil {
 		return "No pude guardar orbe.json: " + err.Error()
 	}
 	a := agent()
-	if kv["abrir"] == "clave" { // "Poner clave": el Bloc de notas con el .txt de la clave
-		api, ok := a.(*apiAgent)
-		if !ok {
-			return a.Name() + " no usa clave."
-		}
-		if err := api.OpenKeyFile(); err != nil {
-			return "No pude abrir " + api.keyFile + ": " + err.Error()
-		}
-		return "Abrí " + api.keyFile + " en el Bloc de notas (puede quedar detrás del juego: Alt+Tab). Pega la clave, guarda y pulsa Guardar y probar."
-	}
 	if _, err := a.Ask(`Responde SOLO con JSON: {"respuesta": "listo"}`, "prueba de conexión"); err != nil {
 		return "Elegido " + a.Name() + ", pero no responde: " + err.Error()
 	}

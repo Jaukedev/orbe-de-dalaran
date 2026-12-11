@@ -2,7 +2,7 @@ package main
 
 // Estado y activación de cada agente, para Ajustes: sin preguntarle nada a nadie (es
 // instantáneo) se ve si cada uno está listo, y "Activar" abre justo lo que falta: el
-// instalador, la página de la clave, el Bloc de notas o la descarga del modelo.
+// instalador, el inicio de sesión de la cuenta o la descarga del modelo. Ninguno usa clave de API.
 
 import (
 	"fmt"
@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-var agentOrder = []string{"claude", "chatgpt", "muse", "api", "local"}
+var agentOrder = []string{"claude", "chatgpt", "local"}
 
 // readiness: ok, y si no, qué falta (en pocas palabras, para el juego).
 func readiness(cfg *Config, name string) (bool, string) {
@@ -24,13 +24,12 @@ func readiness(cfg *Config, name string) (bool, string) {
 		if !claudeLoggedIn() {
 			return false, "falta iniciar sesión en Claude"
 		}
-	case "chatgpt", "muse", "api":
-		a := apiFor(cfg, name)
-		if a.key() == "" {
-			return false, "falta la clave"
+	case "chatgpt":
+		if _, err := exec.LookPath("codex"); err != nil {
+			return false, "falta instalar Codex"
 		}
-		if a.url == "" || a.model == "" {
-			return false, "falta la dirección o el modelo en orbe.json"
+		if !codexLoggedIn() {
+			return false, "falta iniciar sesión en ChatGPT"
 		}
 	case "local":
 		if !ollamaInstalled(cfg) {
@@ -54,14 +53,11 @@ func statusBlock(cfg *Config) string {
 	return b.String()
 }
 
-func apiFor(cfg *Config, name string) *apiAgent {
-	switch name {
-	case "chatgpt":
-		return chatgptAgent(cfg)
-	case "muse":
-		return museAgent(cfg)
-	}
-	return otherAPIAgent(cfg)
+// codexLoggedIn: "codex login status" sale con error si no hay sesión.
+func codexLoggedIn() bool {
+	cmd := exec.Command(codexExe(), "login", "status")
+	hideWindow(cmd)
+	return cmd.Run() == nil
 }
 
 func claudeInstalled(cfg *Config) bool {
@@ -118,22 +114,14 @@ func activate(cfg *Config, name string) string {
 		}
 		terminal("& '" + claudeExe(cfg) + "'")
 		return "Abrí Claude en una ventana" + alt + ": elige iniciar sesión con tu cuenta de Claude y luego ciérrala."
-	case "chatgpt", "muse", "api":
-		a := apiFor(cfg, name)
-		pages := map[string]string{"chatgpt": "https://platform.openai.com/api-keys", "muse": "https://dev.meta.ai"}
-		if u := pages[name]; u != "" {
-			openURL(u)
+	case "chatgpt":
+		if _, err := exec.LookPath("codex"); err != nil {
+			// el instalador oficial de OpenAI; al terminar abre el inicio de sesión con tu cuenta de ChatGPT
+			terminal("irm https://chatgpt.com/codex/install.ps1 | iex; codex login")
+			return "Abrí una ventana que instala Codex (el programa oficial de OpenAI) y luego te pide iniciar sesión" + alt + ". Necesitas ChatGPT Plus o Pro. Cuando termine, cierra y vuelve a abrir orbe.exe."
 		}
-		if name == "api" {
-			exec.Command("notepad.exe", filepath.Join(exeDir(), "orbe.json")).Start()
-		}
-		if err := a.OpenKeyFile(); err != nil {
-			return "No pude abrir " + a.keyFile + ": " + err.Error()
-		}
-		if name == "api" {
-			return "Abrí orbe.json (pon la dirección y el modelo en \"api\") y " + a.keyFile + " (pega la clave)" + alt + "."
-		}
-		return "Abrí la página de claves y " + a.keyFile + alt + ": crea una clave, pégala en el Bloc de notas y guarda."
+		terminal("codex login")
+		return "Abrí una ventana para iniciar sesión con tu cuenta de ChatGPT" + alt + ". Al terminar, ciérrala y pulsa Revisar."
 	case "local":
 		if !ollamaInstalled(cfg) {
 			openURL("https://ollama.com/download")

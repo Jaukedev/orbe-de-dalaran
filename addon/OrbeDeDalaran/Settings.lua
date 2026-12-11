@@ -1,8 +1,8 @@
 -- Pestaña Ajustes: quién responde lo que el motor local no sabe, y unas opciones.
 -- Al elegir un agente se ve al momento si está activo (orbe.exe manda el estado de todos
 -- en cada respuesta de Ajustes) y, si no, "Activar" le pide a orbe.exe que abra lo que
--- falta: el instalador, la página de la clave, el Bloc de notas o la descarga del modelo.
--- Las claves de API nunca pasan por el juego (su registro de chat queda en disco).
+-- falta: el instalador, el inicio de sesión de la cuenta o la descarga del modelo.
+-- Ninguno usa clave de API: Claude y ChatGPT entran con tu suscripción.
 -- "Guardar y probar": orbe.exe guarda la elección en orbe.json y prueba el agente.
 
 local _, ns = ...
@@ -16,17 +16,11 @@ local status, refresh
 local HELP = {
 	claude = L["|cffffd200Claude|r usa tu suscripción (Claude Code con la sesión iniciada). Entiende de verdad, "] ..
 		L["recuerda la conversación y busca en la web. No puede tocar tu PC."],
-	chatgpt = L["|cffffd200ChatGPT|r por la API de OpenAI: se paga por uso (centavos por pregunta), aparte de la "] ..
-		L["suscripción de ChatGPT. Busca en la web. Activar abre la página para crear tu clave."],
-	muse = L["|cffffd200Muse Spark|r, de Meta, por su API de pago (cada pregunta cuesta centavos de dólar). "] ..
-		L["Busca en la web. Necesitas una clave de dev.meta.ai (en vista previa, pensada para EE. UU.).\n"] ..
-		L["|cff9d9d9dEconómico: mucho más barato, pero Meta usa tus preguntas para entrenar.|r"],
-	api = L["|cffffd200Otra API|r compatible con OpenAI (OpenRouter, DeepSeek, Groq…). Activar abre "] ..
-		"Programa\\orbe.json (la dirección y el modelo van en \"api\") y el archivo de la clave.",
+	chatgpt = L["|cffffd200ChatGPT|r usa tu suscripción (Plus o Pro) con Codex, el programa oficial de OpenAI con tu "] ..
+		L["sesión iniciada. No se paga aparte. Activar lo instala y te pide entrar con tu cuenta de ChatGPT."],
 	["local"] = L["|cffffd200Local|r no usa internet ni cuenta, pero entiende poco. Sirve para preguntas "] ..
 		L["simples sobre PNJ, misiones y objetos. Activar instala Ollama y baja el modelo (unos 2 GB)."],
 }
-local KEYED = { chatgpt = true, muse = true, api = true }
 
 local function check(parent, text, get, set)
 	local b = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
@@ -50,8 +44,8 @@ function St.Build(parent)
 	local f = CreateFrame("Frame", nil, parent)
 	f:SetAllPoints()
 	local db = ns.db.agent
-	db.gpt = db.gpt or "equilibrado"
 	db.ready = db.ready or {}
+	if db.name == "muse" or db.name == "api" then db.name = "claude" end -- agentes de API de versiones anteriores
 
 	-- posiciones fijas desde arriba: nada depende del alto de un texto
 	local function row(region, y)
@@ -63,16 +57,6 @@ function St.Build(parent)
 		{ "haiku", L["Rápido"] }, { "sonnet", L["Equilibrado"] }, { "opus", L["Máximo"] },
 	}, function() return db.model end, function(v) db.model = v end)
 	row(claudeModel, -60)
-
-	local gptModel = W.Choice(f, L["Modelo de ChatGPT"], {
-		{ "rapido", L["Rápido"] }, { "equilibrado", L["Equilibrado"] }, { "maximo", L["Máximo"] },
-	}, function() return db.gpt end, function(v) db.gpt = v end)
-	row(gptModel, -60)
-
-	local museModel = W.Choice(f, L["Modelo de Muse"], {
-		{ "normal", L["Normal"] }, { "economico", L["Económico"] },
-	}, function() return db.muse end, function(v) db.muse = v end)
-	row(museModel, -60)
 
 	-- ¿está activo? y el botón para activarlo
 	local activate = W.OrbButton(f, L["Activar"], 110, 24, function()
@@ -91,8 +75,6 @@ function St.Build(parent)
 	function refresh()
 		local n = db.name
 		claudeModel:SetShown(n == "claude")
-		gptModel:SetShown(n == "chatgpt")
-		museModel:SetShown(n == "muse")
 		help:SetText(HELP[n] or "Agente propio de Programa\\orbe.json (\"custom\").")
 		local r = db.ready[n]
 		if n == "custom" then
@@ -103,8 +85,7 @@ function St.Build(parent)
 			ready:SetText(L["|cff9d9d9dRevisando…|r"]); activate:Hide()
 		elseif r.ok then
 			ready:SetText(L["|cff40ff40Activo|r"])
-			activate:SetLabel(L["Cambiar clave"])
-			activate:SetShown(KEYED[n] or false)
+			activate:Hide()
 		else
 			ready:SetText(L["|cffff6060No activo:|r "] .. r.why)
 			activate:SetLabel(L["Activar"])
@@ -113,12 +94,12 @@ function St.Build(parent)
 	end
 
 	local agent = W.Choice(f, L["Quién te responde"], {
-		{ "claude", "Claude" }, { "chatgpt", "ChatGPT" }, { "muse", L["Muse (Meta)"] }, { "api", L["Otra API"] }, { "local", L["Local"] },
+		{ "claude", "Claude" }, { "chatgpt", "ChatGPT" }, { "local", L["Local"] },
 	}, function() return db.name end, function(v) db.name = v; refresh() end)
 	row(agent, -12)
 
 	local save = W.OrbButton(f, L["Guardar y probar"], 140, 26, function()
-		send({ agent = db.name, model = db.model, muse = db.muse, gpt = db.gpt }, L["Probando… (puede tardar unos segundos)"])
+		send({ agent = db.name, model = db.model }, L["Probando… (puede tardar unos segundos)"])
 	end)
 	save:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -200)
 	local recheck = W.OrbButton(f, L["Revisar"], 90, 26, function()
